@@ -11,7 +11,7 @@ export const metadata = {
   title: "Button | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
+const USAGE_SAMPLE = `import { Button } from "wuko";
 
 export function Example() {
   return <Button variant="primary">Deploy</Button>;

@@ -9,11 +9,11 @@ export const metadata = {
   title: "Code Block | Wuko",
 };
 
-const USAGE_SAMPLE = `import { CodeBlock } from "@/components/ui/code-block";
+const USAGE_SAMPLE = `import { CodeBlock } from "wuko";
 
 export function Example() {
   return (
-    <CodeBlock label="terminal" code="npx shadcn@latest add @wuko/button" />
+    <CodeBlock label="terminal" code="npm install wuko" />
   );
 }`;
 
@@ -104,7 +104,7 @@ export default function CodeBlockPage() {
         <WukoCodeBlock
           className="w-full max-w-md"
           label="terminal"
-          code="npx shadcn@latest add @wuko/button"
+          code="npm install wuko"
         />
       </ExampleSurface>
       <CodeBlock

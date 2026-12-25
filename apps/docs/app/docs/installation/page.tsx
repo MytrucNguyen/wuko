@@ -2,80 +2,24 @@ import { CodeBlock } from "@/components/docs/code-block";
 import { H2 } from "@/components/docs/h2";
 import { InfoCallout } from "@/components/docs/info-callout";
 import { Pager } from "@/components/docs/pager";
-import { getRegistryItemUrl } from "@/lib/registry/base-url";
 
 export const metadata = {
   title: "Installation | Wuko",
 };
 
-const TOKENS_SNIPPET = `@import "tailwindcss";
-@import "tw-animate-css";
+const CSS_SNIPPET = `@import "tailwindcss";
+@import "wuko/theme.css";`;
 
-:root {
-  --wuko-bg: #0f172a;
-  --wuko-card: #1e293b;
-  --wuko-border: #334155;
-  --wuko-heading: #e2e8f0;
-  --wuko-text: #cbd5e1;
-  --wuko-text-muted: #94a3b8;
-  --wuko-accent: #5eead4;
-  --wuko-accent-hover: #2dd4bf;
-  --wuko-accent-active: #14b8a6;
-  --wuko-danger: #e11d48;
-  --wuko-danger-hover: #be123c;
-  --wuko-danger-fg: #fb7185;
-  --wuko-success-fg: #10b981;
-  --wuko-warning-fg: #f59e0b;
-  --wuko-gold: #d4a017;
-  color-scheme: dark;
-}
+const USE_SNIPPET = `import { Button } from "wuko";
 
-[data-theme="light"] {
-  --wuko-bg: #f8fafc;
-  --wuko-card: #ffffff;
-  --wuko-border: #e2e8f0;
-  --wuko-heading: #0f172a;
-  --wuko-text: #475569;
-  --wuko-text-muted: #64748b;
-  --wuko-accent: #0f766e;
-  --wuko-accent-hover: #115e59;
-  --wuko-accent-active: #134e4a;
-  --wuko-danger: #dc2626;
-  --wuko-danger-hover: #b91c1c;
-  --wuko-danger-fg: #b91c1c;
-  --wuko-success-fg: #047857;
-  --wuko-warning-fg: #92400e;
-  --wuko-gold: #d4a017;
-  color-scheme: light;
-}
-
-@theme inline {
-  --color-wuko-bg: var(--wuko-bg);
-  --color-wuko-card: var(--wuko-card);
-  --color-wuko-border: var(--wuko-border);
-  --color-wuko-heading: var(--wuko-heading);
-  --color-wuko-text: var(--wuko-text);
-  --color-wuko-text-muted: var(--wuko-text-muted);
-  --color-wuko-accent: var(--wuko-accent);
-  --color-wuko-accent-hover: var(--wuko-accent-hover);
-  --color-wuko-accent-active: var(--wuko-accent-active);
-  --color-wuko-danger: var(--wuko-danger);
-  --color-wuko-danger-hover: var(--wuko-danger-hover);
-  --color-wuko-danger-fg: var(--wuko-danger-fg);
-  --color-wuko-success-fg: var(--wuko-success-fg);
-  --color-wuko-warning-fg: var(--wuko-warning-fg);
-  --color-wuko-gold: var(--wuko-gold);
+export default function Page() {
+  return <Button>Save changes</Button>;
 }`;
 
-const REGISTRY_SNIPPET = `{
-  "registries": {
-    "@wuko": "https://www.wuko.dev/r/{name}.json"
-  }
-}`;
+const PLAIN_SNIPPET = `// once, in your app entry or root layout
+import "wuko/styles.css";`;
 
 export default function InstallationPage() {
-  const installCommand = `npx shadcn@latest add ${getRegistryItemUrl("button")}`;
-
   return (
     <>
       <header className="mb-8">
@@ -86,95 +30,72 @@ export default function InstallationPage() {
           Installation
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
-          One command adds a Wuko component to your project, along with the
-          theme it needs. Components land in your codebase as source, ready
-          to customize.
+          Install one package, add one line of CSS, and import the
+          components you need.
         </p>
       </header>
 
-      <InfoCallout title="Prerequisites">
-        Wuko requires <code>Tailwind v4</code> (the <code>@theme inline</code>{" "}
-        pattern is v4-only) and <code>React 19+</code>. If your project is on
-        Tailwind v3, migrate to v4 before continuing.
+      <InfoCallout title="Before you start">
+        Wuko needs <code>React 19</code>. Styling works best with{" "}
+        <code>Tailwind v4</code>; there is a ready-made stylesheet if your app
+        does not use Tailwind.
       </InfoCallout>
 
-      <H2 id="add-a-component">1. Add a component</H2>
-      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        One command, from the root of your project:
-      </p>
-      <CodeBlock filename="terminal" lang="bash" code={installCommand} />
+      <H2 id="install">1. Install the package</H2>
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
       <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
-        That is the whole setup. The command does three things:
+        That one package holds every component. Your bundler only ships the
+        ones you import.
       </p>
-      <ul className="mb-4 mt-2 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-wuko-text">
-        <li>
-          Copies the component into <code>components/ui</code> and installs the
-          packages it needs.
-        </li>
-        <li>
-          Adds Wuko&apos;s theme and base styles to your stylesheet, the first
-          time. Every component brings them along, so there is no separate
-          Wuko setup step.
-        </li>
-        <li>
-          Offers to create <code>components.json</code> if your project does
-          not have one yet. Say yes.
-        </li>
-      </ul>
-      <InfoCallout title="Why the command says shadcn">
-        <code>shadcn</code> is the installer, the way <code>npm</code> is an
-        installer. It copies Wuko&apos;s files into your project and then
-        steps away. Nothing from shadcn/ui ends up in your app, and you do not
-        install it as a dependency.
-      </InfoCallout>
 
-      <H2 id="shorter-commands">2. Optional: shorter commands</H2>
+      <H2 id="styles">2. Add the theme</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        To write <code>@wuko/button</code> instead of the full address, add
-        Wuko to the <code>registries</code> in your{" "}
-        <code>components.json</code>:
+        In the stylesheet where you import Tailwind, add one line after it:
       </p>
-      <CodeBlock
-        filename="components.json"
-        lang="json"
-        code={REGISTRY_SNIPPET}
-      />
-      <CodeBlock
-        filename="terminal"
-        lang="bash"
-        code="npx shadcn@latest add @wuko/button @wuko/input @wuko/card"
-      />
+      <CodeBlock filename="app/globals.css" lang="css" code={CSS_SNIPPET} />
+      <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
+        It brings in the color tokens for dark and light, makes them
+        available as utilities such as <code>bg-wuko-card</code>, and tells
+        Tailwind to pick up the classes the components use.
+      </p>
 
-      <H2 id="set-up-tokens">Doing it by hand</H2>
-      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        If you would rather not use the CLI, copy a component from the Manual
-        tab on its page and paste the block below into your{" "}
-        <code>app/globals.css</code>. It is what the theme installs.
+      <H2 id="use">3. Use a component</H2>
+      <CodeBlock filename="app/page.tsx" lang="tsx" code={USE_SNIPPET} />
+      <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
+        Every component is exported from <code>wuko</code>. You can also
+        import one at a time, for example{" "}
+        <code>{'import { Button } from "wuko/button"'}</code>.
       </p>
-      <CodeBlock
-        filename="app/globals.css"
-        lang="css"
-        code={TOKENS_SNIPPET}
-      />
+
+      <H2 id="without-tailwind">Not using Tailwind?</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        Skip step 2 and import the ready-made stylesheet instead. It contains
+        the theme and every style the components need.
+      </p>
+      <CodeBlock filename="app/layout.tsx" lang="tsx" code={PLAIN_SNIPPET} />
       <p className="mt-3 text-[13px] leading-relaxed text-wuko-text-muted">
-        <code>tw-animate-css</code> drives the open and close animations on
-        menus and dialogs. The CLI adds it when it creates{" "}
-        <code>components.json</code>; by hand, install it and keep the import
-        above.
+        Two things to know. It includes a CSS reset, which affects the rest of
+        your page. And Tailwind class names passed to{" "}
+        <code>className</code> will do nothing, because your app is not
+        generating them; use your own classes or the <code>style</code> prop.
       </p>
 
-      <H2 id="verify-theming">3. Check the theme</H2>
+      <H2 id="updating">Updating</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        The component lands at <code>components/ui/button.tsx</code>{" "}
-        (per your <code>components.json</code> aliases). To verify the role
-        tokens flip correctly, set{" "}
+        Fixes and new components arrive with a new version:
+      </p>
+      <CodeBlock filename="terminal" lang="bash" code="npm update wuko" />
+
+      <H2 id="verify-theming">Check the theme</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        Dark is the default. To see light mode, set{" "}
         <code>{'<html data-theme="light">'}</code> in your dev tools or your
-        layout. The component will switch to light values automatically.
+        layout. Every component switches with it.
       </p>
       <InfoCallout>
-        Build a real theme toggle later, or copy Wuko&apos;s pattern from{" "}
-        <code>THEMING.md</code>. The tokens you just installed are designed to
-        respond to <code>data-theme</code> changes without component-side code.
+        To change colors or build a theme toggle, see the Theming guide. The
+        tokens respond to <code>data-theme</code> without any component-side
+        code.
       </InfoCallout>
 
       <Pager next={{ title: "Quick Start", path: "/docs/quick-start" }} />

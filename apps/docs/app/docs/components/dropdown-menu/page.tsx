@@ -36,15 +36,15 @@ export const metadata = {
   title: "Dropdown Menu | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "wuko";
 
 export function Example() {
   return (

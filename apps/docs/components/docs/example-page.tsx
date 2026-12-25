@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/docs/code-block";
 import { H2 } from "@/components/docs/h2";
 import { PageIntro, Prose, ProseList } from "@/components/docs/page-intro";
-import { getRegistryItemUrl } from "@/lib/registry/base-url";
 import { readSource } from "@/lib/read-source";
 
 export interface ExamplePageProps {
@@ -13,7 +12,7 @@ export interface ExamplePageProps {
   children: ReactNode;
   /** Path of the example source, relative to the docs app root. */
   sourcePath: string;
-  /** Components the example is built from, for the install command. */
+  /** Components the example is built from. */
   uses: string[];
   /** What to notice in the example. */
   notes: ReactNode[];
@@ -31,7 +30,6 @@ export async function ExamplePage({
   pager,
 }: ExamplePageProps) {
   const source = await readSource(sourcePath);
-  const install = `npx shadcn@latest add ${uses.map((name) => getRegistryItemUrl(name)).join(" \\\n  ")}`;
   return (
     <>
       <PageIntro eyebrow="Examples" title={title}>
@@ -49,13 +47,13 @@ export async function ExamplePage({
         ))}
       </ProseList>
 
-      <H2 id="install">Install the pieces</H2>
+      <H2 id="install">Use it</H2>
       <Prose>
-        The example is not a registry item. Install the components it uses
-        (the theme comes with them), then copy the code below into your
-        project.
+        Everything here comes from the <code>wuko</code> package. With it
+        installed, copy the code below into your project. It uses{" "}
+        {uses.length} components: {uses.join(", ")}.
       </Prose>
-      <CodeBlock filename="terminal" lang="bash" code={install} />
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
 
       <H2 id="code">Code</H2>
       <CodeBlock

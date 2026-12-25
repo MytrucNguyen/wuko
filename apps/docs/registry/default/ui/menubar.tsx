@@ -13,7 +13,8 @@ function cn(...classes: Array<string | false | null | undefined>): string {
 
 // A desktop-style menu bar (File, Edit, View). Arrow keys move between and
 // within menus. For site navigation use NavigationMenu instead.
-export const MenubarMenu = MenubarPrimitive.Menu;
+// Annotated so the published type declarations can name it.
+export const MenubarMenu: typeof MenubarPrimitive.Menu = MenubarPrimitive.Menu;
 export const MenubarGroup = MenubarPrimitive.Group;
 
 export const Menubar = React.forwardRef<

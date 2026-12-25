@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { DatePicker } from "@/components/ui/date-picker";
+import { DatePicker } from "wuko";
 
 export function Example() {
   const [date, setDate] = useState<Date | undefined>();

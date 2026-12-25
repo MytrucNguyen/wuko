@@ -20,8 +20,7 @@ export const metadata = {
   title: "Alert Dialog | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -31,7 +30,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+  Button,
+} from "wuko";
 
 export function Example() {
   return (

@@ -15,12 +15,12 @@ const USAGE_SAMPLE = `"use client";
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis } from "recharts";
 
 import {
+  chartColors,
   type ChartConfig,
   ChartContainer,
   ChartLegendContent,
   ChartTooltipContent,
-  chartColors,
-} from "@/components/ui/chart";
+} from "wuko";
 
 const data = [
   { month: "Jan", installs: 186, upgrades: 80 },

@@ -10,7 +10,7 @@ export const metadata = {
   title: "Avatar | Wuko",
 };
 
-const SIZES_SAMPLE = `import { Avatar } from "@/components/ui/avatar";
+const SIZES_SAMPLE = `import { Avatar } from "wuko";
 
 export function ProfileRow() {
   return (
@@ -27,7 +27,7 @@ export function ProfileRow() {
   );
 }`;
 
-const STATUS_SAMPLE = `import { Avatar } from "@/components/ui/avatar";
+const STATUS_SAMPLE = `import { Avatar } from "wuko";
 
 export function PresenceList() {
   return (

@@ -13,11 +13,7 @@ export const metadata = {
   title: "Input Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+const USAGE_SAMPLE = `import { InputGroup, InputGroupAddon, InputGroupInput } from "wuko";
 
 export function Example() {
   return (

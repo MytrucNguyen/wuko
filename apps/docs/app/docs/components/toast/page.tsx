@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 const USAGE_SAMPLE = `// app/layout.tsx: render it once
-import { Toaster } from "@/components/ui/toast";
+import { toast, Toaster } from "wuko";
 
 export default function RootLayout({ children }) {
   return (
@@ -25,7 +25,6 @@ export default function RootLayout({ children }) {
 }
 
 // anywhere in a client component
-import { toast } from "@/components/ui/toast";
 
 toast.success("Changes saved");
 toast.error("Could not save", { description: "Try again." });`;

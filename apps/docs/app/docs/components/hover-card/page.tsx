@@ -13,11 +13,7 @@ export const metadata = {
   title: "Hover Card | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card";
+const USAGE_SAMPLE = `import { HoverCard, HoverCardContent, HoverCardTrigger } from "wuko";
 
 export function Example() {
   return (

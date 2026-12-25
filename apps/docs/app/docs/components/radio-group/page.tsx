@@ -10,8 +10,7 @@ export const metadata = {
   title: "Radio Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Label } from "@/components/ui/field";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+const USAGE_SAMPLE = `import { Label, RadioGroup, RadioGroupItem } from "wuko";
 
 export function Example() {
   return (

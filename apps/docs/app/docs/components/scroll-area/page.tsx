@@ -9,7 +9,7 @@ export const metadata = {
   title: "Scroll Area | Wuko",
 };
 
-const USAGE_SAMPLE = `import { ScrollArea } from "@/components/ui/scroll-area";
+const USAGE_SAMPLE = `import { ScrollArea } from "wuko";
 
 export function Example() {
   return (

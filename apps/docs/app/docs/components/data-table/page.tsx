@@ -18,10 +18,7 @@ export const metadata = {
   title: "Data Table | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  DataTable,
-  type DataTableColumnDef,
-} from "@/components/ui/data-table";
+const USAGE_SAMPLE = `import { DataTable, type DataTableColumnDef } from "wuko";
 
 type Device = {
   id: string;
@@ -44,7 +41,7 @@ export function Example() {
   return <DataTable columns={columns} data={data} />;
 }`;
 
-const SORTING_SAMPLE = `import { SortableHeader } from "@/components/ui/data-table";
+const SORTING_SAMPLE = `import { SortableHeader } from "wuko";
 
 const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
@@ -69,7 +66,7 @@ const FILTERING_SAMPLE = `<DataTable
   filterPlaceholder="Filter by region..."
 />`;
 
-const SELECTION_SAMPLE = `import { Checkbox } from "@/components/ui/checkbox";
+const SELECTION_SAMPLE = `import { Checkbox } from "wuko";
 
 const columns: DataTableColumnDef<Device>[] = [
   {
@@ -105,15 +102,15 @@ const VISIBILITY_SAMPLE = `<DataTable
 />`;
 
 const ACTIONS_SAMPLE = `import { MoreHorizontal } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "wuko";
 
 const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
@@ -157,7 +154,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "wuko";
 
 // TanStack Table v9: register only the features this table needs, at module
 // scope so the object is stable. Add rowSortingFeature, rowPaginationFeature

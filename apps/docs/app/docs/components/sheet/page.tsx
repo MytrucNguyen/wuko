@@ -20,8 +20,8 @@ export const metadata = {
   title: "Sheet | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
+  Button,
   Sheet,
   SheetBody,
   SheetClose,
@@ -31,7 +31,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
+} from "wuko";
 
 export function Example() {
   return (

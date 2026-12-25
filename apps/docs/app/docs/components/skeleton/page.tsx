@@ -9,7 +9,7 @@ export const metadata = {
   title: "Skeleton | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Skeleton } from "@/components/ui/skeleton";
+const USAGE_SAMPLE = `import { Skeleton } from "wuko";
 
 export function Example() {
   return <Skeleton className="h-5 w-32" />;

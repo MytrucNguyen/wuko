@@ -19,7 +19,7 @@ const USAGE_SAMPLE = `import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
+} from "wuko";
 
 export function Example() {
   return (
@@ -27,7 +27,7 @@ export function Example() {
       <AccordionItem value="install">
         <AccordionTrigger>How do I install Wuko?</AccordionTrigger>
         <AccordionContent>
-          Through the shadcn CLI. Components land in your codebase as source.
+          With npm install wuko. Import the components you need.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="theme">
@@ -132,7 +132,7 @@ export default function AccordionPage() {
           <AccordionItem value="install">
             <AccordionTrigger>How do I install Wuko?</AccordionTrigger>
             <AccordionContent>
-              Through the shadcn CLI. Components land in your codebase as source.
+              With npm install wuko. Import the components you need.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="theme">

@@ -8,7 +8,8 @@ Wuko components are source files that people copy into their own projects, so ev
 2. **Register it** in `apps/docs/lib/registry/items.ts`: name, description, `dependencies` (every package the file imports), and `registryDependencies` (every other Wuko component it imports).
 3. **Document it**: a page at `apps/docs/app/docs/components/<name>/page.tsx` with Installation, Usage, Props and Accessibility sections, and a story in `apps/docs/stories/`.
 4. **List it** in the nav (`components/shell/nav-list.tsx`), the components index, the README, and `.design-sync/pkg/index.ts`.
-5. **Check it**: `pnpm -F docs typecheck`, `lint`, `validate:registry` and `check:conventions` must all pass.
+5. **It ships automatically.** The `wuko` npm package is generated from the component files (`packages/wuko/scripts/sync.ts`), so a new component is exported from the package with no extra step. Run `pnpm -F wuko build` to confirm it compiles.
+6. **Check it**: `pnpm -F docs typecheck`, `lint`, `validate:registry` and `check:conventions` must all pass, and `pnpm -F wuko build` must succeed.
 
 ## Component conventions
 
@@ -22,7 +23,7 @@ Wuko components are source files that people copy into their own projects, so ev
 
 **Mark client code.** A file that uses state, effects, context, or a client library starts with `"use client";`.
 
-**Do not write a literal `asChild` attribute.** The shadcn CLI strips it on install. Write `{...{ asChild: true }}`.
+**Do not write a literal `asChild` attribute.** Write `{...{ asChild: true }}`. Tools that copy component source (the registry files are still generated) strip the literal form.
 
 **Comment the why.** A short comment above a component says when to use it and anything surprising about it. Do not narrate what the code does.
 
@@ -54,3 +55,11 @@ Wuko components are source files that people copy into their own projects, so ev
 - Each docs page has an Accessibility section that tells the consumer what they still have to do (name the group, add a label, provide a text alternative).
 
 The docs site is checked with axe-core in both themes; a new page should add no violations.
+
+## Releasing the package
+
+1. Bump `version` in `packages/wuko/package.json` (patch for fixes, minor for new components, major for breaking changes).
+2. Merge to `main`.
+3. Publish a GitHub release whose tag matches the version, for example `v0.2.0`. The Release workflow builds and publishes to npm. It needs an `NPM_TOKEN` repository secret.
+
+To publish by hand instead: `pnpm -F wuko build`, then `npm publish` from `packages/wuko`.

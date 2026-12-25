@@ -1,0 +1,3 @@
+/* Everything in one file, for apps that do not use Tailwind themselves. */
+@import "tailwindcss";
+@import "../theme.css";

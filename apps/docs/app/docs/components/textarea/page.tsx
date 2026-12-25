@@ -9,7 +9,7 @@ export const metadata = {
   title: "Textarea | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Textarea } from "@/components/ui/textarea";
+const USAGE_SAMPLE = `import { Textarea } from "wuko";
 
 export function Example() {
   return (
