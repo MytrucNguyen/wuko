@@ -34,7 +34,7 @@ export const Progress = React.forwardRef<
       value={indeterminate ? null : value}
       max={max}
       className={cn(
-        "relative w-full overflow-hidden rounded-full bg-wuko-border",
+        "relative w-full overflow-hidden rounded-full bg-wuko-border forced-colors:border forced-colors:border-[CanvasText]",
         size === "sm" ? "h-1" : "h-2",
         className,
       )}
@@ -42,8 +42,8 @@ export const Progress = React.forwardRef<
     >
       <ProgressPrimitive.Indicator
         className={cn(
-          "h-full rounded-full bg-wuko-accent transition-[width] duration-300 ease-out",
-          indeterminate && "animate-pulse",
+          "h-full rounded-full bg-wuko-accent forced-colors:bg-[Highlight] transition-[width] motion-reduce:transition-none duration-300 ease-out",
+          indeterminate && "animate-pulse motion-reduce:animate-none",
         )}
         style={{ width: `${percent}%` }}
       />

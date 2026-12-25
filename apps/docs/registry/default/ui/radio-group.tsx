@@ -41,7 +41,7 @@ export const RadioGroupItem = React.forwardRef<
     )}
     {...props}
   >
-    <RadioGroupPrimitive.Indicator className="block size-2 rounded-full bg-current" />
+    <RadioGroupPrimitive.Indicator className="block size-2 rounded-full bg-current forced-colors:bg-[Highlight]" />
   </RadioGroupPrimitive.Item>
 ));
 RadioGroupItem.displayName = "RadioGroupItem";

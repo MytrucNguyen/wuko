@@ -59,7 +59,7 @@ export const InputOTPSlot = React.forwardRef<HTMLDivElement, InputOTPSlotProps>(
         ref={ref}
         className={cn(
           "relative -ml-px flex size-10 items-center justify-center border border-wuko-border bg-wuko-card text-sm font-medium text-wuko-heading transition-colors first:ml-0 first:rounded-l-md last:rounded-r-md",
-          slot?.isActive && "z-10 border-wuko-accent ring-2 ring-wuko-accent/30",
+          slot?.isActive && "z-10 border-wuko-accent ring-2 ring-wuko-accent/30 forced-colors:outline-2 forced-colors:outline-[Highlight]",
           className,
         )}
         {...props}
@@ -67,7 +67,7 @@ export const InputOTPSlot = React.forwardRef<HTMLDivElement, InputOTPSlotProps>(
         {slot?.char}
         {slot?.hasFakeCaret && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="h-4 w-px animate-pulse bg-wuko-heading" />
+            <div className="h-4 w-px animate-pulse motion-reduce:animate-none bg-wuko-heading" />
           </div>
         )}
       </div>

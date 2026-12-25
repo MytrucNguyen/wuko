@@ -6,8 +6,8 @@ Wuko components are source files that people copy into their own projects, so ev
 
 1. **Write the component** in `apps/docs/registry/default/ui/<name>.tsx`. One file per component; compound parts live in the same file.
 2. **Register it** in `apps/docs/lib/registry/items.ts`: name, description, `dependencies` (every package the file imports), and `registryDependencies` (every other Wuko component it imports).
-3. **Document it**: a page at `apps/docs/app/docs/components/<name>/page.tsx` with Installation, Usage, Props and Accessibility sections, and a story in `apps/docs/stories/`.
-4. **List it** in the nav (`components/shell/nav-list.tsx`), the components index, the README, and `.design-sync/pkg/index.ts`.
+3. **Document it**: a page at `apps/docs/app/docs/components/<name>/page.tsx` with Installation, Usage, Props and Accessibility sections.
+4. **List it** in the nav (`components/shell/nav-list.tsx`), the components index, and the README.
 5. **It ships automatically.** The `wuko` npm package is generated from the component files (`packages/wuko/scripts/sync.ts`), so a new component is exported from the package with no extra step. Run `pnpm -F wuko build` to confirm it compiles.
 6. **Check it**: `pnpm -F docs typecheck`, `lint`, `validate:registry` and `check:conventions` must all pass, and `pnpm -F wuko build` must succeed.
 

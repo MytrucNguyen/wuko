@@ -49,7 +49,7 @@ pnpm install
 pnpm -F docs dev
 ```
 
-Docs site at `http://localhost:3000`. For component sandbox stories, `pnpm -F docs storybook` runs on `http://localhost:6006`.
+Docs site at `http://localhost:3000`.
 
 ## License
 

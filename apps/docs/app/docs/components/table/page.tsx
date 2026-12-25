@@ -118,7 +118,9 @@ import {
     <TableRow>
       <TableHead>Device</TableHead>
       <TableHead>Region</TableHead>
-      <TableHead className="w-12.5" />
+      <TableHead className="w-12.5">
+        <span className="sr-only">Actions</span>
+      </TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
@@ -341,7 +343,9 @@ export default function TablePage() {
             <TableRow>
               <TableHead>Device</TableHead>
               <TableHead>Region</TableHead>
-              <TableHead className="w-12.5" />
+              <TableHead className="w-12.5">
+        <span className="sr-only">Actions</span>
+      </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

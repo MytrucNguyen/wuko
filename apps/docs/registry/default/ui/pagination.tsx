@@ -24,7 +24,7 @@ const PaginationContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ul
     ref={ref}
-    className={cn("flex flex-row items-center gap-1", className)}
+    className={cn("flex flex-row flex-wrap items-center justify-center gap-1", className)}
     {...props}
   />
 ));
@@ -57,7 +57,7 @@ const PaginationLink = ({
       size === "sm" && "h-8 px-3",
       size === "default" && "h-9 px-4 py-2 gap-1",
       isActive
-        ? "border border-wuko-border bg-wuko-card text-wuko-heading"
+        ? "border border-wuko-border bg-wuko-card text-wuko-heading forced-colors:border-2 forced-colors:border-[Highlight]"
         : "text-wuko-text hover:bg-wuko-card/40 hover:text-wuko-heading",
       className,
     )}

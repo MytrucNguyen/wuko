@@ -102,20 +102,23 @@ const NAV = [
 const COMING_SOON: string[] = [];
 
 interface NavListProps {
+  /** Accessible name. The sidebar and the drawer each render this nav. */
+  label: string;
   onNavigate?: () => void;
 }
 
-export function NavList({ onNavigate }: NavListProps) {
+export function NavList({ label, onNavigate }: NavListProps) {
   const pathname = usePathname();
 
   return (
-    <nav className="space-y-7 px-4 py-6">
+    <nav aria-label={label} className="space-y-7 px-4 py-6">
       {NAV.map((section) => (
         <div key={section.title}>
           {section.path ? (
             <Link
               href={section.path}
               data-active={pathname === section.path}
+              aria-current={pathname === section.path ? "page" : undefined}
               onClick={onNavigate}
               className="nav-link mb-2 block rounded-md px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted transition-colors hover:text-wuko-heading"
             >
@@ -132,6 +135,7 @@ export function NavList({ onNavigate }: NavListProps) {
                 <Link
                   href={it.path}
                   data-active={pathname === it.path}
+                  aria-current={pathname === it.path ? "page" : undefined}
                   onClick={onNavigate}
                   className="nav-link block rounded-md px-3 py-1.5 text-[13.5px] text-wuko-text transition-colors hover:text-wuko-heading"
                 >

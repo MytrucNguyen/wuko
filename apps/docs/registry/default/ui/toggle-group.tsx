@@ -35,7 +35,7 @@ export const ToggleGroupItem = React.forwardRef<
   <ToggleGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium text-wuko-text transition-colors hover:text-wuko-heading data-[state=on]:bg-wuko-accent data-[state=on]:text-wuko-bg disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
+      "inline-flex h-8 min-w-8 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium text-wuko-text transition-colors hover:text-wuko-heading data-[state=on]:bg-wuko-accent data-[state=on]:text-wuko-bg forced-colors:data-[state=on]:outline-2 forced-colors:data-[state=on]:outline-solid forced-colors:data-[state=on]:-outline-offset-2 forced-colors:data-[state=on]:outline-[Highlight] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
       className,
     )}
     {...props}

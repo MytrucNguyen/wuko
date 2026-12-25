@@ -40,7 +40,14 @@ export interface CarouselProps extends React.HTMLAttributes<HTMLDivElement> {
 // unless you also give them a pause control. Name it with aria-label.
 export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   ({ options, setApi, className, children, ...props }, ref) => {
-    const [viewportRef, api] = useEmblaCarousel(options);
+    // With reduced motion on, slides change at once instead of gliding.
+    const [viewportRef, api] = useEmblaCarousel({
+      ...options,
+      breakpoints: {
+        "(prefers-reduced-motion: reduce)": { duration: 0 },
+        ...options?.breakpoints,
+      },
+    });
     const [canScrollPrev, setCanScrollPrev] = React.useState(false);
     const [canScrollNext, setCanScrollNext] = React.useState(false);
 

@@ -37,12 +37,12 @@ export function SettingsExample() {
       className="mx-auto w-full max-w-md space-y-8"
     >
       <section aria-labelledby="profile-heading" className="space-y-4">
-        <h3
+        <h2
           id="profile-heading"
           className="text-base font-semibold text-wuko-heading"
         >
           Profile
-        </h3>
+        </h2>
         <Input label="Display name" defaultValue="Sam Rivera" />
         <Textarea
           label="Bio"
@@ -71,12 +71,12 @@ export function SettingsExample() {
       <Separator />
 
       <section aria-labelledby="notify-heading" className="space-y-4">
-        <h3
+        <h2
           id="notify-heading"
           className="text-base font-semibold text-wuko-heading"
         >
           Notifications
-        </h3>
+        </h2>
         {/* Toggle is inline, so stack them explicitly. */}
         <div className="flex flex-col items-start gap-3">
           <Toggle checked={digest} onChange={setDigest} label="Weekly digest" />

@@ -15,7 +15,11 @@ export function MobileNavDrawer() {
           className="wk-backdrop fixed inset-0 z-40"
         />
       )}
-      <aside
+      {/* inert while closed: the drawer is only slid off screen, so without it
+          every link inside would still take keyboard focus and be read out. */}
+      <div
+        id="mobile-nav"
+        inert={!open}
         className={[
           // dvh, not vh: on phones 100vh is the height with the browser toolbars
           // hidden, so a vh-sized drawer runs under them and its last items
@@ -24,12 +28,12 @@ export function MobileNavDrawer() {
           "fixed left-0 top-14 z-40 h-[calc(100dvh-3.5rem)] w-64 overflow-y-auto overscroll-contain",
           "pb-[calc(env(safe-area-inset-bottom)+2rem)]",
           "border-r border-wuko-border bg-wuko-bg",
-          "transition-transform duration-200 ease-out",
+          "transition-transform duration-200 ease-out motion-reduce:transition-none",
           open ? "translate-x-0" : "-translate-x-full",
         ].join(" ")}
       >
-        <NavList onNavigate={closeDrawer} />
-      </aside>
+        <NavList label="Site menu" onNavigate={closeDrawer} />
+      </div>
     </>
   );
 }

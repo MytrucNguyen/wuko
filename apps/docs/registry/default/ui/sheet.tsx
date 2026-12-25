@@ -57,14 +57,14 @@ export const SheetContent = React.forwardRef<
         className={cn(
           "fixed inset-0 z-50 backdrop-blur-sm",
           "bg-[rgba(15,23,42,0.6)] [[data-theme=light]_&]:bg-[rgba(15,23,42,0.4)]",
-          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+          "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         )}
       />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
           "fixed z-50 flex flex-col border-wuko-border bg-wuko-bg shadow-2xl focus:outline-none",
-          "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:duration-200 data-[state=closed]:duration-150",
+          "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:duration-200 data-[state=closed]:duration-150",
           sideClasses[side],
           className,
         )}

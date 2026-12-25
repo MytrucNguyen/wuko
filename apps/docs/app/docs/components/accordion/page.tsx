@@ -173,8 +173,8 @@ export default function AccordionPage() {
         </li>
         <li>
           The height animation comes from <code>tw-animate-css</code> and is
-          skipped under <code>prefers-reduced-motion</code> if you add the{" "}
-          <code>motion-reduce:animate-none</code> utility.
+          skipped when the user has asked for reduced motion (
+          <code>prefers-reduced-motion</code>).
         </li>
       </ul>
 

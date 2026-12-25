@@ -69,7 +69,7 @@ export const NavbarLink = React.forwardRef<HTMLAnchorElement, NavbarLinkProps>(
         ref={ref}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "rounded-md px-3 py-1.5 text-sm font-medium text-wuko-text transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading aria-[current=page]:text-wuko-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
+          "rounded-md px-3 py-1.5 text-sm font-medium text-wuko-text transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading aria-[current=page]:text-wuko-accent forced-colors:aria-[current=page]:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
           className,
         )}
         {...props}

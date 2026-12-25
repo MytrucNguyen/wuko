@@ -63,13 +63,15 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
             "relative shrink-0 rounded-full transition-colors",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
             "data-[state=checked]:bg-wuko-accent data-[state=unchecked]:bg-wuko-border",
+            // Forced colors drops backgrounds: outline the track, fill it when on.
+            "forced-colors:outline-1 forced-colors:outline-[ButtonText] forced-colors:data-[state=checked]:bg-[Highlight]",
             track
           )}
           {...rest}
         >
           <SwitchPrimitive.Thumb
             className={cn(
-              "absolute left-0.5 top-0.5 block rounded-full bg-white shadow transition-transform",
+              "absolute left-0.5 top-0.5 block rounded-full bg-white shadow transition-transform motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:data-[state=checked]:bg-[HighlightText]",
               thumb,
               thumbOn
             )}

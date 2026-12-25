@@ -39,7 +39,7 @@ export const MenubarTrigger = React.forwardRef<
   <MenubarPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex cursor-default select-none items-center rounded-sm px-3 py-1 text-sm font-medium text-wuko-heading outline-none focus:bg-wuko-border/60 data-[state=open]:bg-wuko-border/60",
+      "flex cursor-default select-none items-center rounded-sm px-3 py-1 text-sm font-medium text-wuko-heading outline-none focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] data-[state=open]:bg-wuko-border/60",
       className,
     )}
     {...props}
@@ -57,7 +57,7 @@ export const MenubarContent = React.forwardRef<
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      className={cn("z-50 min-w-32 overflow-hidden rounded-md border border-wuko-border bg-wuko-card p-1 text-wuko-text shadow-md", "min-w-48", "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95", "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2", className)}
+      className={cn("z-50 min-w-32 overflow-hidden rounded-md border border-wuko-border bg-wuko-card p-1 text-wuko-text shadow-md", "min-w-48", "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95", "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2", className)}
       {...props}
     />
   </MenubarPrimitive.Portal>
@@ -74,9 +74,9 @@ export const MenubarItem = React.forwardRef<
   <MenubarPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       variant === "destructive" &&
-        "text-wuko-danger-fg focus:bg-wuko-danger/15 focus:text-wuko-danger-fg",
+        "text-wuko-danger-fg focus:bg-wuko-danger/15 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-danger-fg",
       inset && "pl-8",
       className,
     )}
@@ -91,7 +91,7 @@ export const MenubarCheckboxItem = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <MenubarPrimitive.CheckboxItem
     ref={ref}
-    className={cn("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50", "pl-8", className)}
+    className={cn("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50", "pl-8", className)}
     {...props}
   >
     <span className="absolute left-2 flex size-3.5 items-center justify-center">
@@ -112,7 +112,7 @@ export const MenubarRadioItem = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <MenubarPrimitive.RadioItem
     ref={ref}
-    className={cn("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50", "pl-8", className)}
+    className={cn("relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50", "pl-8", className)}
     {...props}
   >
     <span className="absolute left-2 flex size-3.5 items-center justify-center">
@@ -180,7 +180,7 @@ export const MenubarSubTrigger = React.forwardRef<
   <MenubarPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       "data-[state=open]:bg-wuko-border/60",
       className,
     )}
@@ -199,7 +199,7 @@ export const MenubarSubContent = React.forwardRef<
   <MenubarPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-50 min-w-32 overflow-hidden rounded-md border border-wuko-border bg-wuko-card p-1 text-wuko-text shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+      "z-50 min-w-32 overflow-hidden rounded-md border border-wuko-border bg-wuko-card p-1 text-wuko-text shadow-md motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
       className,
     )}
     {...props}

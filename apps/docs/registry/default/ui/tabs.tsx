@@ -46,7 +46,7 @@ export const TabsTrigger = React.forwardRef<
       "relative px-4 py-2.5 text-sm font-medium transition-colors",
       "text-wuko-text-muted hover:text-wuko-heading",
       "data-[state=active]:text-wuko-accent",
-      "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-wuko-accent",
+      "after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-wuko-accent forced-colors:after:bg-[Highlight]",
       "after:opacity-0 after:transition-opacity data-[state=active]:after:opacity-100",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
       "disabled:cursor-not-allowed disabled:opacity-50",

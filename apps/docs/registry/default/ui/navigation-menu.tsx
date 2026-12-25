@@ -24,7 +24,7 @@ export const NavigationMenu = React.forwardRef<
   >
     {children}
     <div className="absolute left-0 top-full flex justify-center">
-      <NavigationMenuPrimitive.Viewport className="relative mt-1.5 h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden rounded-lg border border-wuko-border bg-wuko-card text-wuko-text shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 md:w-(--radix-navigation-menu-viewport-width)" />
+      <NavigationMenuPrimitive.Viewport className="relative mt-1.5 h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden rounded-lg border border-wuko-border bg-wuko-card text-wuko-text shadow-md motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 md:w-(--radix-navigation-menu-viewport-width)" />
     </div>
   </NavigationMenuPrimitive.Root>
 ));
@@ -62,7 +62,7 @@ export const NavigationMenuTrigger = React.forwardRef<
     {children}
     <ChevronDown
       aria-hidden="true"
-      className="size-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
+      className="size-3.5 transition-transform motion-reduce:transition-none duration-200 group-data-[state=open]:rotate-180"
     />
   </NavigationMenuPrimitive.Trigger>
 ));

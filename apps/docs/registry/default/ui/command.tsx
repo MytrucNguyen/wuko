@@ -93,7 +93,7 @@ export const CommandItem = React.forwardRef<
     ref={ref}
     className={cn(
       "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none",
-      "data-[selected=true]:bg-wuko-border/60 data-[selected=true]:text-wuko-heading",
+      "data-[selected=true]:bg-wuko-border/60 forced-colors:data-[selected=true]:outline-2 forced-colors:data-[selected=true]:outline-solid forced-colors:data-[selected=true]:-outline-offset-2 forced-colors:data-[selected=true]:outline-[Highlight] data-[selected=true]:text-wuko-heading",
       "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
       className,
     )}
@@ -159,13 +159,13 @@ export function CommandDialog({
           className={cn(
             "fixed inset-0 z-50 backdrop-blur-sm",
             "bg-[rgba(15,23,42,0.6)] [[data-theme=light]_&]:bg-[rgba(15,23,42,0.4)]",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           )}
         />
         <DialogPrimitive.Content
           className={cn(
             "fixed left-1/2 top-[20%] z-50 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-wuko-border bg-wuko-card shadow-2xl outline-none",
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+            "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             className,
           )}
         >

@@ -26,6 +26,8 @@ export default function AccessibilityPage() {
           ["Roles and state", "Correct roles, expanded, checked, invalid and current", "Passing invalid or active when it applies"],
           ["Names", "Names for built-in buttons such as Close", "A label or aria-label for every input, group and icon-only button"],
           ["Color", "Contrast of the default tokens in both themes", "Contrast after you change tokens; never color alone for meaning"],
+          ["Motion", "Animations stop when the user asks for reduced motion", "The same for any animation you add"],
+          ["High contrast", "Selected, checked and focused states stay visible in forced colors", "Checking your own components in Windows High Contrast"],
           ["Content", "Nothing", "Alt text, headings in order, clear error messages"],
         ]}
       />

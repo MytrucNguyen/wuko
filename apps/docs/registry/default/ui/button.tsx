@@ -9,14 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-wuko-accent text-wuko-bg hover:bg-wuko-accent-hover active:bg-wuko-accent-active",
+          "bg-wuko-accent text-wuko-bg hover:bg-wuko-accent-hover active:bg-wuko-accent-active forced-colors:border forced-colors:border-[ButtonText]",
         secondary:
           "bg-wuko-card text-wuko-heading border border-wuko-border hover:bg-wuko-border/40",
         outline:
           "bg-transparent text-wuko-heading border border-wuko-border hover:bg-wuko-card hover:border-wuko-text-muted",
         ghost:
           "bg-transparent text-wuko-text hover:bg-wuko-card/60 hover:text-wuko-heading",
-        danger: "bg-wuko-danger text-white hover:bg-wuko-danger-hover",
+        danger:
+          "bg-wuko-danger text-white hover:bg-wuko-danger-hover forced-colors:border forced-colors:border-[ButtonText]",
         link: "bg-transparent text-wuko-accent underline-offset-4 hover:underline hover:text-wuko-accent-hover",
       },
       size: {
@@ -85,7 +86,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading ? (
           <svg
-            className="animate-spin"
+            className="animate-spin motion-reduce:[animation-duration:3s]"
             width="14"
             height="14"
             viewBox="0 0 24 24"

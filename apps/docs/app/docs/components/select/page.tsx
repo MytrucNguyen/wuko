@@ -284,7 +284,7 @@ export default function SelectPage() {
         <code>SelectItem</code> to disable just that option.
       </p>
       <ExampleSurface>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <Select disabled>
             <SelectTrigger aria-label="Fruit" className="w-45">
               <SelectValue placeholder="All disabled" />

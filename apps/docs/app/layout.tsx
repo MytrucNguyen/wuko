@@ -66,12 +66,20 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="font-sans antialiased flex min-h-screen flex-col">
+        <a
+          href="#content"
+          className="wk-ring sr-only rounded-md bg-wuko-card px-4 py-2 text-sm font-medium text-wuko-heading focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-[60]"
+        >
+          Skip to content
+        </a>
         <SearchProvider>
           <MobileNavProvider>
             <Header />
             <SearchDialog />
             <MobileNavDrawer />
-            <main className="flex-1">{children}</main>
+            <main id="content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
             <ConditionalFooter />
           </MobileNavProvider>
         </SearchProvider>
