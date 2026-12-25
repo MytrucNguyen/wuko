@@ -81,7 +81,7 @@ export default function SkeletonPage() {
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A placeholder block with a subtle pulse animation. Use to indicate
           loading state for content of any shape. Pass <code>className</code>{" "}
-          with width, height, and rounded utilities to match the final content's
+          with width, height, and rounded utilities to match the final content&apos;s
           silhouette.
         </p>
       </header>
@@ -187,7 +187,7 @@ export default function SkeletonPage() {
         </li>
         <li>
           The pulse animation respects <code>prefers-reduced-motion</code>{" "}
-          automatically via Tailwind's <code>animate-pulse</code> utility.
+          automatically via Tailwind&apos;s <code>animate-pulse</code> utility.
         </li>
       </ul>
 

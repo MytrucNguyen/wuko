@@ -689,7 +689,7 @@ export default function DropdownMenuPage() {
         </li>
         <li>
           For icon-only triggers, set <code>aria-label</code> on the trigger
-          Button so the menu's purpose is announced.
+          Button so the menu&apos;s purpose is announced.
         </li>
         <li>
           Checkbox and radio items expose their checked state via{" "}

@@ -5,15 +5,24 @@ import {
   type Column,
   type ColumnDef,
   type ColumnFiltersState,
+  type ColumnVisibilityState,
+  type RowData,
   type RowSelectionState,
   type SortingState,
-  type VisibilityState,
+  type Table as TanStackTable,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import {
   ArrowUpDown,
@@ -41,8 +50,33 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
+// TanStack Table v9 is feature-based: a table only has the state and APIs of
+// the features it registers. DataTable registers a fixed set. Module scope
+// keeps the object stable across renders, which v9 requires.
+export const dataTableFeatures = tableFeatures({
+  rowSortingFeature,
+  columnFilteringFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  columnVisibilityFeature,
+  sortedRowModel: createSortedRowModel(),
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  // Full registries so sortFn / filterFn "auto" resolve as they did in v8.
+  sortFns,
+  filterFns,
+});
+
+export type DataTableFeatures = typeof dataTableFeatures;
+
+/** Column definition for a DataTable. Use this to type your columns array. */
+export type DataTableColumnDef<TData extends RowData> = ColumnDef<
+  DataTableFeatures,
+  TData
+>;
+
+interface DataTableProps<TData extends RowData> {
+  columns: DataTableColumnDef<TData>[];
   data: TData[];
   pageSize?: number;
   filterColumn?: string;
@@ -52,7 +86,7 @@ interface DataTableProps<TData, TValue> {
   emptyState?: React.ReactNode;
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   pageSize = 10,
@@ -60,28 +94,25 @@ export function DataTable<TData, TValue>({
   filterPlaceholder = "Filter...",
   enableColumnVisibility = false,
   emptyState = "No results.",
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     [],
   );
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({});
+    React.useState<ColumnVisibilityState>({});
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onSortingChange: setSorting,
     onRowSelectionChange: setRowSelection,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     state: { sorting, rowSelection, columnFilters, columnVisibility },
-    initialState: { pagination: { pageSize } },
+    initialState: { pagination: { pageIndex: 0, pageSize } },
   });
 
   return (
@@ -186,16 +217,15 @@ export function DataTable<TData, TValue>({
   );
 }
 
-interface DataTablePaginationProps<TData> {
-  table: ReturnType<typeof useReactTable<TData>>;
+interface DataTablePaginationProps<TData extends RowData> {
+  table: TanStackTable<DataTableFeatures, TData>;
 }
 
-function DataTablePagination<TData>({
+function DataTablePagination<TData extends RowData>({
   table,
 }: DataTablePaginationProps<TData>) {
   const totalRows = table.getFilteredRowModel().rows.length;
-  const pageSize = table.getState().pagination.pageSize;
-  const pageIndex = table.getState().pagination.pageIndex;
+  const { pageSize, pageIndex } = table.store.state.pagination;
   const firstRow = totalRows === 0 ? 0 : pageIndex * pageSize + 1;
   const lastRow = Math.min((pageIndex + 1) * pageSize, totalRows);
 
@@ -233,12 +263,12 @@ function DataTablePagination<TData>({
   );
 }
 
-interface SortableHeaderProps<TData, TValue> {
+interface SortableHeaderProps<TData extends RowData, TValue> {
   children: React.ReactNode;
-  column: Column<TData, TValue>;
+  column: Column<DataTableFeatures, TData, TValue>;
 }
 
-export function SortableHeader<TData, TValue>({
+export function SortableHeader<TData extends RowData, TValue>({
   children,
   column,
 }: SortableHeaderProps<TData, TValue>) {

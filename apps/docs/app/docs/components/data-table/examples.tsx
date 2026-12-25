@@ -1,12 +1,12 @@
 "use client";
 
-import type { ColumnDef } from "@tanstack/react-table";
 import { MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/registry/default/ui/button";
 import { Checkbox } from "@/registry/default/ui/checkbox";
 import {
   DataTable,
+  type DataTableColumnDef,
   SortableHeader,
 } from "@/registry/default/ui/data-table";
 import {
@@ -33,14 +33,14 @@ const KIOSKS: Device[] = [
   { id: "KIOSK-2199", region: "eu-north", status: "degraded", firmware: "2.4.0" },
 ];
 
-const basicColumns: ColumnDef<Device>[] = [
+const basicColumns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   { accessorKey: "status", header: "Status" },
   { accessorKey: "firmware", header: "Firmware" },
 ];
 
-const sortableColumns: ColumnDef<Device>[] = [
+const sortableColumns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   {
@@ -52,7 +52,7 @@ const sortableColumns: ColumnDef<Device>[] = [
   { accessorKey: "firmware", header: "Firmware" },
 ];
 
-const selectableColumns: ColumnDef<Device>[] = [
+const selectableColumns: DataTableColumnDef<Device>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -79,7 +79,7 @@ const selectableColumns: ColumnDef<Device>[] = [
   { accessorKey: "status", header: "Status" },
 ];
 
-const actionColumns: ColumnDef<Device>[] = [
+const actionColumns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   { accessorKey: "status", header: "Status" },

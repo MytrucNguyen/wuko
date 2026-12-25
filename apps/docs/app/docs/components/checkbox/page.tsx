@@ -290,7 +290,7 @@ export default function CheckboxPage() {
         <li>
           Wrap each checkbox in a <code>&lt;label&gt;</code> with associated
           text. Clicking the label toggles the checkbox and screen readers
-          announce the label as the checkbox's name.
+          announce the label as the checkbox&apos;s name.
         </li>
         <li>
           For invalid state, set <code>aria-invalid=&quot;true&quot;</code>.

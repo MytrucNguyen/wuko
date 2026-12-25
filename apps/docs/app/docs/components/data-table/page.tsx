@@ -18,8 +18,10 @@ export const metadata = {
   title: "DataTable | Wuko",
 };
 
-const USAGE_SAMPLE = `import type { ColumnDef } from "@tanstack/react-table";
-import { DataTable } from "@/components/ui/data-table";
+const USAGE_SAMPLE = `import {
+  DataTable,
+  type DataTableColumnDef,
+} from "@/components/ui/data-table";
 
 type Device = {
   id: string;
@@ -27,7 +29,7 @@ type Device = {
   status: string;
 };
 
-const columns: ColumnDef<Device>[] = [
+const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   { accessorKey: "status", header: "Status" },
@@ -44,7 +46,7 @@ export function Example() {
 
 const SORTING_SAMPLE = `import { SortableHeader } from "@/components/ui/data-table";
 
-const columns: ColumnDef<Device>[] = [
+const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   {
     accessorKey: "status",
@@ -69,7 +71,7 @@ const FILTERING_SAMPLE = `<DataTable
 
 const SELECTION_SAMPLE = `import { Checkbox } from "@/components/ui/checkbox";
 
-const columns: ColumnDef<Device>[] = [
+const columns: DataTableColumnDef<Device>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -113,7 +115,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const columns: ColumnDef<Device>[] = [
+const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   {
     id: "actions",
@@ -142,9 +144,10 @@ const CUSTOM_SAMPLE = `// If Wuko's DataTable defaults don't fit, compose your o
 import * as React from "react";
 import {
   type ColumnDef,
+  type RowData,
   flexRender,
-  getCoreRowModel,
-  useReactTable,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 
 import {
@@ -156,18 +159,19 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export function CustomDataTable<TData>({
+// TanStack Table v9: register only the features this table needs, at module
+// scope so the object is stable. Add rowSortingFeature, rowPaginationFeature
+// and their row models here as you need them.
+const features = tableFeatures({});
+
+export function CustomDataTable<TData extends RowData>({
   columns,
   data,
 }: {
-  columns: ColumnDef<TData>[];
+  columns: ColumnDef<typeof features, TData>[];
   data: TData[];
 }) {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return (
     <Table>
@@ -185,7 +189,7 @@ export function CustomDataTable<TData>({
       <TableBody>
         {table.getRowModel().rows.map((row) => (
           <TableRow key={row.id}>
-            {row.getVisibleCells().map((cell) => (
+            {row.getAllCells().map((cell) => (
               <TableCell key={cell.id}>
                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
               </TableCell>
@@ -200,10 +204,10 @@ export function CustomDataTable<TData>({
 const PROPS_ROWS = [
   {
     name: "columns",
-    type: "ColumnDef<TData, TValue>[]",
+    type: "DataTableColumnDef<TData>[]",
     default: "—",
     description:
-      "Required. Array of column definitions from @tanstack/react-table. Each column needs an accessorKey or accessorFn and a header.",
+      "Required. Array of column definitions. DataTableColumnDef is exported from the data-table file and is a @tanstack/react-table v9 ColumnDef bound to DataTable's feature set. Each column needs an accessorKey or accessorFn and a header.",
   },
   {
     name: "data",
@@ -267,7 +271,7 @@ export default function DataTablePage() {
         <p className="text-[15px] leading-relaxed text-wuko-text">
           An opinionated table with sorting, pagination, filtering, row
           selection, and column visibility built on @tanstack/react-table and
-          Wuko's Table primitive. Pass typed columns and data, opt into features
+          Wuko&apos;s Table primitive. Pass typed columns and data, opt into features
           with props. For full control, see Building your own at the bottom of
           this page.
         </p>
@@ -284,7 +288,7 @@ export default function DataTablePage() {
           href="https://tanstack.com/table/latest/docs/api/core/column-def"
           className="text-wuko-accent underline-offset-4 hover:underline"
         >
-          TanStack Table's API
+          TanStack Table&apos;s API
         </a>
         .
       </p>
@@ -299,7 +303,7 @@ export default function DataTablePage() {
 
       <H2 id="sorting">Sorting</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Use the <code>SortableHeader</code> helper inside a column's{" "}
+        Use the <code>SortableHeader</code> helper inside a column&apos;s{" "}
         <code>header</code> function to make a column sortable. Clicking the
         header toggles ascending, descending, and unsorted.
       </p>
@@ -323,7 +327,7 @@ export default function DataTablePage() {
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
         Pass <code>filterColumn</code> with the accessorKey of the column to
         filter on. A search input renders above the table. Filtering happens
-        client-side via TanStack's <code>getFilteredRowModel</code>.
+        client-side via TanStack&apos;s <code>getFilteredRowModel</code>.
       </p>
       <ExampleSurface>
         <FilteringExample />
@@ -369,10 +373,10 @@ export default function DataTablePage() {
 
       <H2 id="building-your-own">Building your own</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Wuko's DataTable is opinionated. If you need different behavior —
+        Wuko&apos;s DataTable is opinionated. If you need different behavior —
         server-side pagination, custom filter UI, row expansion, virtualized
         rows, or anything else — compose your own using <code>Table</code> and{" "}
-        <code>useReactTable</code> directly. The DataTable source is a useful
+        <code>useTable</code> directly. The DataTable source is a useful
         starting point.
       </p>
       <CodeBlock lang="tsx" code={CUSTOM_SAMPLE} />
@@ -382,7 +386,7 @@ export default function DataTablePage() {
           href="https://tanstack.com/table/latest/docs/introduction"
           className="text-wuko-accent underline-offset-4 hover:underline"
         >
-          TanStack Table's documentation
+          TanStack Table&apos;s documentation
         </a>
         .
       </p>
@@ -396,7 +400,7 @@ export default function DataTablePage() {
         </li>
         <li>
           Sortable column headers are rendered as buttons inside the{" "}
-          <code>&lt;th&gt;</code>. The sort state is exposed via TanStack's
+          <code>&lt;th&gt;</code>. The sort state is exposed via TanStack&apos;s
           column API; consumers can add <code>aria-sort</code> for additional
           screen reader support.
         </li>
