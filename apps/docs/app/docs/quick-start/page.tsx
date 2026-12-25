@@ -115,7 +115,7 @@ export default function QuickStartPage() {
 
       <Pager
         prev={{ title: "Installation", path: "/docs/installation" }}
-        next={{ title: "Accordion", path: "/docs/components/accordion" }}
+        next={{ title: "Brand", path: "/docs/brand" }}
       />
     </>
   );

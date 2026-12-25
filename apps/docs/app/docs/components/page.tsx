@@ -400,7 +400,7 @@ export default function ComponentsIndexPage() {
       </div>
 
       <Pager
-        prev={{ title: "Tooltip", path: "/docs/components/tooltip" }}
+        prev={{ title: "Empty state", path: "/docs/examples/empty-state" }}
         next={{ title: "Accordion", path: "/docs/components/accordion" }}
       />
     </>

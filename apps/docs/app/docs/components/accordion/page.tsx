@@ -179,7 +179,7 @@ export default function AccordionPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Quick Start", path: "/docs/quick-start" }}
+        prev={{ title: "Components", path: "/docs/components" }}
         next={{ title: "Alert", path: "/docs/components/alert" }}
       />
     </>
