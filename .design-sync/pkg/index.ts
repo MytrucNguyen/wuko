@@ -25,6 +25,7 @@ export * from "../../apps/docs/registry/default/ui/context-menu";
 export * from "../../apps/docs/registry/default/ui/data-list";
 export * from "../../apps/docs/registry/default/ui/data-table";
 export * from "../../apps/docs/registry/default/ui/date-picker";
+export * from "../../apps/docs/registry/default/ui/date-range-picker";
 export * from "../../apps/docs/registry/default/ui/dialog";
 export * from "../../apps/docs/registry/default/ui/dropdown-menu";
 export * from "../../apps/docs/registry/default/ui/empty-state";

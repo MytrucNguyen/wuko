@@ -155,7 +155,7 @@ export default function AvatarPage() {
       <PropsTable rows={PROPS_ROWS} />
 
       <Pager
-        prev={{ title: "AspectRatio", path: "/docs/components/aspect-ratio" }}
+        prev={{ title: "Aspect Ratio", path: "/docs/components/aspect-ratio" }}
         next={{ title: "Badge", path: "/docs/components/badge" }}
       />
     </>

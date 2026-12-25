@@ -215,8 +215,8 @@ export default function FieldPage() {
       </ul>
 
       <Pager
-        prev={{ title: "EmptyState", path: "/docs/components/empty-state" }}
-        next={{ title: "FileUpload", path: "/docs/components/file-upload" }}
+        prev={{ title: "Empty State", path: "/docs/components/empty-state" }}
+        next={{ title: "File Upload", path: "/docs/components/file-upload" }}
       />
     </>
   );

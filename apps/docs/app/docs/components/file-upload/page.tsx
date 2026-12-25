@@ -135,7 +135,7 @@ export default function FileUploadPage() {
 
       <Pager
         prev={{ title: "Field", path: "/docs/components/field" }}
-        next={{ title: "HoverCard", path: "/docs/components/hover-card" }}
+        next={{ title: "Hover Card", path: "/docs/components/hover-card" }}
       />
     </>
   );

@@ -145,8 +145,8 @@ export default function NavbarPage() {
       </ul>
 
       <Pager
-        prev={{ title: "NativeSelect", path: "/docs/components/native-select" }}
-        next={{ title: "NavigationMenu", path: "/docs/components/navigation-menu" }}
+        prev={{ title: "Native Select", path: "/docs/components/native-select" }}
+        next={{ title: "Navigation Menu", path: "/docs/components/navigation-menu" }}
       />
     </>
   );

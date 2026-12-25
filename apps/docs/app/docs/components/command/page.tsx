@@ -210,7 +210,7 @@ export default function CommandPage() {
 
       <Pager
         prev={{ title: "Combobox", path: "/docs/components/combobox" }}
-        next={{ title: "ContextMenu", path: "/docs/components/context-menu" }}
+        next={{ title: "Context Menu", path: "/docs/components/context-menu" }}
       />
     </>
   );

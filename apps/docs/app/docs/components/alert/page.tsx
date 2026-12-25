@@ -214,7 +214,7 @@ export default function AlertPage() {
 
       <Pager
         prev={{ title: "Accordion", path: "/docs/components/accordion" }}
-        next={{ title: "AlertDialog", path: "/docs/components/alert-dialog" }}
+        next={{ title: "Alert Dialog", path: "/docs/components/alert-dialog" }}
       />
     </>
   );

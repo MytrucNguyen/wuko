@@ -152,7 +152,7 @@ export default function InputOTPPage() {
       </ul>
 
       <Pager
-        prev={{ title: "InputGroup", path: "/docs/components/input-group" }}
+        prev={{ title: "Input Group", path: "/docs/components/input-group" }}
         next={{ title: "Kbd", path: "/docs/components/kbd" }}
       />
     </>

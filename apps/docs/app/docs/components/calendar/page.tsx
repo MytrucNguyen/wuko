@@ -117,7 +117,7 @@ export default function CalendarPage() {
       </ul>
 
       <Pager
-        prev={{ title: "ButtonGroup", path: "/docs/components/button-group" }}
+        prev={{ title: "Button Group", path: "/docs/components/button-group" }}
         next={{ title: "Card", path: "/docs/components/card" }}
       />
     </>

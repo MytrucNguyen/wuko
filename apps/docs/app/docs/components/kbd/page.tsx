@@ -92,7 +92,7 @@ export default function KbdPage() {
       </ul>
 
       <Pager
-        prev={{ title: "InputOTP", path: "/docs/components/input-otp" }}
+        prev={{ title: "Input OTP", path: "/docs/components/input-otp" }}
         next={{ title: "Menubar", path: "/docs/components/menubar" }}
       />
     </>

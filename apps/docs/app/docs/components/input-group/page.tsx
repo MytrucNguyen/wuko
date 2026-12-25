@@ -120,7 +120,7 @@ export default function InputGroupPage() {
 
       <Pager
         prev={{ title: "Input", path: "/docs/components/input" }}
-        next={{ title: "InputOTP", path: "/docs/components/input-otp" }}
+        next={{ title: "Input OTP", path: "/docs/components/input-otp" }}
       />
     </>
   );

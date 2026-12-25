@@ -141,8 +141,8 @@ export default function ResizablePage() {
       </ul>
 
       <Pager
-        prev={{ title: "RadioGroup", path: "/docs/components/radio-group" }}
-        next={{ title: "ScrollArea", path: "/docs/components/scroll-area" }}
+        prev={{ title: "Radio Group", path: "/docs/components/radio-group" }}
+        next={{ title: "Scroll Area", path: "/docs/components/scroll-area" }}
       />
     </>
   );

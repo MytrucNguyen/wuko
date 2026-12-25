@@ -155,7 +155,7 @@ export default function ContextMenuPage() {
 
       <Pager
         prev={{ title: "Command", path: "/docs/components/command" }}
-        next={{ title: "DataList", path: "/docs/components/data-list" }}
+        next={{ title: "Data List", path: "/docs/components/data-list" }}
       />
     </>
   );

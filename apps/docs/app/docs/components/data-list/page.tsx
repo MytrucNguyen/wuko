@@ -119,8 +119,8 @@ export default function DataListPage() {
       </ul>
 
       <Pager
-        prev={{ title: "ContextMenu", path: "/docs/components/context-menu" }}
-        next={{ title: "DataTable", path: "/docs/components/data-table" }}
+        prev={{ title: "Context Menu", path: "/docs/components/context-menu" }}
+        next={{ title: "Data Table", path: "/docs/components/data-table" }}
       />
     </>
   );

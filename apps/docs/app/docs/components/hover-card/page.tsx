@@ -140,7 +140,7 @@ export default function HoverCardPage() {
       </ul>
 
       <Pager
-        prev={{ title: "FileUpload", path: "/docs/components/file-upload" }}
+        prev={{ title: "File Upload", path: "/docs/components/file-upload" }}
         next={{ title: "Input", path: "/docs/components/input" }}
       />
     </>

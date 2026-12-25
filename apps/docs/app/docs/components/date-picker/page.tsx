@@ -134,8 +134,8 @@ export default function DatePickerPage() {
       </ul>
 
       <Pager
-        prev={{ title: "DataTable", path: "/docs/components/data-table" }}
-        next={{ title: "Dialog", path: "/docs/components/dialog" }}
+        prev={{ title: "Data Table", path: "/docs/components/data-table" }}
+        next={{ title: "Date Range Picker", path: "/docs/components/date-range-picker" }}
       />
     </>
   );

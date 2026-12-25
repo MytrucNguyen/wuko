@@ -215,7 +215,7 @@ export default function ModalPage() {
 
       <Pager
         prev={{ title: "Menubar", path: "/docs/components/menubar" }}
-        next={{ title: "NativeSelect", path: "/docs/components/native-select" }}
+        next={{ title: "Native Select", path: "/docs/components/native-select" }}
       />
     </>
   );

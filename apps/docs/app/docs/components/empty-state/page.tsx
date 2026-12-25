@@ -135,7 +135,7 @@ export default function EmptyStatePage() {
       </ul>
 
       <Pager
-        prev={{ title: "DropdownMenu", path: "/docs/components/dropdown-menu" }}
+        prev={{ title: "Dropdown Menu", path: "/docs/components/dropdown-menu" }}
         next={{ title: "Field", path: "/docs/components/field" }}
       />
     </>
