@@ -9,8 +9,7 @@ export const metadata = {
 };
 
 const TOKENS_SNIPPET = `@import "tailwindcss";
-
-@custom-variant light (&:where([data-theme="light"] *));
+@import "tw-animate-css";
 
 :root {
   --wuko-bg: #0f172a;
@@ -69,7 +68,9 @@ const TOKENS_SNIPPET = `@import "tailwindcss";
 }`;
 
 export default function InstallationPage() {
-  const installCommand = `npx shadcn@latest add ${getRegistryItemUrl("placeholder")}`;
+  const themeCommand = `npx shadcn@latest add ${getRegistryItemUrl("theme")}
+npx shadcn@latest add ${getRegistryItemUrl("base")}`;
+  const installCommand = `npx shadcn@latest add ${getRegistryItemUrl("button")}`;
 
   return (
     <>
@@ -104,11 +105,16 @@ export default function InstallationPage() {
 
       <H2 id="set-up-tokens">2. Set up Wuko&apos;s role tokens</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Paste the block below into your <code>app/globals.css</code> (or
-        wherever you import Tailwind). It defines Wuko&apos;s public role
-        tokens for both dark and light modes, and wires them as Tailwind v4
-        utility classes (<code>bg-wuko-card</code>, <code>text-wuko-text</code>,{" "}
-        and so on).
+        Install the theme, then the base styles. The theme writes Wuko&apos;s
+        public role tokens for both dark and light modes into your stylesheet
+        and wires them as Tailwind v4 utility classes (
+        <code>bg-wuko-card</code>, <code>text-wuko-text</code>, and so on).
+      </p>
+      <CodeBlock filename="terminal" lang="bash" code={themeCommand} />
+      <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
+        Prefer to do it by hand? Paste the block below into your{" "}
+        <code>app/globals.css</code> (or wherever you import Tailwind)
+        instead. It is the same result.
       </p>
       <CodeBlock
         filename="app/globals.css"
@@ -116,9 +122,10 @@ export default function InstallationPage() {
         code={TOKENS_SNIPPET}
       />
       <p className="mt-3 text-[13px] leading-relaxed text-wuko-text-muted">
-        Without this block, Wuko components install but render with undefined
-        utility classes. The role tokens are the foundation of the design
-        system.
+        Without the tokens, Wuko components install but render with undefined
+        utility classes. <code>tw-animate-css</code> drives the open and close
+        animations on Select and DropdownMenu; <code>shadcn init</code> adds
+        it for you.
       </p>
 
       <H2 id="add-a-component">3. Add a component</H2>
@@ -126,15 +133,10 @@ export default function InstallationPage() {
         Pull any Wuko primitive into your codebase via the shadcn CLI:
       </p>
       <CodeBlock filename="terminal" lang="bash" code={installCommand} />
-      <p className="mt-3 text-[13px] leading-relaxed text-wuko-text-muted">
-        Wuko&apos;s registry is currently served from{" "}
-        <code>localhost:3000</code> during development. Replace the URL with
-        the production origin once Wuko is publicly hosted.
-      </p>
 
       <H2 id="verify-theming">4. Verify theming</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        The component lands at <code>components/ui/placeholder.tsx</code>{" "}
+        The component lands at <code>components/ui/button.tsx</code>{" "}
         (per your <code>components.json</code> aliases). To verify the role
         tokens flip correctly, set{" "}
         <code>{'<html data-theme="light">'}</code> in your dev tools or your
