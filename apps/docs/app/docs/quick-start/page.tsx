@@ -1,3 +1,4 @@
+import { getRegistryItemUrl } from "@/lib/registry/base-url";
 import { CodeBlock } from "@/components/docs/code-block";
 import { H2 } from "@/components/docs/h2";
 import { Pager } from "@/components/docs/pager";
@@ -10,8 +11,6 @@ export const metadata = {
   title: "Quick Start | Wuko",
 };
 
-const INSTALL_COMMAND =
-  "npx shadcn@latest add @wuko/card @wuko/avatar @wuko/input @wuko/button";
 
 const PROFILE_CARD_SAMPLE = `import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -41,6 +40,10 @@ export function ProfileCard() {
 }`;
 
 export default function QuickStartPage() {
+  const installCommand = `npx shadcn@latest add ${["card", "avatar", "input", "button"]
+    .map((name) => getRegistryItemUrl(name))
+    .join(" \\\n  ")}`;
+
   return (
     <>
       <header className="mb-8">
@@ -58,10 +61,10 @@ export default function QuickStartPage() {
 
       <H2 id="install">Install the pieces</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        With the theme and base styles in place (see Installation), add the
-        four components this example uses.
+        Add the four components this example uses. The theme and base
+        styles come with them.
       </p>
-      <CodeBlock filename="terminal" lang="bash" code={INSTALL_COMMAND} />
+      <CodeBlock filename="terminal" lang="bash" code={installCommand} />
 
       <H2 id="example">A profile card, end to end</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">

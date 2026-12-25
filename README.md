@@ -11,7 +11,19 @@ Wuko is distributed via the [shadcn registry](https://ui.shadcn.com/docs/registr
 
 ## Install
 
-Add Wuko as a namespaced registry in your `components.json`:
+One command, from the root of a React project that uses Tailwind v4:
+
+```bash
+npx shadcn@latest add https://www.wuko.dev/r/button.json
+```
+
+That is the whole setup. It copies the component into your project, installs the packages it needs, and, the first time, adds Wuko's theme and base styles. If the project has no `components.json` yet, the CLI offers to create one.
+
+`shadcn` here is only the installer. Nothing from shadcn/ui is added to your app.
+
+### Shorter commands (optional)
+
+Add Wuko to the `registries` in your `components.json`:
 
 ```json
 {
@@ -21,17 +33,11 @@ Add Wuko as a namespaced registry in your `components.json`:
 }
 ```
 
-Install the theme tokens, then the base styles, then any components you need:
+Then:
 
 ```bash
-npx shadcn@latest add @wuko/theme
-npx shadcn@latest add @wuko/base
-npx shadcn@latest add @wuko/button
+npx shadcn@latest add @wuko/button @wuko/input @wuko/card
 ```
-
-Order matters. `@wuko/theme` ships the design tokens. `@wuko/base` ships the body-level rules that consume them. Components depend on both.
-
-> Prefer not to configure a namespace? Install directly from URLs: `npx shadcn@latest add https://www.wuko.dev/r/button.json`
 
 ## Quick start
 

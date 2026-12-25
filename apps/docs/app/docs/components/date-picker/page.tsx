@@ -7,7 +7,7 @@ import { PropsTable } from "@/components/docs/props-table";
 import { DatePickerExample } from "./date-picker-example";
 
 export const metadata = {
-  title: "DatePicker | Wuko",
+  title: "Date Picker | Wuko",
 };
 
 const USAGE_SAMPLE = `"use client";
@@ -92,7 +92,7 @@ export default function DatePickerPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          DatePicker
+          Date Picker
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A single-date field: a trigger that opens a Calendar in a Popover.

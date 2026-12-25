@@ -6,7 +6,7 @@ import { PropsTable } from "@/components/docs/props-table";
 import { NativeSelect } from "@/registry/default/ui/native-select";
 
 export const metadata = {
-  title: "NativeSelect | Wuko",
+  title: "Native Select | Wuko",
 };
 
 const USAGE_SAMPLE = `import { NativeSelect } from "@/components/ui/native-select";
@@ -74,7 +74,7 @@ export default function NativeSelectPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          NativeSelect
+          Native Select
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A styled native select. Prefer it on phones and in plain forms: it

@@ -7,7 +7,7 @@ import { Button } from "@/registry/default/ui/button";
 import { PageHeader } from "@/registry/default/ui/page-header";
 
 export const metadata = {
-  title: "PageHeader | Wuko",
+  title: "Page Header | Wuko",
 };
 
 const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
@@ -94,7 +94,7 @@ export default function PageHeaderPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          PageHeader
+          Page Header
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           The title block at the top of a page: title, description, and the

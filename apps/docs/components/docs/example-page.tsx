@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { CodeBlock } from "@/components/docs/code-block";
 import { H2 } from "@/components/docs/h2";
 import { PageIntro, Prose, ProseList } from "@/components/docs/page-intro";
+import { getRegistryItemUrl } from "@/lib/registry/base-url";
 import { readSource } from "@/lib/read-source";
 
 export interface ExamplePageProps {
@@ -30,7 +31,7 @@ export async function ExamplePage({
   pager,
 }: ExamplePageProps) {
   const source = await readSource(sourcePath);
-  const install = `npx shadcn@latest add ${uses.map((name) => `@wuko/${name}`).join(" ")}`;
+  const install = `npx shadcn@latest add ${uses.map((name) => getRegistryItemUrl(name)).join(" \\\n  ")}`;
   return (
     <>
       <PageIntro eyebrow="Examples" title={title}>
@@ -50,8 +51,9 @@ export async function ExamplePage({
 
       <H2 id="install">Install the pieces</H2>
       <Prose>
-        The example is not a registry item. Install the components it uses,
-        then copy the code below into your project.
+        The example is not a registry item. Install the components it uses
+        (the theme comes with them), then copy the code below into your
+        project.
       </Prose>
       <CodeBlock filename="terminal" lang="bash" code={install} />
 

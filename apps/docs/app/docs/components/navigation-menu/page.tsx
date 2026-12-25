@@ -13,7 +13,7 @@ import {
 } from "@/registry/default/ui/navigation-menu";
 
 export const metadata = {
-  title: "NavigationMenu | Wuko",
+  title: "Navigation Menu | Wuko",
 };
 
 const USAGE_SAMPLE = `import {
@@ -103,7 +103,7 @@ export default function NavigationMenuPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          NavigationMenu
+          Navigation Menu
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Site navigation with optional dropdown panels for groups of links.

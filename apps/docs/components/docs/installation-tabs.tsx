@@ -18,17 +18,20 @@ export async function InstallationTabs({ name }: InstallationTabsProps) {
   const sourceContent = await getRegistrySource(name);
 
   return (
+    // "Command" works in any project with no setup: it installs the
+    // component and, the first time, Wuko's theme and base styles. "Short"
+    // needs the @wuko registry in components.json (see Installation).
     <Tabs defaultValue="command" className="mb-3">
       <TabsList>
         <TabsTrigger value="command">Command</TabsTrigger>
-        <TabsTrigger value="url">URL</TabsTrigger>
+        <TabsTrigger value="short">Short</TabsTrigger>
         <TabsTrigger value="manual">Manual</TabsTrigger>
       </TabsList>
       <TabsContent value="command">
-        <CodeBlock filename="terminal" lang="bash" code={namespacedCommand} />
-      </TabsContent>
-      <TabsContent value="url">
         <CodeBlock filename="terminal" lang="bash" code={urlCommand} />
+      </TabsContent>
+      <TabsContent value="short">
+        <CodeBlock filename="terminal" lang="bash" code={namespacedCommand} />
       </TabsContent>
       <TabsContent value="manual">
         <CodeBlock

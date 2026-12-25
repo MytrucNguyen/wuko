@@ -15,7 +15,7 @@ import {
 } from "./examples";
 
 export const metadata = {
-  title: "DataTable | Wuko",
+  title: "Data Table | Wuko",
 };
 
 const USAGE_SAMPLE = `import {
@@ -273,7 +273,7 @@ export default function DataTablePage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          DataTable
+          Data Table
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           An opinionated table with sorting, pagination, filtering, row

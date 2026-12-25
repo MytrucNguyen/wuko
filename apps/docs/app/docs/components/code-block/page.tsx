@@ -6,7 +6,7 @@ import { PropsTable } from "@/components/docs/props-table";
 import { CodeBlock as WukoCodeBlock } from "@/registry/default/ui/code-block";
 
 export const metadata = {
-  title: "CodeBlock | Wuko",
+  title: "Code Block | Wuko",
 };
 
 const USAGE_SAMPLE = `import { CodeBlock } from "@/components/ui/code-block";
@@ -87,7 +87,7 @@ export default function CodeBlockPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          CodeBlock
+          Code Block
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A code surface with a header label, a copy button, and optional

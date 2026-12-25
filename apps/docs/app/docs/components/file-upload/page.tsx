@@ -7,7 +7,7 @@ import { PropsTable } from "@/components/docs/props-table";
 import { FileUploadExample } from "./file-upload-example";
 
 export const metadata = {
-  title: "FileUpload | Wuko",
+  title: "File Upload | Wuko",
 };
 
 const USAGE_SAMPLE = `"use client";
@@ -89,7 +89,7 @@ export default function FileUploadPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          FileUpload
+          File Upload
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A drop zone with a list of chosen files. It collects files; sending

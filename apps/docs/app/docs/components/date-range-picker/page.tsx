@@ -7,7 +7,7 @@ import { PropsTable } from "@/components/docs/props-table";
 import { DateRangePickerExample } from "./date-range-picker-example";
 
 export const metadata = {
-  title: "DateRangePicker | Wuko",
+  title: "Date Range Picker | Wuko",
 };
 
 const USAGE_SAMPLE = `"use client";
@@ -110,7 +110,7 @@ export default function DateRangePickerPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          DateRangePicker
+          Date Range Picker
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A start-and-end date field: a trigger that opens a two-month

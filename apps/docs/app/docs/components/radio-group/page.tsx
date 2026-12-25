@@ -7,7 +7,7 @@ import { Label } from "@/registry/default/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/registry/default/ui/radio-group";
 
 export const metadata = {
-  title: "RadioGroup | Wuko",
+  title: "Radio Group | Wuko",
 };
 
 const USAGE_SAMPLE = `import { Label } from "@/components/ui/field";
@@ -101,7 +101,7 @@ export default function RadioGroupPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          RadioGroup
+          Radio Group
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A set of options where exactly one can be chosen. Use it instead of

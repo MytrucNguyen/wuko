@@ -10,7 +10,7 @@ import {
 } from "@/registry/default/ui/hover-card";
 
 export const metadata = {
-  title: "HoverCard | Wuko",
+  title: "Hover Card | Wuko",
 };
 
 const USAGE_SAMPLE = `import {
@@ -87,7 +87,7 @@ export default function HoverCardPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          HoverCard
+          Hover Card
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A preview that appears when a link is hovered or focused, for

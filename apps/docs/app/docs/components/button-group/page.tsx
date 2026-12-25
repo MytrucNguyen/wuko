@@ -7,7 +7,7 @@ import { Button } from "@/registry/default/ui/button";
 import { ButtonGroup } from "@/registry/default/ui/button-group";
 
 export const metadata = {
-  title: "ButtonGroup | Wuko",
+  title: "Button Group | Wuko",
 };
 
 const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
@@ -52,7 +52,7 @@ export default function ButtonGroupPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          ButtonGroup
+          Button Group
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Joins adjacent buttons into one control: a split button, a pager, a

@@ -67,9 +67,13 @@ const TOKENS_SNIPPET = `@import "tailwindcss";
   --color-wuko-gold: var(--wuko-gold);
 }`;
 
+const REGISTRY_SNIPPET = `{
+  "registries": {
+    "@wuko": "https://www.wuko.dev/r/{name}.json"
+  }
+}`;
+
 export default function InstallationPage() {
-  const themeCommand = `npx shadcn@latest add ${getRegistryItemUrl("theme")}
-npx shadcn@latest add ${getRegistryItemUrl("base")}`;
   const installCommand = `npx shadcn@latest add ${getRegistryItemUrl("button")}`;
 
   return (
@@ -82,9 +86,9 @@ npx shadcn@latest add ${getRegistryItemUrl("base")}`;
           Installation
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
-          Add Wuko&apos;s shadcn-style component registry to your project.
-          Components land directly in your codebase, themed by Wuko&apos;s
-          role tokens, ready to customize.
+          One command adds a Wuko component to your project, along with the
+          theme it needs. Components land in your codebase as source, ready
+          to customize.
         </p>
       </header>
 
@@ -94,27 +98,58 @@ npx shadcn@latest add ${getRegistryItemUrl("base")}`;
         Tailwind v3, migrate to v4 before continuing.
       </InfoCallout>
 
-      <H2 id="initialize-shadcn">1. Initialize shadcn</H2>
+      <H2 id="add-a-component">1. Add a component</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Wuko components are distributed through the shadcn CLI. Run{" "}
-        <code>init</code> once in your project. It creates{" "}
-        <code>components.json</code> and adds <code>lib/utils.ts</code> with the{" "}
-        <code>cn</code> helper.
+        One command, from the root of your project:
       </p>
-      <CodeBlock filename="terminal" lang="bash" code="npx shadcn@latest init" />
-
-      <H2 id="set-up-tokens">2. Set up Wuko&apos;s role tokens</H2>
-      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Install the theme, then the base styles. The theme writes Wuko&apos;s
-        public role tokens for both dark and light modes into your stylesheet
-        and wires them as Tailwind v4 utility classes (
-        <code>bg-wuko-card</code>, <code>text-wuko-text</code>, and so on).
-      </p>
-      <CodeBlock filename="terminal" lang="bash" code={themeCommand} />
+      <CodeBlock filename="terminal" lang="bash" code={installCommand} />
       <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
-        Prefer to do it by hand? Paste the block below into your{" "}
-        <code>app/globals.css</code> (or wherever you import Tailwind)
-        instead. It is the same result.
+        That is the whole setup. The command does three things:
+      </p>
+      <ul className="mb-4 mt-2 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-wuko-text">
+        <li>
+          Copies the component into <code>components/ui</code> and installs the
+          packages it needs.
+        </li>
+        <li>
+          Adds Wuko&apos;s theme and base styles to your stylesheet, the first
+          time. Every component brings them along, so there is no separate
+          Wuko setup step.
+        </li>
+        <li>
+          Offers to create <code>components.json</code> if your project does
+          not have one yet. Say yes.
+        </li>
+      </ul>
+      <InfoCallout title="Why the command says shadcn">
+        <code>shadcn</code> is the installer, the way <code>npm</code> is an
+        installer. It copies Wuko&apos;s files into your project and then
+        steps away. Nothing from shadcn/ui ends up in your app, and you do not
+        install it as a dependency.
+      </InfoCallout>
+
+      <H2 id="shorter-commands">2. Optional: shorter commands</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        To write <code>@wuko/button</code> instead of the full address, add
+        Wuko to the <code>registries</code> in your{" "}
+        <code>components.json</code>:
+      </p>
+      <CodeBlock
+        filename="components.json"
+        lang="json"
+        code={REGISTRY_SNIPPET}
+      />
+      <CodeBlock
+        filename="terminal"
+        lang="bash"
+        code="npx shadcn@latest add @wuko/button @wuko/input @wuko/card"
+      />
+
+      <H2 id="set-up-tokens">Doing it by hand</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        If you would rather not use the CLI, copy a component from the Manual
+        tab on its page and paste the block below into your{" "}
+        <code>app/globals.css</code>. It is what the theme installs.
       </p>
       <CodeBlock
         filename="app/globals.css"
@@ -122,19 +157,13 @@ npx shadcn@latest add ${getRegistryItemUrl("base")}`;
         code={TOKENS_SNIPPET}
       />
       <p className="mt-3 text-[13px] leading-relaxed text-wuko-text-muted">
-        Without the tokens, Wuko components install but render with undefined
-        utility classes. <code>tw-animate-css</code> drives the open and close
-        animations on Select and DropdownMenu; <code>shadcn init</code> adds
-        it for you.
+        <code>tw-animate-css</code> drives the open and close animations on
+        menus and dialogs. The CLI adds it when it creates{" "}
+        <code>components.json</code>; by hand, install it and keep the import
+        above.
       </p>
 
-      <H2 id="add-a-component">3. Add a component</H2>
-      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Pull any Wuko primitive into your codebase via the shadcn CLI:
-      </p>
-      <CodeBlock filename="terminal" lang="bash" code={installCommand} />
-
-      <H2 id="verify-theming">4. Verify theming</H2>
+      <H2 id="verify-theming">3. Check the theme</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
         The component lands at <code>components/ui/button.tsx</code>{" "}
         (per your <code>components.json</code> aliases). To verify the role

@@ -9,7 +9,7 @@ import { Button } from "@/registry/default/ui/button";
 import { EmptyState } from "@/registry/default/ui/empty-state";
 
 export const metadata = {
-  title: "EmptyState | Wuko",
+  title: "Empty State | Wuko",
 };
 
 const USAGE_SAMPLE = `import { Inbox } from "lucide-react";
@@ -89,7 +89,7 @@ export default function EmptyStatePage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          EmptyState
+          Empty State
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           What to show when a list, table, or search has nothing in it: say
