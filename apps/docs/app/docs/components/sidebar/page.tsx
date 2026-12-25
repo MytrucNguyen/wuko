@@ -17,7 +17,7 @@ export const metadata = {
 
 const USAGE_SAMPLE = `import { Home, Settings, Users } from "lucide-react";
 
-import { Sidebar, SidebarLink, SidebarSection } from "@/components/ui/sidebar";
+import { Sidebar, SidebarLink, SidebarSection } from "wuko";
 
 export function Example() {
   return (

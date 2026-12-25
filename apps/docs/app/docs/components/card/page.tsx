@@ -9,7 +9,7 @@ export const metadata = {
   title: "Card | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Card } from "@/components/ui/card";
+const USAGE_SAMPLE = `import { Card } from "wuko";
 
 export function Example() {
   return (

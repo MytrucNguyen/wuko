@@ -25,7 +25,7 @@ const USAGE_SAMPLE = `import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "wuko";
 
 export function Example() {
   return (

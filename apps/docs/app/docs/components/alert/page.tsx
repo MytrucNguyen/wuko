@@ -11,7 +11,7 @@ export const metadata = {
   title: "Alert | Wuko",
 };
 
-const VARIANTS_SAMPLE = `import { Alert } from "@/components/ui/alert";
+const VARIANTS_SAMPLE = `import { Alert } from "wuko";
 
 export function AlertVariants() {
   return (
@@ -35,7 +35,7 @@ const CLOSE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { Alert } from "@/components/ui/alert";
+import { Alert } from "wuko";
 
 export function DismissibleAlert() {
   const [open, setOpen] = useState(true);

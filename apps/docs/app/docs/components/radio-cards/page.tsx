@@ -6,10 +6,10 @@ import { PropsTable } from "@/components/docs/props-table";
 import { RadioCards, RadioCardsItem } from "@/registry/default/ui/radio-cards";
 
 export const metadata = {
-  title: "RadioCards | Wuko",
+  title: "Radio Cards | Wuko",
 };
 
-const USAGE_SAMPLE = `import { RadioCards, RadioCardsItem } from "@/components/ui/radio-cards";
+const USAGE_SAMPLE = `import { RadioCards, RadioCardsItem } from "wuko";
 
 export function Example() {
   return (
@@ -79,7 +79,7 @@ export default function RadioCardsPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          RadioCards
+          Radio Cards
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A radio group where each option is a whole card. Use it when options

@@ -13,7 +13,7 @@ import {
 } from "@/registry/default/ui/context-menu";
 
 export const metadata = {
-  title: "ContextMenu | Wuko",
+  title: "Context Menu | Wuko",
 };
 
 const USAGE_SAMPLE = `import {
@@ -23,7 +23,7 @@ const USAGE_SAMPLE = `import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from "@/components/ui/context-menu";
+} from "wuko";
 
 export function Example() {
   return (
@@ -96,7 +96,7 @@ export default function ContextMenuPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          ContextMenu
+          Context Menu
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A menu opened by right-click or long-press on an area. Use it for

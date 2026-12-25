@@ -33,18 +33,18 @@ import {
 } from "@/registry/default/ui/dropdown-menu";
 
 export const metadata = {
-  title: "DropdownMenu | Wuko",
+  title: "Dropdown Menu | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "wuko";
 
 export function Example() {
   return (
@@ -383,7 +383,7 @@ export default function DropdownMenuPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          DropdownMenu
+          Dropdown Menu
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Displays a menu of actions or options triggered by a button. Supports

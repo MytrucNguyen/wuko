@@ -1,5 +1,4 @@
 import { CodeBlock } from "@/components/docs/code-block";
-import { getRegistryItemUrl } from "@/lib/registry/base-url";
 import { getRegistrySource } from "@/lib/registry/build-item";
 import {
   Tabs,
@@ -12,27 +11,41 @@ export interface InstallationTabsProps {
   name: string;
 }
 
+/** Names a component file exports, in source order, for the import line. */
+function exportedNames(source: string): string[] {
+  const names: string[] = [];
+  for (const match of source.matchAll(
+    /^export (?:const|function) ([A-Za-z]\w*)/gm,
+  )) {
+    if (!names.includes(match[1])) names.push(match[1]);
+  }
+  return names;
+}
+
 export async function InstallationTabs({ name }: InstallationTabsProps) {
-  const namespacedCommand = `npx shadcn@latest add @wuko/${name}`;
-  const urlCommand = `npx shadcn@latest add ${getRegistryItemUrl(name)}`;
   const sourceContent = await getRegistrySource(name);
+  const names = exportedNames(sourceContent);
+  const oneLine = `import { ${names.join(", ")} } from "wuko";`;
+  const importLine =
+    oneLine.length <= 80
+      ? oneLine
+      : `import {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "wuko";`;
 
   return (
-    <Tabs defaultValue="command" className="mb-3">
+    // "Package" is the way in: install once, import what you need.
+    // "Source" is the component file itself, for reading or forking.
+    <Tabs defaultValue="package" className="mb-3">
       <TabsList>
-        <TabsTrigger value="command">Command</TabsTrigger>
-        <TabsTrigger value="url">URL</TabsTrigger>
-        <TabsTrigger value="manual">Manual</TabsTrigger>
+        <TabsTrigger value="package">Package</TabsTrigger>
+        <TabsTrigger value="source">Source</TabsTrigger>
       </TabsList>
-      <TabsContent value="command">
-        <CodeBlock filename="terminal" lang="bash" code={namespacedCommand} />
+      <TabsContent value="package" className="space-y-3">
+        <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
+        <CodeBlock filename="import" lang="tsx" code={importLine} />
       </TabsContent>
-      <TabsContent value="url">
-        <CodeBlock filename="terminal" lang="bash" code={urlCommand} />
-      </TabsContent>
-      <TabsContent value="manual">
+      <TabsContent value="source">
         <CodeBlock
-          filename={`components/ui/${name}.tsx`}
+          filename={`${name}.tsx`}
           lang="tsx"
           code={sourceContent}
         />

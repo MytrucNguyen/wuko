@@ -9,10 +9,10 @@ import {
 } from "@/registry/default/ui/toggle-group";
 
 export const metadata = {
-  title: "ToggleGroup | Wuko",
+  title: "Toggle Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+const USAGE_SAMPLE = `import { ToggleGroup, ToggleGroupItem } from "wuko";
 
 export function Example() {
   return (
@@ -83,7 +83,7 @@ export default function ToggleGroupPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          ToggleGroup
+          Toggle Group
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A segmented control: a row of buttons where one, or several, are

@@ -10,13 +10,8 @@ export const metadata = {
   title: "Quick Start | Wuko",
 };
 
-const INSTALL_COMMAND =
-  "npx shadcn@latest add @wuko/card @wuko/avatar @wuko/input @wuko/button";
 
-const PROFILE_CARD_SAMPLE = `import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+const PROFILE_CARD_SAMPLE = `import { Avatar, Button, Card, Input } from "wuko";
 
 export function ProfileCard() {
   return (
@@ -56,12 +51,12 @@ export default function QuickStartPage() {
         </p>
       </header>
 
-      <H2 id="install">Install the pieces</H2>
+      <H2 id="install">Install Wuko</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        With the theme and base styles in place (see Installation), add the
-        four components this example uses.
+        One package holds every component. If you have not set it up yet,
+        Installation takes two steps.
       </p>
-      <CodeBlock filename="terminal" lang="bash" code={INSTALL_COMMAND} />
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
 
       <H2 id="example">A profile card, end to end</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">

@@ -6,10 +6,10 @@ import { PropsTable } from "@/components/docs/props-table";
 import { AspectRatio } from "@/registry/default/ui/aspect-ratio";
 
 export const metadata = {
-  title: "AspectRatio | Wuko",
+  title: "Aspect Ratio | Wuko",
 };
 
-const USAGE_SAMPLE = `import { AspectRatio } from "@/components/ui/aspect-ratio";
+const USAGE_SAMPLE = `import { AspectRatio } from "wuko";
 
 export function Example() {
   return (
@@ -53,7 +53,7 @@ export default function AspectRatioPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          AspectRatio
+          Aspect Ratio
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Holds its content at a fixed width-to-height ratio, so images and

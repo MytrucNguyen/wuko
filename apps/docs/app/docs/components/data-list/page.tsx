@@ -11,15 +11,10 @@ import {
 } from "@/registry/default/ui/data-list";
 
 export const metadata = {
-  title: "DataList | Wuko",
+  title: "Data List | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  DataList,
-  DataListItem,
-  DataListLabel,
-  DataListValue,
-} from "@/components/ui/data-list";
+const USAGE_SAMPLE = `import { DataList, DataListItem, DataListLabel, DataListValue } from "wuko";
 
 export function Example() {
   return (
@@ -70,7 +65,7 @@ export default function DataListPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          DataList
+          Data List
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Label and value pairs: an order summary, a profile, a block of

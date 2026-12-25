@@ -16,14 +16,14 @@ export const metadata = {
   title: "Navbar | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
+  Button,
   Navbar,
   NavbarActions,
   NavbarBrand,
   NavbarLink,
   NavbarNav,
-} from "@/components/ui/navbar";
+} from "wuko";
 
 export function Example() {
   return (

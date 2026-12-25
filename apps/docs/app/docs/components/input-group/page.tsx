@@ -10,14 +10,10 @@ import {
 } from "@/registry/default/ui/input-group";
 
 export const metadata = {
-  title: "InputGroup | Wuko",
+  title: "Input Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+const USAGE_SAMPLE = `import { InputGroup, InputGroupAddon, InputGroupInput } from "wuko";
 
 export function Example() {
   return (
@@ -71,7 +67,7 @@ export default function InputGroupPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          InputGroup
+          Input Group
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Joins an input with text or icons on either side: a URL prefix, a

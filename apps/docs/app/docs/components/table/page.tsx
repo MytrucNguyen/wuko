@@ -35,7 +35,7 @@ const USAGE_SAMPLE = `import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "wuko";
 
 export function Example() {
   return (
@@ -103,15 +103,15 @@ const FOOTER_SAMPLE = `<Table>
 
 const ACTIONS_SAMPLE = `import { MoreHorizontal } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "wuko";
 
 <Table>
   <TableHeader>
@@ -160,7 +160,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";`;
+} from "wuko";
+`;
 
 const SUB_COMPONENTS_ROWS = [
   {

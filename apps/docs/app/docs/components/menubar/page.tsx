@@ -25,7 +25,7 @@ const USAGE_SAMPLE = `import {
   MenubarSeparator,
   MenubarShortcut,
   MenubarTrigger,
-} from "@/components/ui/menubar";
+} from "wuko";
 
 export function Example() {
   return (

@@ -11,15 +11,10 @@ import {
 } from "@/registry/default/ui/input-otp";
 
 export const metadata = {
-  title: "InputOTP | Wuko",
+  title: "Input OTP | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
+const USAGE_SAMPLE = `import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "wuko";
 
 export function Example() {
   return (
@@ -99,7 +94,7 @@ export default function InputOTPPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          InputOTP
+          Input OTP
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A one-time-code field with one box per character. It is a single

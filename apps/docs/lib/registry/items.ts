@@ -5,7 +5,7 @@ export const REGISTRY_AUTHOR = "Wuko (https://github.com/MytrucNguyen/wuko)";
 
 export const REGISTRY_NAME = "wuko";
 
-export const REGISTRY_ITEMS: RegistrySource[] = [
+const ITEMS: RegistrySource[] = [
   {
     name: "theme",
     type: "registry:theme",
@@ -1155,6 +1155,23 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     ],
   },
 ];
+
+// Every component needs the tokens (theme) and the base styles. Making them
+// registry dependencies of each component means one `shadcn add` installs
+// everything: there is no separate "set up Wuko" step to forget.
+const FOUNDATION = ["theme", "base"].map((name) => getRegistryItemUrl(name));
+
+export const REGISTRY_ITEMS: RegistrySource[] = ITEMS.map((item) =>
+  item.type === "registry:ui"
+    ? {
+        ...item,
+        registryDependencies: [
+          ...FOUNDATION,
+          ...(item.registryDependencies ?? []),
+        ],
+      }
+    : item,
+);
 
 export function getRegistryItem(name: string): RegistrySource | undefined {
   return REGISTRY_ITEMS.find((item) => item.name === name);

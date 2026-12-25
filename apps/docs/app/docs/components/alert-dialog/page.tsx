@@ -17,11 +17,10 @@ import {
 import { Button } from "@/registry/default/ui/button";
 
 export const metadata = {
-  title: "AlertDialog | Wuko",
+  title: "Alert Dialog | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button } from "@/components/ui/button";
-import {
+const USAGE_SAMPLE = `import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -31,7 +30,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+  Button,
+} from "wuko";
 
 export function Example() {
   return (
@@ -98,7 +98,7 @@ export default function AlertDialogPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          AlertDialog
+          Alert Dialog
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A confirmation that must be answered before anything else. Use it

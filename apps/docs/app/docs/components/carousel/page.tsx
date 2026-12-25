@@ -21,7 +21,7 @@ const USAGE_SAMPLE = `import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
+} from "wuko";
 
 export function Example() {
   return (

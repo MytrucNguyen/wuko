@@ -1,0 +1,36 @@
+name: Release
+
+# Publishes the wuko package to npm when a GitHub release is published.
+# Requires an NPM_TOKEN repository secret with publish access.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -F wuko build
+      - name: Check the tag matches the package version
+        working-directory: packages/wuko
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match package version $version"
+            exit 1
+          fi
+      - run: npm publish --provenance --access public
+        working-directory: packages/wuko
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

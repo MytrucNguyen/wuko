@@ -25,7 +25,7 @@ const USAGE_SAMPLE = `import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@/components/ui/pagination";
+} from "wuko";
 
 export function Example() {
   return (

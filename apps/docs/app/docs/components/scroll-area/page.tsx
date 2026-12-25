@@ -6,10 +6,10 @@ import { PropsTable } from "@/components/docs/props-table";
 import { ScrollArea } from "@/registry/default/ui/scroll-area";
 
 export const metadata = {
-  title: "ScrollArea | Wuko",
+  title: "Scroll Area | Wuko",
 };
 
-const USAGE_SAMPLE = `import { ScrollArea } from "@/components/ui/scroll-area";
+const USAGE_SAMPLE = `import { ScrollArea } from "wuko";
 
 export function Example() {
   return (
@@ -69,7 +69,7 @@ export default function ScrollAreaPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          ScrollArea
+          Scroll Area
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           A scroll container with a thin, themed scrollbar that looks the same

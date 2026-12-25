@@ -9,13 +9,10 @@ import {
 } from "@/registry/default/ui/checkbox-cards";
 
 export const metadata = {
-  title: "CheckboxCards | Wuko",
+  title: "Checkbox Cards | Wuko",
 };
 
-const USAGE_SAMPLE = `import {
-  CheckboxCards,
-  CheckboxCardsItem,
-} from "@/components/ui/checkbox-cards";
+const USAGE_SAMPLE = `import { CheckboxCards, CheckboxCardsItem } from "wuko";
 
 export function Example() {
   return (
@@ -81,7 +78,7 @@ export default function CheckboxCardsPage() {
           Components
         </div>
         <h1 className="mb-3 text-4xl font-extrabold tracking-tight text-wuko-heading">
-          CheckboxCards
+          Checkbox Cards
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
           Checkboxes where each option is a whole card. Use it when options

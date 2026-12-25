@@ -23,19 +23,17 @@ export const metadata = {
 };
 
 const USAGE_SAMPLE = `import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
   Field,
   FieldControl,
   FieldError,
   FieldHint,
   FieldLabel,
-} from "@/components/ui/field";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "wuko";
 
 export function Example() {
   return (
