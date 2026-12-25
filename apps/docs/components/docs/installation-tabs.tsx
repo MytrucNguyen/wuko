@@ -39,7 +39,7 @@ export async function InstallationTabs({ name }: InstallationTabsProps) {
         <TabsTrigger value="package">Package</TabsTrigger>
         <TabsTrigger value="source">Source</TabsTrigger>
       </TabsList>
-      <TabsContent value="package">
+      <TabsContent value="package" className="space-y-3">
         <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
         <CodeBlock filename="import" lang="tsx" code={importLine} />
       </TabsContent>
