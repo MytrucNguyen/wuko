@@ -145,7 +145,7 @@ export default function ModalPage() {
         Modal is a convenience wrapper over the{" "}
         <a
           href="/docs/components/dialog"
-          className="text-wuko-accent underline-offset-4 hover:underline"
+          className="text-wuko-accent underline underline-offset-4"
         >
           Dialog
         </a>{" "}
@@ -214,8 +214,8 @@ export default function ModalPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Input", path: "/docs/components/input" }}
-        next={{ title: "Pagination", path: "/docs/components/pagination" }}
+        prev={{ title: "Menubar", path: "/docs/components/menubar" }}
+        next={{ title: "NativeSelect", path: "/docs/components/native-select" }}
       />
     </>
   );

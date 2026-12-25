@@ -195,7 +195,7 @@ export default function DialogPage() {
       </ul>
 
       <Pager
-        prev={{ title: "DataTable", path: "/docs/components/data-table" }}
+        prev={{ title: "DatePicker", path: "/docs/components/date-picker" }}
         next={{ title: "DropdownMenu", path: "/docs/components/dropdown-menu" }}
       />
     </>

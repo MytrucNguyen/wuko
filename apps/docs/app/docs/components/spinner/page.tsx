@@ -105,7 +105,7 @@ export default function SpinnerPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Skeleton", path: "/docs/components/skeleton" }}
+        prev={{ title: "Slider", path: "/docs/components/slider" }}
         next={{ title: "Table", path: "/docs/components/table" }}
       />
     </>

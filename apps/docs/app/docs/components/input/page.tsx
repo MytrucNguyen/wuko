@@ -312,8 +312,8 @@ export default function InputPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Field", path: "/docs/components/field" }}
-        next={{ title: "Modal", path: "/docs/components/modal" }}
+        prev={{ title: "HoverCard", path: "/docs/components/hover-card" }}
+        next={{ title: "InputGroup", path: "/docs/components/input-group" }}
       />
     </>
   );

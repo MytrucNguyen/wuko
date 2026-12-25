@@ -98,8 +98,8 @@ export default function CardPage() {
       <PropsTable rows={PROPS_ROWS} />
 
       <Pager
-        prev={{ title: "Button", path: "/docs/components/button" }}
-        next={{ title: "Checkbox", path: "/docs/components/checkbox" }}
+        prev={{ title: "Calendar", path: "/docs/components/calendar" }}
+        next={{ title: "Carousel", path: "/docs/components/carousel" }}
       />
     </>
   );

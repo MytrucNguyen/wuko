@@ -246,7 +246,7 @@ export default function ButtonPage() {
 
       <Pager
         prev={{ title: "Breadcrumb", path: "/docs/components/breadcrumb" }}
-        next={{ title: "Card", path: "/docs/components/card" }}
+        next={{ title: "ButtonGroup", path: "/docs/components/button-group" }}
       />
     </>
   );

@@ -91,22 +91,6 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     },
   },
   {
-    name: "placeholder",
-    type: "registry:ui",
-    title: "Placeholder",
-    description:
-      "Phase 3 plumbing test for the Wuko registry. Real primitives ship from Phase 5 onward.",
-    author: REGISTRY_AUTHOR,
-    files: [
-      {
-        diskPath: "registry/default/ui/placeholder.tsx",
-        registryPath: "ui/placeholder.tsx",
-        type: "registry:ui",
-        target: "",
-      },
-    ],
-  },
-  {
     name: "button",
     type: "registry:ui",
     title: "Button",
@@ -183,7 +167,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     type: "registry:ui",
     title: "Badge",
     description:
-      "Compact status indicator. Six variants (default, teal, success, warning, danger, outline) using the role-token color set with tinted backgrounds and matching foreground text.",
+      "Compact status indicator. Six variants (default, accent, success, warning, danger, outline) using the role-token color set with tinted backgrounds and matching foreground text.",
     author: REGISTRY_AUTHOR,
     dependencies: ["tailwind-merge"],
     files: [
@@ -306,7 +290,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     author: REGISTRY_AUTHOR,
     // Pinned to the major the component is written against: left unpinned,
     // fresh installs resolved to v9 while the code still targeted v8.
-    dependencies: ["@tanstack/react-table@^9.3.8"],
+    dependencies: ["@tanstack/react-table@^9.3.8", "lucide-react"],
     // Full URLs rather than "@wuko/..." names, so the item also resolves
     // when installed by URL without the @wuko namespace in components.json.
     registryDependencies: [
@@ -332,7 +316,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     description:
       "A menu that opens from a button trigger, with item, label, separator, and checkbox/radio sub-components. Built on Radix UI for full keyboard navigation and accessibility.",
     author: REGISTRY_AUTHOR,
-    dependencies: ["tailwind-merge", "@radix-ui/react-dropdown-menu"],
+    dependencies: ["tailwind-merge", "@radix-ui/react-dropdown-menu", "lucide-react"],
     files: [
       {
         diskPath: "registry/default/ui/dropdown-menu.tsx",
@@ -349,7 +333,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     description:
       "A checkbox with checked, unchecked, and indeterminate states. Built on Radix Checkbox for full keyboard support and accessibility.",
     author: REGISTRY_AUTHOR,
-    dependencies: ["tailwind-merge", "@radix-ui/react-checkbox"],
+    dependencies: ["tailwind-merge", "@radix-ui/react-checkbox", "lucide-react"],
     files: [
       {
         diskPath: "registry/default/ui/checkbox.tsx",
@@ -400,7 +384,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     description:
       "A dropdown menu of options triggered by a button. Built on Radix Select with full keyboard navigation, search-as-you-type, and an opinionated trigger style matching Input.",
     author: REGISTRY_AUTHOR,
-    dependencies: ["tailwind-merge", "@radix-ui/react-select"],
+    dependencies: ["tailwind-merge", "@radix-ui/react-select", "lucide-react"],
     files: [
       {
         diskPath: "registry/default/ui/select.tsx",
@@ -681,6 +665,469 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
       {
         diskPath: "registry/default/ui/toast.tsx",
         registryPath: "ui/toast.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "alert-dialog",
+    type: "registry:ui",
+    title: "AlertDialog",
+    description:
+      "A confirmation that must be answered before anything else. Use it for destructive or irreversible actions; for everything else use Dialog or Modal.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-alert-dialog", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/alert-dialog.tsx",
+        registryPath: "ui/alert-dialog.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "aspect-ratio",
+    type: "registry:ui",
+    title: "AspectRatio",
+    description:
+      "Holds its content at a fixed width-to-height ratio, so images and embeds do not shift the page while they load.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["@radix-ui/react-aspect-ratio"],
+    files: [
+      {
+        diskPath: "registry/default/ui/aspect-ratio.tsx",
+        registryPath: "ui/aspect-ratio.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "button-group",
+    type: "registry:ui",
+    title: "ButtonGroup",
+    description:
+      "Joins adjacent buttons into one control: a split button, a pager, a small toolbar cluster.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge"],
+    files: [
+      {
+        diskPath: "registry/default/ui/button-group.tsx",
+        registryPath: "ui/button-group.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "calendar",
+    type: "registry:ui",
+    title: "Calendar",
+    description:
+      "A month grid for picking a day, several days, or a range. Built on react-day-picker.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "react-day-picker", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/calendar.tsx",
+        registryPath: "ui/calendar.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "carousel",
+    type: "registry:ui",
+    title: "Carousel",
+    description:
+      "A swipeable row of slides with previous and next buttons. Built on Embla.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "embla-carousel-react", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/carousel.tsx",
+        registryPath: "ui/carousel.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "chart",
+    type: "registry:ui",
+    title: "Chart",
+    description:
+      "Themed charts. Recharts draws the bars, lines and areas; ChartContainer sizes the chart, feeds it Wuko's colors, and gives it an accessible name, with a matching tooltip and legend.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "recharts"],
+    files: [
+      {
+        diskPath: "registry/default/ui/chart.tsx",
+        registryPath: "ui/chart.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "checkbox-cards",
+    type: "registry:ui",
+    title: "CheckboxCards",
+    description:
+      "Checkboxes where each option is a whole card. Use it when options need a title and a line of description, and any number can be picked.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-checkbox", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/checkbox-cards.tsx",
+        registryPath: "ui/checkbox-cards.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "collapsible",
+    type: "registry:ui",
+    title: "Collapsible",
+    description:
+      "One section that shows and hides. For a stack of sections where opening one closes the others, use Accordion.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-collapsible", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/collapsible.tsx",
+        registryPath: "ui/collapsible.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "context-menu",
+    type: "registry:ui",
+    title: "ContextMenu",
+    description:
+      "A menu opened by right-click or long-press on an area. Use it for shortcuts to actions that are also available somewhere visible.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-context-menu", "lucide-react", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/context-menu.tsx",
+        registryPath: "ui/context-menu.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "data-list",
+    type: "registry:ui",
+    title: "DataList",
+    description:
+      "Label and value pairs: an order summary, a profile, a block of metadata.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge"],
+    files: [
+      {
+        diskPath: "registry/default/ui/data-list.tsx",
+        registryPath: "ui/data-list.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "date-picker",
+    type: "registry:ui",
+    title: "DatePicker",
+    description:
+      "A single-date field: a trigger that opens a Calendar in a Popover. For a range or an always-visible grid, use Calendar directly.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "lucide-react"],
+    registryDependencies: [
+      getRegistryItemUrl("calendar"),
+      getRegistryItemUrl("popover"),
+    ],
+    files: [
+      {
+        diskPath: "registry/default/ui/date-picker.tsx",
+        registryPath: "ui/date-picker.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "file-upload",
+    type: "registry:ui",
+    title: "FileUpload",
+    description:
+      "A drop zone with a list of chosen files. It collects files; sending them is up to you.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/file-upload.tsx",
+        registryPath: "ui/file-upload.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "hover-card",
+    type: "registry:ui",
+    title: "HoverCard",
+    description:
+      "A preview that appears when a link is hovered or focused, for sighted pointer users.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-hover-card", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/hover-card.tsx",
+        registryPath: "ui/hover-card.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "input-group",
+    type: "registry:ui",
+    title: "InputGroup",
+    description:
+      "Joins an input with text or icons on either side: a URL prefix, a currency, a unit.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge"],
+    files: [
+      {
+        diskPath: "registry/default/ui/input-group.tsx",
+        registryPath: "ui/input-group.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "input-otp",
+    type: "registry:ui",
+    title: "InputOTP",
+    description:
+      "A one-time-code field with one box per character. It is a single input underneath, so paste and SMS autofill work.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "input-otp"],
+    files: [
+      {
+        diskPath: "registry/default/ui/input-otp.tsx",
+        registryPath: "ui/input-otp.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "kbd",
+    type: "registry:ui",
+    title: "Kbd",
+    description:
+      "A keyboard key, for documenting shortcuts.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge"],
+    files: [
+      {
+        diskPath: "registry/default/ui/kbd.tsx",
+        registryPath: "ui/kbd.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "menubar",
+    type: "registry:ui",
+    title: "Menubar",
+    description:
+      "A desktop-style menu bar, like File, Edit and View in an editor. For site navigation use NavigationMenu.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-menubar", "lucide-react", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/menubar.tsx",
+        registryPath: "ui/menubar.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "native-select",
+    type: "registry:ui",
+    title: "NativeSelect",
+    description:
+      "A styled native select. Prefer it on phones and in plain forms: it uses the platform picker and submits with no extra wiring.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/native-select.tsx",
+        registryPath: "ui/native-select.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "navbar",
+    type: "registry:ui",
+    title: "Navbar",
+    description:
+      "The bar across the top of an app: brand, primary links, and actions.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-slot"],
+    files: [
+      {
+        diskPath: "registry/default/ui/navbar.tsx",
+        registryPath: "ui/navbar.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "navigation-menu",
+    type: "registry:ui",
+    title: "NavigationMenu",
+    description:
+      "Site navigation with optional dropdown panels for groups of links.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-navigation-menu", "lucide-react", "tw-animate-css"],
+    files: [
+      {
+        diskPath: "registry/default/ui/navigation-menu.tsx",
+        registryPath: "ui/navigation-menu.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "page-header",
+    type: "registry:ui",
+    title: "PageHeader",
+    description:
+      "The title block at the top of a page: title, description, and the page's main actions.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge"],
+    files: [
+      {
+        diskPath: "registry/default/ui/page-header.tsx",
+        registryPath: "ui/page-header.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "radio-cards",
+    type: "registry:ui",
+    title: "RadioCards",
+    description:
+      "A radio group where each option is a whole card. Use it when options need a title and a line of description, and exactly one can be picked.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-radio-group"],
+    files: [
+      {
+        diskPath: "registry/default/ui/radio-cards.tsx",
+        registryPath: "ui/radio-cards.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "resizable",
+    type: "registry:ui",
+    title: "Resizable",
+    description:
+      "Panels the user can resize by dragging the handle between them. Built on react-resizable-panels.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "react-resizable-panels", "lucide-react"],
+    files: [
+      {
+        diskPath: "registry/default/ui/resizable.tsx",
+        registryPath: "ui/resizable.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "scroll-area",
+    type: "registry:ui",
+    title: "ScrollArea",
+    description:
+      "A scroll container with a thin, themed scrollbar that looks the same on every platform.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-scroll-area"],
+    files: [
+      {
+        diskPath: "registry/default/ui/scroll-area.tsx",
+        registryPath: "ui/scroll-area.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "sidebar",
+    type: "registry:ui",
+    title: "Sidebar",
+    description:
+      "A vertical navigation column with titled groups of links.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-slot"],
+    files: [
+      {
+        diskPath: "registry/default/ui/sidebar.tsx",
+        registryPath: "ui/sidebar.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "slider",
+    type: "registry:ui",
+    title: "Slider",
+    description:
+      "Pick a number, or a range, by dragging along a track.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-slider"],
+    files: [
+      {
+        diskPath: "registry/default/ui/slider.tsx",
+        registryPath: "ui/slider.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "toggle-group",
+    type: "registry:ui",
+    title: "ToggleGroup",
+    description:
+      "A segmented control: a row of buttons where one, or several, are pressed.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "@radix-ui/react-toggle-group"],
+    files: [
+      {
+        diskPath: "registry/default/ui/toggle-group.tsx",
+        registryPath: "ui/toggle-group.tsx",
         type: "registry:ui",
         target: "",
       },

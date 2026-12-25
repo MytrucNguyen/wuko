@@ -9,6 +9,8 @@ function cn(...classes: Array<string | false | null | undefined>): string {
 
 export type BadgeVariant =
   | "default"
+  | "accent"
+  /** @deprecated Use "accent". The accent color is themeable, so it is not always teal. */
   | "teal"
   | "success"
   | "warning"
@@ -17,13 +19,14 @@ export type BadgeVariant =
 
 const variantClasses: Record<BadgeVariant, string> = {
   default: "bg-wuko-card text-wuko-text border-wuko-border",
-  teal: "bg-wuko-accent/15 text-wuko-accent border-wuko-accent/30",
+  accent: "bg-wuko-accent/10 text-wuko-accent border-wuko-accent/30",
+  teal: "bg-wuko-accent/10 text-wuko-accent border-wuko-accent/30",
   success:
-    "bg-wuko-success-fg/15 text-wuko-success-fg border-wuko-success-fg/30",
+    "bg-wuko-success-fg/10 text-wuko-success-fg border-wuko-success-fg/30",
   warning:
-    "bg-wuko-warning-fg/15 text-wuko-warning-fg border-wuko-warning-fg/30",
+    "bg-wuko-warning-fg/10 text-wuko-warning-fg border-wuko-warning-fg/30",
   danger:
-    "bg-wuko-danger-fg/15 text-wuko-danger-fg border-wuko-danger-fg/30",
+    "bg-wuko-danger-fg/10 text-wuko-danger-fg border-wuko-danger-fg/30",
   outline: "bg-transparent text-wuko-text border-wuko-border",
 };
 

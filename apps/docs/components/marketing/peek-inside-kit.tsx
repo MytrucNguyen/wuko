@@ -109,7 +109,7 @@ export function PeekInsideKit() {
                     Component librarian · 9 tails
                   </div>
                 </div>
-                <Badge variant="teal">Pro</Badge>
+                <Badge variant="accent">Pro</Badge>
               </div>
               <p className="text-[13px] leading-relaxed text-wuko-text-muted">
                 Curates a library of small, sharp tools so your team can ship

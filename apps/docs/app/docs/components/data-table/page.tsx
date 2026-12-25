@@ -242,6 +242,13 @@ const PROPS_ROWS = [
       "When true, renders a Columns dropdown menu in the header bar for toggling column visibility.",
   },
   {
+    name: "onSelectedRowsChange",
+    type: "(rows: TData[]) => void",
+    default: "—",
+    description:
+      "Called with the data of the selected rows whenever the selection changes. Use it to drive bulk actions.",
+  },
+  {
     name: "emptyState",
     type: "ReactNode",
     default: '"No results."',
@@ -286,7 +293,7 @@ export default function DataTablePage() {
         definitions follow{" "}
         <a
           href="https://tanstack.com/table/latest/docs/api/core/column-def"
-          className="text-wuko-accent underline-offset-4 hover:underline"
+          className="text-wuko-accent underline underline-offset-4"
         >
           TanStack Table&apos;s API
         </a>
@@ -384,7 +391,7 @@ export default function DataTablePage() {
         For more advanced patterns, see{" "}
         <a
           href="https://tanstack.com/table/latest/docs/introduction"
-          className="text-wuko-accent underline-offset-4 hover:underline"
+          className="text-wuko-accent underline underline-offset-4"
         >
           TanStack Table&apos;s documentation
         </a>
@@ -420,8 +427,8 @@ export default function DataTablePage() {
       </ul>
 
       <Pager
-        prev={{ title: "Command", path: "/docs/components/command" }}
-        next={{ title: "Dialog", path: "/docs/components/dialog" }}
+        prev={{ title: "DataList", path: "/docs/components/data-list" }}
+        next={{ title: "DatePicker", path: "/docs/components/date-picker" }}
       />
     </>
   );

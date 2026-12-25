@@ -16,7 +16,7 @@ export function PasswordExample() {
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="hover:text-wuko-heading"
+          className="inline-flex size-6 items-center justify-center rounded hover:text-wuko-heading"
           aria-label={show ? "Hide password" : "Show password"}
         >
           {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

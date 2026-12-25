@@ -30,7 +30,7 @@ const USAGE_SAMPLE = `import {
 export function Example() {
   return (
     <Select>
-      <SelectTrigger className="w-45">
+      <SelectTrigger aria-label="Fruit" className="w-45">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
@@ -57,7 +57,7 @@ const STRUCTURE_SAMPLE = `Select
         └── SelectItem`;
 
 const GROUPS_SAMPLE = `<Select>
-  <SelectTrigger className="w-50">
+  <SelectTrigger aria-label="Fruit" className="w-50">
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -76,7 +76,7 @@ const GROUPS_SAMPLE = `<Select>
 </Select>`;
 
 const SCROLLABLE_SAMPLE = `<Select>
-  <SelectTrigger className="w-55">
+  <SelectTrigger aria-label="Fruit" className="w-55">
     <SelectValue placeholder="Select a timezone" />
   </SelectTrigger>
   <SelectContent>
@@ -89,7 +89,7 @@ const SCROLLABLE_SAMPLE = `<Select>
 </Select>`;
 
 const DISABLED_SAMPLE = `<Select disabled>
-  <SelectTrigger className="w-45">
+  <SelectTrigger aria-label="Fruit" className="w-45">
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -98,7 +98,7 @@ const DISABLED_SAMPLE = `<Select disabled>
 </Select>`;
 
 const INVALID_SAMPLE = `<Select>
-  <SelectTrigger aria-invalid="true" className="w-45">
+  <SelectTrigger aria-label="Fruit" aria-invalid="true" className="w-45">
     <SelectValue placeholder="Select a fruit" />
   </SelectTrigger>
   <SelectContent>
@@ -196,7 +196,7 @@ export default function SelectPage() {
       <H2 id="usage">Usage</H2>
       <ExampleSurface>
         <Select>
-          <SelectTrigger className="w-45">
+          <SelectTrigger aria-label="Fruit" className="w-45">
             <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
@@ -225,7 +225,7 @@ export default function SelectPage() {
       </p>
       <ExampleSurface>
         <Select>
-          <SelectTrigger className="w-50">
+          <SelectTrigger aria-label="Fruit" className="w-50">
             <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
@@ -254,7 +254,7 @@ export default function SelectPage() {
       </p>
       <ExampleSurface>
         <Select>
-          <SelectTrigger className="w-55">
+          <SelectTrigger aria-label="Fruit" className="w-55">
             <SelectValue placeholder="Select a timezone" />
           </SelectTrigger>
           <SelectContent>
@@ -286,7 +286,7 @@ export default function SelectPage() {
       <ExampleSurface>
         <div className="flex gap-4">
           <Select disabled>
-            <SelectTrigger className="w-45">
+            <SelectTrigger aria-label="Fruit" className="w-45">
               <SelectValue placeholder="All disabled" />
             </SelectTrigger>
             <SelectContent>
@@ -294,7 +294,7 @@ export default function SelectPage() {
             </SelectContent>
           </Select>
           <Select>
-            <SelectTrigger className="w-45">
+            <SelectTrigger aria-label="Fruit" className="w-45">
               <SelectValue placeholder="Item disabled" />
             </SelectTrigger>
             <SelectContent>
@@ -317,7 +317,7 @@ export default function SelectPage() {
       </p>
       <ExampleSurface>
         <Select>
-          <SelectTrigger className="w-45" aria-invalid="true">
+          <SelectTrigger aria-label="Fruit" className="w-45" aria-invalid="true">
             <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
@@ -365,7 +365,7 @@ export default function SelectPage() {
       </ul>
 
       <Pager
-        prev={{ title: "RadioGroup", path: "/docs/components/radio-group" }}
+        prev={{ title: "ScrollArea", path: "/docs/components/scroll-area" }}
         next={{ title: "Separator", path: "/docs/components/separator" }}
       />
     </>

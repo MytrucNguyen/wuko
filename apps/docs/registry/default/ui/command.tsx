@@ -102,12 +102,16 @@ export const CommandItem = React.forwardRef<
 ));
 CommandItem.displayName = "CommandItem";
 
+// A plain divider rather than cmdk's Separator: that one renders
+// role="separator", which is not a valid child of the listbox it sits in.
+// This one is purely visual and hidden from assistive tech.
 export const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <CommandPrimitive.Separator
+  <div
     ref={ref}
+    aria-hidden="true"
     className={cn("-mx-1 my-1 h-px bg-wuko-border", className)}
     {...props}
   />

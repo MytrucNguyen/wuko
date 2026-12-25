@@ -174,7 +174,7 @@ export default function SheetPage() {
 
       <Pager
         prev={{ title: "Separator", path: "/docs/components/separator" }}
-        next={{ title: "Skeleton", path: "/docs/components/skeleton" }}
+        next={{ title: "Sidebar", path: "/docs/components/sidebar" }}
       />
     </>
   );
