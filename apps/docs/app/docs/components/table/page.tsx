@@ -17,7 +17,6 @@ import {
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableFooter,
   TableHead,
@@ -153,11 +152,7 @@ const SELECTED_SAMPLE = `<TableRow data-state="selected">
 </TableRow>`;
 
 const DATA_TABLE_SAMPLE = `// Combine with @tanstack/react-table for sorting, filtering, and pagination.
-import {
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-} from "@tanstack/react-table";
+import { flexRender, tableFeatures, useTable } from "@tanstack/react-table";
 import {
   Table,
   TableBody,
@@ -477,7 +472,7 @@ export default function TablePage() {
         </li>
         <li>
           Avoid using tables for visual layout. If the content is not tabular,
-          reach for flex or grid layouts instead so screen readers don't
+          reach for flex or grid layouts instead so screen readers don&apos;t
           announce false structure.
         </li>
         <li>

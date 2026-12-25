@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import type { ColumnDef } from "@tanstack/react-table";
 
-import { DataTable, SortableHeader } from "@/registry/default/ui/data-table";
+import {
+  DataTable,
+  type DataTableColumnDef,
+  SortableHeader,
+} from "@/registry/default/ui/data-table";
 import { Checkbox } from "@/registry/default/ui/checkbox";
 
 type Device = {
@@ -34,14 +37,14 @@ const KIOSKS: Device[] = [
   },
 ];
 
-const basicColumns: ColumnDef<Device>[] = [
+const basicColumns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   { accessorKey: "status", header: "Status" },
   { accessorKey: "firmware", header: "Firmware" },
 ];
 
-const sortableColumns: ColumnDef<Device>[] = [
+const sortableColumns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   { accessorKey: "region", header: "Region" },
   {
@@ -58,7 +61,7 @@ const sortableColumns: ColumnDef<Device>[] = [
   },
 ];
 
-const selectableColumns: ColumnDef<Device>[] = [
+const selectableColumns: DataTableColumnDef<Device>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -94,7 +97,7 @@ const MANY_KIOSKS: Device[] = Array.from({ length: 25 }, (_, i) => ({
 }));
 
 type DataTableStoryArgs = {
-  columns: ColumnDef<Device>[];
+  columns: DataTableColumnDef<Device>[];
   data: Device[];
   pageSize?: number;
   filterColumn?: string;

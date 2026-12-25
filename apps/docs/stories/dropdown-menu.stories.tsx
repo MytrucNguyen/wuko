@@ -125,7 +125,7 @@ export const WithShortcuts: Story = {
 };
 
 export const Checkboxes: Story = {
-  render: () => {
+  render: function Render() {
     const [showBookmarks, setShowBookmarks] = React.useState(true);
     const [showFullURLs, setShowFullURLs] = React.useState(false);
 
@@ -159,7 +159,7 @@ export const Checkboxes: Story = {
 };
 
 export const RadioGroup: Story = {
-  render: () => {
+  render: function Render() {
     const [position, setPosition] = React.useState("bottom");
 
     return (
@@ -185,7 +185,7 @@ export const RadioGroup: Story = {
 };
 
 export const CheckboxesWithIcons: Story = {
-  render: () => {
+  render: function Render() {
     const [emailNotifs, setEmailNotifs] = React.useState(true);
     const [pushNotifs, setPushNotifs] = React.useState(false);
 
@@ -306,7 +306,7 @@ export const WithGroups: Story = {
 };
 
 export const Complex: Story = {
-  render: () => {
+  render: function Render() {
     const [showLineNumbers, setShowLineNumbers] = React.useState(true);
     const [wrapLines, setWrapLines] = React.useState(false);
 

@@ -304,7 +304,9 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
     description:
       "A composable table with sorting, pagination, and selection built on TanStack Table. Wraps Table primitives and provides a typed columns API.",
     author: REGISTRY_AUTHOR,
-    dependencies: ["@tanstack/react-table"],
+    // Pinned to the major the component is written against: left unpinned,
+    // fresh installs resolved to v9 while the code still targeted v8.
+    dependencies: ["@tanstack/react-table@^9.3.8"],
     // Full URLs rather than "@wuko/..." names, so the item also resolves
     // when installed by URL without the @wuko namespace in components.json.
     registryDependencies: [

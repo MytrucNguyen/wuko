@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Interactive: Story = {
-  render: () => {
+  render: function Render() {
     const [checked, setChecked] = React.useState<boolean | "indeterminate">(false);
     return (
       <Checkbox
@@ -73,7 +73,7 @@ export const Invalid: Story = {
 };
 
 export const Group: Story = {
-  render: () => {
+  render: function Render() {
     const [items, setItems] = React.useState({
       hardDisks: true,
       externalDisks: false,
