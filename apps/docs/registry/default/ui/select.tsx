@@ -3,9 +3,12 @@
 import * as React from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
+// twMerge lets a className passed by the consumer win over a conflicting
+// default (p-2 beats the built-in p-5) instead of depending on CSS order.
 function cn(...classes: Array<string | false | null | undefined>): string {
-  return classes.filter(Boolean).join(" ");
+  return twMerge(classes.filter(Boolean).join(" "));
 }
 
 const Select = SelectPrimitive.Root;

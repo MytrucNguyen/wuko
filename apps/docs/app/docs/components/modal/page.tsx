@@ -140,6 +140,21 @@ export default function ModalPage() {
         code={USAGE_SAMPLE}
       />
 
+      <H2 id="dialog">Modal or Dialog</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        Modal is a convenience wrapper over the{" "}
+        <a
+          href="/docs/components/dialog"
+          className="text-wuko-accent underline-offset-4 hover:underline"
+        >
+          Dialog
+        </a>{" "}
+        primitives: one prop per slot, always with a title bar. It keeps a
+        gutter on small screens, and its body scrolls while the header and
+        footer stay pinned. Reach for Dialog when you need a trigger element,
+        a custom header, or a form that owns the footer.
+      </p>
+
       <H2 id="props">Props</H2>
       <PropsTable rows={PROPS_ROWS} />
 

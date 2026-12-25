@@ -48,6 +48,8 @@ interface DataTableProps<TData, TValue> {
   filterColumn?: string;
   filterPlaceholder?: string;
   enableColumnVisibility?: boolean;
+  /** Shown in place of rows when there is nothing to display. */
+  emptyState?: React.ReactNode;
 }
 
 export function DataTable<TData, TValue>({
@@ -57,6 +59,7 @@ export function DataTable<TData, TValue>({
   filterColumn,
   filterPlaceholder = "Filter...",
   enableColumnVisibility = false,
+  emptyState = "No results.",
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
@@ -168,10 +171,10 @@ export function DataTable<TData, TValue>({
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={columns.length}
+                  colSpan={table.getVisibleLeafColumns().length || 1}
                   className="h-24 text-center text-wuko-text-muted"
                 >
-                  No results.
+                  {emptyState}
                 </TableCell>
               </TableRow>
             )}

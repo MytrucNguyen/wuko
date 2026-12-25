@@ -312,7 +312,7 @@ export default function InputPage() {
       </ul>
 
       <Pager
-        prev={{ title: "DropdownMenu", path: "/docs/components/dropdown-menu" }}
+        prev={{ title: "Field", path: "/docs/components/field" }}
         next={{ title: "Modal", path: "/docs/components/modal" }}
       />
     </>

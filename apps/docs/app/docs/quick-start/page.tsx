@@ -1,11 +1,17 @@
 import { CodeBlock } from "@/components/docs/code-block";
 import { H2 } from "@/components/docs/h2";
-import { InfoCallout } from "@/components/docs/info-callout";
 import { Pager } from "@/components/docs/pager";
+import { Avatar } from "@/registry/default/ui/avatar";
+import { Button } from "@/registry/default/ui/button";
+import { Card } from "@/registry/default/ui/card";
+import { Input } from "@/registry/default/ui/input";
 
 export const metadata = {
   title: "Quick Start | Wuko",
 };
+
+const INSTALL_COMMAND =
+  "npx shadcn@latest add @wuko/card @wuko/avatar @wuko/input @wuko/button";
 
 const PROFILE_CARD_SAMPLE = `import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -16,7 +22,7 @@ export function ProfileCard() {
   return (
     <Card className="max-w-sm">
       <div className="flex items-center gap-3">
-        <Avatar fallback="V" status="online" />
+        <Avatar fallback="W" status="online" />
         <div>
           <div className="font-semibold">Wuko Kitsune</div>
           <div className="text-sm opacity-60">wuko@wuko.dev</div>
@@ -45,35 +51,71 @@ export default function QuickStartPage() {
           Quick Start
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
-          Build a sign-in card in two minutes, composing Wuko&apos;s
+          Build a profile card in two minutes, composing Wuko&apos;s
           primitives the way they&apos;re meant to be composed.
         </p>
       </header>
 
-      <H2 id="example">A signed-in card, end to end</H2>
+      <H2 id="install">Install the pieces</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Once you&apos;ve installed each primitive via{" "}
-        <code>shadcn add</code> (see Installation), this is the shape of the
-        composition: a <code>Card</code> wrapping an <code>Avatar</code> with
-        identity, an <code>Input</code> for the editable field, and a primary{" "}
+        With the theme and base styles in place (see Installation), add the
+        four components this example uses.
+      </p>
+      <CodeBlock filename="terminal" lang="bash" code={INSTALL_COMMAND} />
+
+      <H2 id="example">A profile card, end to end</H2>
+      <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
+        A <code>Card</code> wrapping an <code>Avatar</code> with identity, an{" "}
+        <code>Input</code> for the editable field, and a primary{" "}
         <code>Button</code> to commit the change.
       </p>
+      <div className="mb-3 flex items-center justify-center rounded-lg border border-wuko-border bg-wuko-card/40 p-8 sm:p-12">
+        <Card className="w-full max-w-sm">
+          <div className="flex items-center gap-3">
+            <Avatar fallback="W" status="online" />
+            <div>
+              <div className="font-semibold">Wuko Kitsune</div>
+              <div className="text-sm opacity-60">wuko@wuko.dev</div>
+            </div>
+          </div>
+          <Input
+            label="Display name"
+            defaultValue="Wuko Kitsune"
+            className="mt-4"
+          />
+          <Button variant="primary" className="mt-4">
+            Save changes
+          </Button>
+        </Card>
+      </div>
       <CodeBlock
         filename="components/profile-card.tsx"
         lang="tsx"
         code={PROFILE_CARD_SAMPLE}
       />
 
-      <InfoCallout title="Illustrative for now">
-        This sample previews the composition pattern. <code>Card</code>,{" "}
-        <code>Input</code>, <code>Button</code>, and <code>Avatar</code> ship
-        from Phase 5 onward. Install them via{" "}
-        <code>shadcn add</code> as they land, and this exact code will run.
-      </InfoCallout>
+<H2 id="next">Where to go next</H2>
+      <ul className="mt-2 list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-wuko-text">
+        <li>
+          Building a form? <code>Field</code> gives Select, Checkbox, Toggle
+          and Combobox the same label, hint and error wiring that{" "}
+          <code>Input</code> and <code>Textarea</code> have built in.
+        </li>
+        <li>
+          Confirm the save with a <code>Toast</code>: render{" "}
+          <code>Toaster</code> once in your layout, then call{" "}
+          <code>toast.success()</code> from the button handler.
+        </li>
+        <li>
+          Need an overlay? <code>Modal</code> for a quick confirmation,{" "}
+          <code>Dialog</code> when you need to compose it yourself,{" "}
+          <code>Sheet</code> for a side panel.
+        </li>
+      </ul>
 
       <Pager
         prev={{ title: "Installation", path: "/docs/installation" }}
-        next={{ title: "Button", path: "/docs/components/button" }}
+        next={{ title: "Accordion", path: "/docs/components/accordion" }}
       />
     </>
   );

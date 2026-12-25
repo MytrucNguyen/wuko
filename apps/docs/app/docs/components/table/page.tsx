@@ -488,7 +488,7 @@ export default function TablePage() {
       </ul>
 
       <Pager
-        prev={{ title: "Skeleton", path: "/docs/components/skeleton" }}
+        prev={{ title: "Spinner", path: "/docs/components/spinner" }}
         next={{ title: "Tabs", path: "/docs/components/tabs" }}
       />
     </>

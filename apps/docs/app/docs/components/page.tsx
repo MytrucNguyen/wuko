@@ -8,6 +8,12 @@ export const metadata = {
 
 const COMPONENTS = [
   {
+    name: "Accordion",
+    slug: "accordion",
+    description:
+      "Vertically stacked sections that expand and collapse. Use it for FAQs, settings groups, and anything a reader scans by heading before opening.",
+  },
+  {
     name: "Alert",
     slug: "alert",
     description:
@@ -24,6 +30,12 @@ const COMPONENTS = [
     slug: "badge",
     description:
       "A small inline label for status, counts, or category tags. Six color treatments cover neutral through destructive.",
+  },
+  {
+    name: "Breadcrumb",
+    slug: "breadcrumb",
+    description:
+      "Shows where the current page sits in the hierarchy and gives a one-click way back up.",
   },
   {
     name: "Button",
@@ -44,10 +56,34 @@ const COMPONENTS = [
       "A control that toggles between checked, unchecked, and indeterminate states. Built on Radix Checkbox with aria-invalid support and full keyboard accessibility.",
   },
   {
+    name: "CodeBlock",
+    slug: "code-block",
+    description:
+      "A code surface with a header label, a copy button, and optional collapse for long blocks. It is the block used throughout these docs, without the highlighter.",
+  },
+  {
+    name: "Combobox",
+    slug: "combobox",
+    description:
+      "A searchable select. Use it instead of Select when the list is long enough that people would rather type than scroll.",
+  },
+  {
+    name: "Command",
+    slug: "command",
+    description:
+      "A filterable list of commands with groups, shortcuts, and an empty state. Wrap it in CommandDialog for a command palette.",
+  },
+  {
     name: "DataTable",
     slug: "data-table",
     description:
       "An opinionated table with sorting, pagination, filtering, row selection, column visibility, and row actions. Built on @tanstack/react-table and Wuko's Table primitive.",
+  },
+  {
+    name: "Dialog",
+    slug: "dialog",
+    description:
+      "Composable dialog primitives. Modal is the quick one-prop-per-slot wrapper; use Dialog when you need a trigger, a custom header, or a form that owns the footer.",
   },
   {
     name: "DropdownMenu",
@@ -56,10 +92,28 @@ const COMPONENTS = [
       "A menu of actions or options triggered by a button. Supports items, labels, separators, shortcuts, checkbox/radio items, submenus, and a destructive variant. Built on Radix DropdownMenu.",
   },
   {
+    name: "EmptyState",
+    slug: "empty-state",
+    description:
+      "What to show when a list, table, or search has nothing in it: say what is empty, why, and offer the one action that fixes it.",
+  },
+  {
+    name: "Field",
+    slug: "field",
+    description:
+      "Label, hint, and error wiring for any control. Input and Textarea have this built in; Field gives the same treatment to Select, Checkbox, Toggle, Combobox, and your own inputs.",
+  },
+  {
     name: "Input",
     slug: "input",
     description:
       "A labeled text field with hint and error states, three size variants, and a left-icon slot. Includes a built-in password reveal.",
+  },
+  {
+    name: "Modal",
+    slug: "modal",
+    description:
+      "A centered dialog for confirmations and short tasks. One prop per slot (title, description, footer), controlled via open and onClose. Built on the Dialog primitives.",
   },
   {
     name: "Pagination",
@@ -68,16 +122,52 @@ const COMPONENTS = [
       "Page navigation with previous, next, page-number, and ellipsis sub-components. A standalone primitive for paginating any list, grid, or data view.",
   },
   {
+    name: "Popover",
+    slug: "popover",
+    description:
+      "A floating panel anchored to a trigger. Use it for filters, pickers, and small forms that should not take over the page.",
+  },
+  {
+    name: "Progress",
+    slug: "progress",
+    description:
+      "A horizontal bar showing how far along a task is.",
+  },
+  {
+    name: "RadioGroup",
+    slug: "radio-group",
+    description:
+      "A set of options where exactly one can be chosen. Use it instead of Select when there are few options and seeing them all at once helps.",
+  },
+  {
     name: "Select",
     slug: "select",
     description:
       "A dropdown menu of options triggered by a button. Built on Radix Select with keyboard navigation, search-as-you-type, and trigger styling that matches Input.",
   },
   {
+    name: "Separator",
+    slug: "separator",
+    description:
+      "A thin divider between sections or inline items.",
+  },
+  {
+    name: "Sheet",
+    slug: "sheet",
+    description:
+      "A panel that slides in from a screen edge. Use it for navigation, filters, and detail views that should keep the page visible behind them.",
+  },
+  {
     name: "Skeleton",
     slug: "skeleton",
     description:
       "A placeholder block with a subtle pulse animation. Composes via className to match the shape of any loading content.",
+  },
+  {
+    name: "Spinner",
+    slug: "spinner",
+    description:
+      "An indeterminate loading indicator. It takes the color of the text around it.",
   },
   {
     name: "Table",
@@ -90,6 +180,18 @@ const COMPONENTS = [
     slug: "tabs",
     description:
       "Composable tab primitives: Root, List, Trigger, and Content. Supports controlled and uncontrolled usage with full keyboard navigation.",
+  },
+  {
+    name: "Textarea",
+    slug: "textarea",
+    description:
+      "A multi-line text field with the same label, hint, and error wiring as Input.",
+  },
+  {
+    name: "Toast",
+    slug: "toast",
+    description:
+      "Short, transient messages that confirm an action or report a failure. Render Toaster once, then call toast() from anywhere.",
   },
   {
     name: "Toggle",
@@ -137,7 +239,7 @@ export default function ComponentsIndexPage() {
 
       <Pager
         prev={{ title: "Tooltip", path: "/docs/components/tooltip" }}
-        next={{ title: "Alert", path: "/docs/components/alert" }}
+        next={{ title: "Accordion", path: "/docs/components/accordion" }}
       />
     </>
   );

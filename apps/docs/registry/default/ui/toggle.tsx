@@ -2,11 +2,12 @@
 
 import * as React from "react";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
+import { twMerge } from "tailwind-merge";
 
-function cn(
-  ...classes: Array<string | false | null | undefined>
-): string {
-  return classes.filter(Boolean).join(" ");
+// twMerge lets a className passed by the consumer win over a conflicting
+// default (p-2 beats the built-in p-5) instead of depending on CSS order.
+function cn(...classes: Array<string | false | null | undefined>): string {
+  return twMerge(classes.filter(Boolean).join(" "));
 }
 
 export type ToggleSize = "sm" | "md";

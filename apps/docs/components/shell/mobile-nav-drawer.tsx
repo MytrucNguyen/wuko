@@ -17,7 +17,12 @@ export function MobileNavDrawer() {
       )}
       <aside
         className={[
-          "fixed left-0 top-14 z-40 h-[calc(100vh-3.5rem)] w-64 overflow-y-auto",
+          // dvh, not vh: on phones 100vh is the height with the browser toolbars
+          // hidden, so a vh-sized drawer runs under them and its last items
+          // can never be scrolled into view. The bottom padding clears the
+          // home indicator and leaves room under the final link.
+          "fixed left-0 top-14 z-40 h-[calc(100dvh-3.5rem)] w-64 overflow-y-auto overscroll-contain",
+          "pb-[calc(env(safe-area-inset-bottom)+2rem)]",
           "border-r border-wuko-border bg-wuko-bg",
           "transition-transform duration-200 ease-out",
           open ? "translate-x-0" : "-translate-x-full",

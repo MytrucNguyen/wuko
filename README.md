@@ -47,7 +47,7 @@ export default function App() {
 
 - `@wuko/theme` — light and dark design tokens (`--wuko-bg`, `--wuko-accent`, etc.)
 - `@wuko/base` — body-level styling that applies the tokens
-- 11 components: alert, avatar, badge, button, card, input, modal, tabs, toggle, tooltip, placeholder
+- 33 components: accordion, alert, avatar, badge, breadcrumb, button, card, checkbox, code-block, combobox, command, data-table, dialog, dropdown-menu, empty-state, field, input, modal, pagination, popover, progress, radio-group, select, separator, sheet, skeleton, spinner, table, tabs, textarea, toast, toggle, tooltip
 
 See [wuko.dev](https://wuko.dev) for the full component reference.
 
