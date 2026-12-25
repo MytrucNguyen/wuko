@@ -35,8 +35,8 @@ export const Slider = React.forwardRef<
       )}
       {...props}
     >
-      <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-wuko-border data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
-        <SliderPrimitive.Range className="absolute h-full bg-wuko-accent data-[orientation=vertical]:w-full" />
+      <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-wuko-border forced-colors:border forced-colors:border-[CanvasText] data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5">
+        <SliderPrimitive.Range className="absolute h-full bg-wuko-accent forced-colors:bg-[Highlight] data-[orientation=vertical]:w-full" />
       </SliderPrimitive.Track>
       {Array.from({ length: thumbCount }, (_, index) => (
         <SliderPrimitive.Thumb

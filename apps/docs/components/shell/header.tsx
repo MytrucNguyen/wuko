@@ -23,6 +23,8 @@ export function Header() {
           type="button"
           onClick={() => (open ? closeDrawer() : openDrawer())}
           aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           className={`wk-ring text-wuko-text transition-colors hover:text-wuko-heading ${
             hasSidebar ? "lg:hidden" : ""
           }`}

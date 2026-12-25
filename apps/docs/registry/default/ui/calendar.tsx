@@ -48,9 +48,9 @@ export function Calendar({
           "inline-flex size-9 items-center justify-center rounded-md transition-colors hover:bg-wuko-border/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
         today: "[&>button]:font-bold [&>button]:text-wuko-accent",
         selected:
-          "[&>button]:bg-wuko-accent [&>button]:text-wuko-bg [&>button]:hover:bg-wuko-accent-hover",
+          "[&>button]:bg-wuko-accent [&>button]:text-wuko-bg [&>button]:hover:bg-wuko-accent-hover forced-colors:[&>button]:outline-2 forced-colors:[&>button]:-outline-offset-2 forced-colors:[&>button]:outline-[Highlight]",
         range_middle:
-          "[&>button]:rounded-none [&>button]:bg-wuko-accent/15 [&>button]:text-wuko-heading [&>button]:hover:bg-wuko-accent/25",
+          "[&>button]:rounded-none [&>button]:bg-wuko-accent/15 [&>button]:text-wuko-heading [&>button]:hover:bg-wuko-accent/25 forced-colors:[&>button]:outline-1 forced-colors:[&>button]:-outline-offset-1 forced-colors:[&>button]:outline-[Highlight]",
         range_start: "[&>button]:rounded-r-none",
         range_end: "[&>button]:rounded-l-none",
         outside: "text-wuko-text-muted",

@@ -186,8 +186,8 @@ export default function SkeletonPage() {
           screen-reader users get an audible cue.
         </li>
         <li>
-          The pulse animation respects <code>prefers-reduced-motion</code>{" "}
-          automatically via Tailwind&apos;s <code>animate-pulse</code> utility.
+          The pulse stops when the user has asked for reduced motion (
+          <code>prefers-reduced-motion</code>). The placeholder stays visible.
         </li>
       </ul>
 

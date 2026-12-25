@@ -36,11 +36,11 @@ export const CheckboxCardsItem = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <CheckboxPrimitive.Root
     ref={ref}
-    className={cn("relative flex cursor-pointer flex-col gap-1 rounded-lg border border-wuko-border bg-wuko-card p-4 text-left text-sm text-wuko-text transition-colors hover:border-wuko-text-muted data-[state=checked]:border-wuko-accent data-[state=checked]:bg-wuko-accent/10 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent", "pr-10", className)}
+    className={cn("relative flex cursor-pointer flex-col gap-1 rounded-lg border border-wuko-border bg-wuko-card p-4 text-left text-sm text-wuko-text transition-colors hover:border-wuko-text-muted forced-colors:data-[state=checked]:outline-2 forced-colors:data-[state=checked]:-outline-offset-2 forced-colors:data-[state=checked]:outline-[Highlight] data-[state=checked]:border-wuko-accent data-[state=checked]:bg-wuko-accent/10 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent", "pr-10", className)}
     {...props}
   >
     {children}
-    <CheckboxPrimitive.Indicator className="absolute right-3 top-3 flex size-5 items-center justify-center rounded-full bg-wuko-accent text-wuko-bg">
+    <CheckboxPrimitive.Indicator className="absolute right-3 top-3 flex size-5 items-center justify-center rounded-full bg-wuko-accent text-wuko-bg forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]">
       <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>

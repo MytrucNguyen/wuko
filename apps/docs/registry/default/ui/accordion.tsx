@@ -43,7 +43,7 @@ export const AccordionTrigger = React.forwardRef<
       {children}
       <ChevronDown
         aria-hidden="true"
-        className="size-4 shrink-0 text-wuko-text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+        className="size-4 shrink-0 text-wuko-text-muted transition-transform motion-reduce:transition-none duration-200 group-data-[state=open]:rotate-180"
       />
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
@@ -56,7 +56,7 @@ export const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-sm text-wuko-text data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    className="overflow-hidden text-sm text-wuko-text motion-reduce:animate-none! data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
     <div className={cn("pb-4", className)}>{children}</div>

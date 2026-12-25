@@ -13,7 +13,7 @@ function Skeleton({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-wuko-text-muted/15", className)}
+      className={cn("animate-pulse motion-reduce:animate-none rounded-md bg-wuko-text-muted/15 forced-colors:bg-[GrayText]", className)}
       {...props}
     />
   );

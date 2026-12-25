@@ -179,3 +179,23 @@ body {
 [data-theme="light"] .wk-backdrop {
   background: rgba(15, 23, 42, 0.4);
 }
+
+/* Docs-site motion: off for people who ask for reduced motion. Component
+   animations handle this themselves with motion-reduce utilities. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-fade {
+    animation: none;
+  }
+}
+
+/* Forced colors (Windows High Contrast) drops backgrounds and shadows, which
+   is how the current page is marked. Use an outline there instead. */
+@media (forced-colors: active) {
+  .nav-link[data-active="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

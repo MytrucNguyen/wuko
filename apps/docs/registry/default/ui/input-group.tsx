@@ -17,7 +17,7 @@ export const InputGroup = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-stretch overflow-hidden rounded-md border border-wuko-border bg-wuko-card text-sm transition-colors focus-within:border-wuko-accent focus-within:ring-2 focus-within:ring-wuko-accent/30 has-[[aria-invalid=true]]:border-wuko-danger-fg",
+      "flex h-10 w-full items-stretch overflow-hidden rounded-md border border-wuko-border bg-wuko-card text-sm transition-colors focus-within:border-wuko-accent focus-within:ring-2 forced-colors:focus-within:outline-2 forced-colors:focus-within:outline-solid forced-colors:focus-within:outline-[Highlight] focus-within:ring-wuko-accent/30 has-[[aria-invalid=true]]:border-wuko-danger-fg",
       className,
     )}
     {...props}

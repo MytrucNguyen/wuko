@@ -33,7 +33,7 @@ export const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
       role={label ? "status" : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true}
-      className={cn("animate-spin", sizeClasses[size], className)}
+      className={cn("animate-spin motion-reduce:[animation-duration:3s]", sizeClasses[size], className)}
       {...props}
     >
       <circle

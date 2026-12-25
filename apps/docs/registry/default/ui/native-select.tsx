@@ -22,7 +22,7 @@ export const NativeSelect = React.forwardRef<
       ref={ref}
       className={cn(
         "h-10 w-full appearance-none rounded-md border border-wuko-border bg-wuko-card pl-3 pr-9 text-sm text-wuko-heading outline-none transition-colors",
-        "focus-visible:border-wuko-accent focus-visible:ring-2 focus-visible:ring-wuko-accent/30",
+        "focus-visible:border-wuko-accent focus-visible:ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-wuko-accent/30",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "aria-invalid:border-wuko-danger-fg aria-invalid:focus-visible:ring-wuko-danger-fg/30",
       )}

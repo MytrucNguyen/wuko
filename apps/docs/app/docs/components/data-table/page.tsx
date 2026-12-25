@@ -116,6 +116,7 @@ const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
   {
     id: "actions",
+    header: () => <span className="sr-only">Actions</span>,
     cell: ({ row }) => (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
