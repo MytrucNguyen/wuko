@@ -103,7 +103,7 @@ export default function BadgePage() {
 
       <Pager
         prev={{ title: "Avatar", path: "/docs/components/avatar" }}
-        next={{ title: "Button", path: "/docs/components/button" }}
+        next={{ title: "Breadcrumb", path: "/docs/components/breadcrumb" }}
       />
     </>
   );

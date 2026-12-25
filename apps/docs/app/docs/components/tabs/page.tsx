@@ -291,7 +291,7 @@ export default function TabsPage() {
 
       <Pager
         prev={{ title: "Table", path: "/docs/components/table" }}
-        next={{ title: "Toggle", path: "/docs/components/toggle" }}
+        next={{ title: "Textarea", path: "/docs/components/textarea" }}
       />
     </>
   );

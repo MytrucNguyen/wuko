@@ -700,8 +700,8 @@ export default function DropdownMenuPage() {
       </ul>
 
       <Pager
-        prev={{ title: "DataTable", path: "/docs/components/data-table" }}
-        next={{ title: "Input", path: "/docs/components/input" }}
+        prev={{ title: "Dialog", path: "/docs/components/dialog" }}
+        next={{ title: "EmptyState", path: "/docs/components/empty-state" }}
       />
     </>
   );

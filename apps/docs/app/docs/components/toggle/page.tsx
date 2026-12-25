@@ -148,7 +148,7 @@ export default function TogglePage() {
       <PropsTable rows={PROPS_ROWS} />
 
       <Pager
-        prev={{ title: "Tabs", path: "/docs/components/tabs" }}
+        prev={{ title: "Toast", path: "/docs/components/toast" }}
         next={{ title: "Tooltip", path: "/docs/components/tooltip" }}
       />
     </>

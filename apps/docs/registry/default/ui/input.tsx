@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import { twMerge } from "tailwind-merge";
 
 const inputVariants = cva(
   [
@@ -24,10 +25,10 @@ const inputVariants = cva(
   }
 );
 
-function cn(
-  ...classes: Array<string | false | null | undefined>
-): string {
-  return classes.filter(Boolean).join(" ");
+// twMerge lets a className passed by the consumer win over a conflicting
+// default (p-2 beats the built-in p-5) instead of depending on CSS order.
+function cn(...classes: Array<string | false | null | undefined>): string {
+  return twMerge(classes.filter(Boolean).join(" "));
 }
 
 export type InputSize = NonNullable<
@@ -65,7 +66,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const reactId = React.useId();
     const inputId = id ?? `wuko-input-${reactId}`;
     const messageId = hint || error ? `${inputId}-msg` : undefined;
-    const describedBy = cn(ariaDescribedBy, messageId) || undefined;
+    const describedBy =
+      [ariaDescribedBy, messageId].filter(Boolean).join(" ") || undefined;
 
     const iconPaddingLeft = leftIcon
       ? size === "lg"

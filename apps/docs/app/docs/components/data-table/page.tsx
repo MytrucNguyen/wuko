@@ -237,6 +237,13 @@ const PROPS_ROWS = [
     description:
       "When true, renders a Columns dropdown menu in the header bar for toggling column visibility.",
   },
+  {
+    name: "emptyState",
+    type: "ReactNode",
+    default: '"No results."',
+    description:
+      "Shown in a full-width cell when there are no rows to display. Pass an EmptyState for a title, description and action.",
+  },
 ];
 
 function ExampleSurface({ children }: { children: React.ReactNode }) {
@@ -409,8 +416,8 @@ export default function DataTablePage() {
       </ul>
 
       <Pager
-        prev={{ title: "Checkbox", path: "/docs/components/checkbox" }}
-        next={{ title: "DropdownMenu", path: "/docs/components/dropdown-menu" }}
+        prev={{ title: "Command", path: "/docs/components/command" }}
+        next={{ title: "Dialog", path: "/docs/components/dialog" }}
       />
     </>
   );

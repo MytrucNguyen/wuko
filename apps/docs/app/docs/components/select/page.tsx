@@ -365,8 +365,8 @@ export default function SelectPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Pagination", path: "/docs/components/pagination" }}
-        next={{ title: "Skeleton", path: "/docs/components/skeleton" }}
+        prev={{ title: "RadioGroup", path: "/docs/components/radio-group" }}
+        next={{ title: "Separator", path: "/docs/components/separator" }}
       />
     </>
   );

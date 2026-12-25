@@ -213,7 +213,7 @@ export default function AlertPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Quick Start", path: "/docs/quick-start" }}
+        prev={{ title: "Accordion", path: "/docs/components/accordion" }}
         next={{ title: "Avatar", path: "/docs/components/avatar" }}
       />
     </>
