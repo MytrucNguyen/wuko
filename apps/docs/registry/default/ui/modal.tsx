@@ -42,7 +42,7 @@ export const Modal: React.FC<ModalProps> = ({
         <DialogPrimitive.Overlay
           className={cn(
             "fixed inset-0 z-50",
-            "bg-[rgba(15,23,42,0.6)] light:bg-[rgba(15,23,42,0.4)]",
+            "bg-[rgba(15,23,42,0.6)] [[data-theme=light]_&]:bg-[rgba(15,23,42,0.4)]",
             "backdrop-blur-sm"
           )}
         />

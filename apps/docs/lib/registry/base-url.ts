@@ -1,4 +1,6 @@
-export const REGISTRY_BASE_URL_FALLBACK = "http://localhost:3000";
+// Production origin. Local dev can point at a local build by setting
+// NEXT_PUBLIC_REGISTRY_BASE_URL=http://localhost:3000.
+export const REGISTRY_BASE_URL_FALLBACK = "https://www.wuko.dev";
 
 export function getRegistryBaseUrl(): string {
   const fromEnv = process.env.NEXT_PUBLIC_REGISTRY_BASE_URL;

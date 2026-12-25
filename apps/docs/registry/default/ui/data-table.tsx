@@ -102,7 +102,7 @@ export function DataTable<TData, TValue>({
           )}
           {enableColumnVisibility && (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+              <DropdownMenuTrigger {...{ asChild: true }}>
                 <Button variant="outline" size="sm" className="ml-auto">
                   <Settings2 className="size-4" />
                   View

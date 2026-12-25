@@ -15,7 +15,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-xl border border-wuko-border bg-wuko-card/70 p-5 light:bg-wuko-card",
+          "rounded-xl border border-wuko-border bg-wuko-card/70 p-5 [[data-theme=light]_&]:bg-wuko-card",
           className
         )}
         {...props}
