@@ -166,7 +166,7 @@ export default function NavigationMenuPage() {
 
       <Pager
         prev={{ title: "Navbar", path: "/docs/components/navbar" }}
-        next={{ title: "PageHeader", path: "/docs/components/page-header" }}
+        next={{ title: "Page Header", path: "/docs/components/page-header" }}
       />
     </>
   );

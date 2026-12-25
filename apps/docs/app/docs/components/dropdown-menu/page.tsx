@@ -701,7 +701,7 @@ export default function DropdownMenuPage() {
 
       <Pager
         prev={{ title: "Dialog", path: "/docs/components/dialog" }}
-        next={{ title: "EmptyState", path: "/docs/components/empty-state" }}
+        next={{ title: "Empty State", path: "/docs/components/empty-state" }}
       />
     </>
   );

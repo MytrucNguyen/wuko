@@ -163,7 +163,7 @@ export default function AlertDialogPage() {
 
       <Pager
         prev={{ title: "Alert", path: "/docs/components/alert" }}
-        next={{ title: "AspectRatio", path: "/docs/components/aspect-ratio" }}
+        next={{ title: "Aspect Ratio", path: "/docs/components/aspect-ratio" }}
       />
     </>
   );

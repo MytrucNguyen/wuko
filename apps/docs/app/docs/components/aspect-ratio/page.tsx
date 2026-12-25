@@ -95,7 +95,7 @@ export default function AspectRatioPage() {
       </ul>
 
       <Pager
-        prev={{ title: "AlertDialog", path: "/docs/components/alert-dialog" }}
+        prev={{ title: "Alert Dialog", path: "/docs/components/alert-dialog" }}
         next={{ title: "Avatar", path: "/docs/components/avatar" }}
       />
     </>

@@ -138,7 +138,7 @@ export default function CollapsiblePage() {
       </ul>
 
       <Pager
-        prev={{ title: "CodeBlock", path: "/docs/components/code-block" }}
+        prev={{ title: "Code Block", path: "/docs/components/code-block" }}
         next={{ title: "Combobox", path: "/docs/components/combobox" }}
       />
     </>

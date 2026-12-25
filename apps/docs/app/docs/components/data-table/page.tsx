@@ -427,8 +427,8 @@ export default function DataTablePage() {
       </ul>
 
       <Pager
-        prev={{ title: "DataList", path: "/docs/components/data-list" }}
-        next={{ title: "DatePicker", path: "/docs/components/date-picker" }}
+        prev={{ title: "Data List", path: "/docs/components/data-list" }}
+        next={{ title: "Date Picker", path: "/docs/components/date-picker" }}
       />
     </>
   );

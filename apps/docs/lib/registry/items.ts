@@ -63,7 +63,7 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
         "--wuko-text": "#475569",
         "--wuko-text-muted": "#64748b",
         "--wuko-accent": "#0f766e",
-        "--wuko-accent-hover": "#0d9488",
+        "--wuko-accent-hover": "#115e59",
         "--wuko-accent-active": "#134e4a",
         "--wuko-danger": "#dc2626",
         "--wuko-danger-hover": "#b91c1c",
@@ -1128,6 +1128,27 @@ export const REGISTRY_ITEMS: RegistrySource[] = [
       {
         diskPath: "registry/default/ui/toggle-group.tsx",
         registryPath: "ui/toggle-group.tsx",
+        type: "registry:ui",
+        target: "",
+      },
+    ],
+  },
+  {
+    name: "date-range-picker",
+    type: "registry:ui",
+    title: "DateRangePicker",
+    description:
+      "A start-and-end date field: a trigger that opens a two-month Calendar in a Popover. For a single date, use DatePicker.",
+    author: REGISTRY_AUTHOR,
+    dependencies: ["tailwind-merge", "lucide-react", "react-day-picker"],
+    registryDependencies: [
+      getRegistryItemUrl("calendar"),
+      getRegistryItemUrl("popover"),
+    ],
+    files: [
+      {
+        diskPath: "registry/default/ui/date-range-picker.tsx",
+        registryPath: "ui/date-range-picker.tsx",
         type: "registry:ui",
         target: "",
       },

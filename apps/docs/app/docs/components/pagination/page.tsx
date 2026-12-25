@@ -335,7 +335,7 @@ export default function PaginationPage() {
       </ul>
 
       <Pager
-        prev={{ title: "PageHeader", path: "/docs/components/page-header" }}
+        prev={{ title: "Page Header", path: "/docs/components/page-header" }}
         next={{ title: "Popover", path: "/docs/components/popover" }}
       />
     </>

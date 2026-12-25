@@ -365,7 +365,7 @@ export default function SelectPage() {
       </ul>
 
       <Pager
-        prev={{ title: "ScrollArea", path: "/docs/components/scroll-area" }}
+        prev={{ title: "Scroll Area", path: "/docs/components/scroll-area" }}
         next={{ title: "Separator", path: "/docs/components/separator" }}
       />
     </>

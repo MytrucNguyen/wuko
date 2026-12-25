@@ -132,7 +132,7 @@ export default function CheckboxCardsPage() {
 
       <Pager
         prev={{ title: "Checkbox", path: "/docs/components/checkbox" }}
-        next={{ title: "CodeBlock", path: "/docs/components/code-block" }}
+        next={{ title: "Code Block", path: "/docs/components/code-block" }}
       />
     </>
   );

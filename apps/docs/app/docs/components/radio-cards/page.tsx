@@ -134,7 +134,7 @@ export default function RadioCardsPage() {
 
       <Pager
         prev={{ title: "Progress", path: "/docs/components/progress" }}
-        next={{ title: "RadioGroup", path: "/docs/components/radio-group" }}
+        next={{ title: "Radio Group", path: "/docs/components/radio-group" }}
       />
     </>
   );

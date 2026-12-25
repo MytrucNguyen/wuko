@@ -136,7 +136,7 @@ export default function PageHeaderPage() {
       </ul>
 
       <Pager
-        prev={{ title: "NavigationMenu", path: "/docs/components/navigation-menu" }}
+        prev={{ title: "Navigation Menu", path: "/docs/components/navigation-menu" }}
         next={{ title: "Pagination", path: "/docs/components/pagination" }}
       />
     </>

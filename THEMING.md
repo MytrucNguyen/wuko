@@ -19,7 +19,7 @@ These are the contract. Override them; everything else is internal.
 | `--wuko-text` | `#cbd5e1` | `#475569` | Primary body text |
 | `--wuko-text-muted` | `#94a3b8` | `#64748b` | Supporting / secondary text |
 | `--wuko-accent` | `#5eead4` | `#0f766e` | Primary accent (links, focus, primary CTA bg) |
-| `--wuko-accent-hover` | `#2dd4bf` | `#0d9488` | Accent hover state |
+| `--wuko-accent-hover` | `#2dd4bf` | `#115e59` | Accent hover state |
 | `--wuko-accent-active` | `#14b8a6` | `#134e4a` | Accent active/pressed state |
 | `--wuko-danger` | `#e11d48` | `#dc2626` | Destructive action background (paired with white text) |
 | `--wuko-danger-hover` | `#be123c` | `#b91c1c` | Destructive action hover state |
