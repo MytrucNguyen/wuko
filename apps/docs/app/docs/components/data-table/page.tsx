@@ -18,7 +18,7 @@ export const metadata = {
   title: "Data Table | Wuko",
 };
 
-const USAGE_SAMPLE = `import { DataTable, type DataTableColumnDef } from "wuko";
+const USAGE_SAMPLE = `import { DataTable, type DataTableColumnDef } from "wuko-ui";
 
 type Device = {
   id: string;
@@ -41,7 +41,7 @@ export function Example() {
   return <DataTable columns={columns} data={data} />;
 }`;
 
-const SORTING_SAMPLE = `import { SortableHeader } from "wuko";
+const SORTING_SAMPLE = `import { SortableHeader } from "wuko-ui";
 
 const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
@@ -66,7 +66,7 @@ const FILTERING_SAMPLE = `<DataTable
   filterPlaceholder="Filter by region..."
 />`;
 
-const SELECTION_SAMPLE = `import { Checkbox } from "wuko";
+const SELECTION_SAMPLE = `import { Checkbox } from "wuko-ui";
 
 const columns: DataTableColumnDef<Device>[] = [
   {
@@ -110,7 +110,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 const columns: DataTableColumnDef<Device>[] = [
   { accessorKey: "id", header: "Device" },
@@ -155,7 +155,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "wuko";
+} from "wuko-ui";
 
 // TanStack Table v9: register only the features this table needs, at module
 // scope so the object is stable. Add rowSortingFeature, rowPaginationFeature

@@ -19,7 +19,7 @@ const USAGE_SAMPLE = `import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

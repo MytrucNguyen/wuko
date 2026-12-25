@@ -9,7 +9,7 @@ export const metadata = {
   title: "Aspect Ratio | Wuko",
 };
 
-const USAGE_SAMPLE = `import { AspectRatio } from "wuko";
+const USAGE_SAMPLE = `import { AspectRatio } from "wuko-ui";
 
 export function Example() {
   return (

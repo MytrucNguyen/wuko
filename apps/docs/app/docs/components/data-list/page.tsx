@@ -14,7 +14,7 @@ export const metadata = {
   title: "Data List | Wuko",
 };
 
-const USAGE_SAMPLE = `import { DataList, DataListItem, DataListLabel, DataListValue } from "wuko";
+const USAGE_SAMPLE = `import { DataList, DataListItem, DataListLabel, DataListValue } from "wuko-ui";
 
 export function Example() {
   return (

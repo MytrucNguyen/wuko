@@ -13,7 +13,7 @@ export const metadata = {
   title: "Resizable | Wuko",
 };
 
-const USAGE_SAMPLE = `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "wuko";
+const USAGE_SAMPLE = `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "wuko-ui";
 
 export function Example() {
   return (

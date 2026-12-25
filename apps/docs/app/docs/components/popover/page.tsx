@@ -14,7 +14,7 @@ export const metadata = {
   title: "Popover | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button, Popover, PopoverContent, PopoverTrigger } from "wuko";
+const USAGE_SAMPLE = `import { Button, Popover, PopoverContent, PopoverTrigger } from "wuko-ui";
 
 export function Example() {
   return (

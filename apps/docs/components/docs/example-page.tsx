@@ -53,7 +53,7 @@ export async function ExamplePage({
         installed, copy the code below into your project. It uses{" "}
         {uses.length} components: {uses.join(", ")}.
       </Prose>
-      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko-ui" />
 
       <H2 id="code">Code</H2>
       <CodeBlock

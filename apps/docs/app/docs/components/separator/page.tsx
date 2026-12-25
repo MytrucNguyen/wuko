@@ -9,7 +9,7 @@ export const metadata = {
   title: "Separator | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Separator } from "wuko";
+const USAGE_SAMPLE = `import { Separator } from "wuko-ui";
 
 export function Example() {
   return (

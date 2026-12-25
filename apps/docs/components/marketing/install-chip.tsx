@@ -3,7 +3,7 @@
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const COMMAND = "npm install wuko";
+const COMMAND = "npm install wuko-ui";
 
 export function InstallChip() {
   const [copied, setCopied] = useState(false);

@@ -14,7 +14,7 @@ export const metadata = {
   title: "Input OTP | Wuko",
 };
 
-const USAGE_SAMPLE = `import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "wuko";
+const USAGE_SAMPLE = `import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "wuko-ui";
 
 export function Example() {
   return (

@@ -33,7 +33,7 @@ const USAGE_SAMPLE = `import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

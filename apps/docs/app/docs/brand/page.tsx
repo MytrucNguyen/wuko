@@ -108,7 +108,7 @@ export default function BrandPage() {
           Body text is set at 14 to 15 pixels with relaxed line height.
         </div>
         <div className="font-mono text-[13px] text-wuko-text">
-          npm install wuko
+          npm install wuko-ui
         </div>
       </div>
 

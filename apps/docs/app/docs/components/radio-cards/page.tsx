@@ -9,7 +9,7 @@ export const metadata = {
   title: "Radio Cards | Wuko",
 };
 
-const USAGE_SAMPLE = `import { RadioCards, RadioCardsItem } from "wuko";
+const USAGE_SAMPLE = `import { RadioCards, RadioCardsItem } from "wuko-ui";
 
 export function Example() {
   return (

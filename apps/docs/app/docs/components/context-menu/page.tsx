@@ -23,7 +23,7 @@ const USAGE_SAMPLE = `import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

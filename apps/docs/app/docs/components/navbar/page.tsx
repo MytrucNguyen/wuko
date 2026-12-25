@@ -23,7 +23,7 @@ const USAGE_SAMPLE = `import {
   NavbarBrand,
   NavbarLink,
   NavbarNav,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

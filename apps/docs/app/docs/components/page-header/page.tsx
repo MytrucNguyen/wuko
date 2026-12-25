@@ -10,7 +10,7 @@ export const metadata = {
   title: "Page Header | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button, PageHeader } from "wuko";
+const USAGE_SAMPLE = `import { Button, PageHeader } from "wuko-ui";
 
 export function Example() {
   return (

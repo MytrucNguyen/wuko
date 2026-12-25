@@ -35,7 +35,7 @@ const USAGE_SAMPLE = `import {
   TableHead,
   TableHeader,
   TableRow,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (
@@ -111,7 +111,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 <Table>
   <TableHeader>
@@ -162,7 +162,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "wuko";
+} from "wuko-ui";
 `;
 
 const SUB_COMPONENTS_ROWS = [

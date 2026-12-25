@@ -14,7 +14,7 @@ export const metadata = {
 
 const USAGE_SAMPLE = `import { Inbox } from "lucide-react";
 
-import { Button, EmptyState } from "wuko";
+import { Button, EmptyState } from "wuko-ui";
 
 export function Example() {
   return (

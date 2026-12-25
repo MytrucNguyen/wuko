@@ -12,22 +12,22 @@ Wuko is one npm package. Import the components you need; a shared layer of CSS v
 ## Install
 
 ```bash
-npm install wuko
+npm install wuko-ui
 ```
 
 Add the theme to the stylesheet where you import Tailwind v4:
 
 ```css
 @import "tailwindcss";
-@import "wuko/theme.css";
+@import "wuko-ui/theme.css";
 ```
 
-That is the whole setup. Not using Tailwind? Import `wuko/styles.css` once instead; see the [installation guide](https://www.wuko.dev/docs/installation).
+That is the whole setup. Not using Tailwind? Import `wuko-ui/styles.css` once instead; see the [installation guide](https://www.wuko.dev/docs/installation).
 
 ## Quick start
 
 ```tsx
-import { Button } from "wuko";
+import { Button } from "wuko-ui";
 
 export default function App() {
   return <Button variant="primary">Click me</Button>;
@@ -36,8 +36,8 @@ export default function App() {
 
 ## What's included
 
-- `wuko/theme.css` — light and dark design tokens (`--wuko-bg`, `--wuko-accent`, etc.) and the base styles
-- `wuko/styles.css` — everything pre-built, for apps without Tailwind
+- `wuko-ui/theme.css` — light and dark design tokens (`--wuko-bg`, `--wuko-accent`, etc.) and the base styles
+- `wuko-ui/styles.css` — everything pre-built, for apps without Tailwind
 - 61 components: accordion, alert, alert-dialog, aspect-ratio, avatar, badge, breadcrumb, button, button-group, calendar, card, carousel, chart, checkbox, checkbox-cards, code-block, collapsible, combobox, command, context-menu, data-list, data-table, date-picker, date-range-picker, dialog, dropdown-menu, empty-state, field, file-upload, hover-card, input, input-group, input-otp, kbd, menubar, modal, native-select, navbar, navigation-menu, page-header, pagination, popover, progress, radio-cards, radio-group, resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider, spinner, table, tabs, textarea, toast, toggle, toggle-group, tooltip
 
 See [wuko.dev](https://wuko.dev) for the full component reference.

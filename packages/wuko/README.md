@@ -7,34 +7,34 @@ Docs and live examples: [wuko.dev](https://www.wuko.dev)
 ## Install
 
 ```bash
-npm install wuko
+npm install wuko-ui
 ```
 
 Add the theme to the stylesheet where you import Tailwind v4:
 
 ```css
 @import "tailwindcss";
-@import "wuko/theme.css";
+@import "wuko-ui/theme.css";
 ```
 
 ## Use
 
 ```tsx
-import { Button } from "wuko";
+import { Button } from "wuko-ui";
 
 export default function Page() {
   return <Button>Save changes</Button>;
 }
 ```
 
-Every component is exported from `wuko`, and each is also available on its own path, for example `wuko/button`.
+Every component is exported from `wuko-ui`, and each is also available on its own path, for example `wuko-ui/button`.
 
 ## Without Tailwind
 
 Import the ready-made stylesheet once instead of the theme:
 
 ```tsx
-import "wuko/styles.css";
+import "wuko-ui/styles.css";
 ```
 
 It includes a CSS reset. Tailwind class names passed to `className` have no effect in this mode.

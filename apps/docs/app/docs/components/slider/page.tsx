@@ -9,7 +9,7 @@ export const metadata = {
   title: "Slider | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Slider } from "wuko";
+const USAGE_SAMPLE = `import { Slider } from "wuko-ui";
 
 export function Example() {
   return (

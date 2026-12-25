@@ -23,7 +23,7 @@ const USAGE_SAMPLE = `import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (
