@@ -158,8 +158,8 @@ export default function RadioGroupPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Progress", path: "/docs/components/progress" }}
-        next={{ title: "Select", path: "/docs/components/select" }}
+        prev={{ title: "RadioCards", path: "/docs/components/radio-cards" }}
+        next={{ title: "Resizable", path: "/docs/components/resizable" }}
       />
     </>
   );

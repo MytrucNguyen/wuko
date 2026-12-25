@@ -433,7 +433,7 @@ export default function TablePage() {
         and paginated tables, compose Table with{" "}
         <a
           href="https://tanstack.com/table"
-          className="text-wuko-accent underline-offset-4 hover:underline"
+          className="text-wuko-accent underline underline-offset-4"
         >
           @tanstack/react-table
         </a>

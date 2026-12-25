@@ -177,7 +177,7 @@ export default function ComboboxPage() {
       </ul>
 
       <Pager
-        prev={{ title: "CodeBlock", path: "/docs/components/code-block" }}
+        prev={{ title: "Collapsible", path: "/docs/components/collapsible" }}
         next={{ title: "Command", path: "/docs/components/command" }}
       />
     </>

@@ -141,7 +141,7 @@ export default function TooltipPage() {
       <PropsTable rows={PROPS_ROWS} />
 
       <Pager
-        prev={{ title: "Toggle", path: "/docs/components/toggle" }}
+        prev={{ title: "ToggleGroup", path: "/docs/components/toggle-group" }}
         next={{ title: "Components", path: "/docs/components" }}
       />
     </>

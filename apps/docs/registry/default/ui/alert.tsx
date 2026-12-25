@@ -106,7 +106,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
             aria-label="Close"
             onClick={onClose}
             className={cn(
-              "shrink-0 self-start rounded opacity-60 transition-opacity hover:opacity-100",
+              "-m-1 inline-flex size-6 shrink-0 items-center justify-center self-start rounded opacity-80 transition-opacity hover:opacity-100",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
               conf.color
             )}

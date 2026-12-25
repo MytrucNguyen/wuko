@@ -11,7 +11,6 @@ export function SearchTrigger() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      aria-label="Search documentation"
       className="hidden h-9 w-72 items-center gap-2 rounded-md border border-wuko-border bg-wuko-card px-3 text-left text-sm text-wuko-text-muted transition-colors hover:border-wuko-text-muted focus-visible:border-wuko-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wuko-accent/30 md:inline-flex"
     >
       <Search size={14} aria-hidden className="text-wuko-text-muted" />

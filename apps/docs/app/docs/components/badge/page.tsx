@@ -10,7 +10,7 @@ export const metadata = {
 };
 
 const VARIANTS_SAMPLE = `<Badge>Default</Badge>
-<Badge variant="teal">New</Badge>
+<Badge variant="accent">New</Badge>
 <Badge variant="success">Live</Badge>
 <Badge variant="warning">Beta</Badge>
 <Badge variant="danger">Down</Badge>
@@ -19,10 +19,10 @@ const VARIANTS_SAMPLE = `<Badge>Default</Badge>
 const PROPS_ROWS = [
   {
     name: "variant",
-    type: '"default" | "teal" | "success" | "warning" | "danger" | "outline"',
+    type: '"default" | "accent" | "success" | "warning" | "danger" | "outline"',
     default: '"default"',
     description:
-      "Color treatment. Tinted variants (teal, success, warning, danger) render the foreground role token at 15% background opacity and 30% border opacity. Default and outline use neutral surface tokens.",
+      "Color treatment. Tinted variants (accent, success, warning, danger) render the foreground role token at 15% background opacity and 30% border opacity. Default and outline use neutral surface tokens.",
   },
   {
     name: "children",
@@ -65,7 +65,7 @@ export default function BadgePage() {
           Badge
         </h1>
         <p className="text-[15px] leading-relaxed text-wuko-text">
-          Compact status indicator. Six variants (default, teal, success,
+          Compact status indicator. Six variants (default, accent, success,
           warning, danger, outline) using the role-token color set with
           tinted backgrounds and matching foreground text.
         </p>
@@ -76,7 +76,7 @@ export default function BadgePage() {
 
       <H2 id="variants">Variants</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
-        Each tinted variant maps to a single role token: <code>teal</code> →{" "}
+        Each tinted variant maps to a single role token: <code>accent</code> →{" "}
         <code>--wuko-accent</code>, <code>success</code> →{" "}
         <code>--wuko-success-fg</code>, <code>warning</code> →{" "}
         <code>--wuko-warning-fg</code>, <code>danger</code> →{" "}
@@ -89,7 +89,7 @@ export default function BadgePage() {
       <ExampleSurface>
         <div className="flex flex-wrap items-center gap-2">
           <Badge>Default</Badge>
-          <Badge variant="teal">New</Badge>
+          <Badge variant="accent">New</Badge>
           <Badge variant="success">Live</Badge>
           <Badge variant="warning">Beta</Badge>
           <Badge variant="danger">Down</Badge>

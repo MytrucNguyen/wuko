@@ -52,7 +52,7 @@ const PaginationLink = ({
   <a
     aria-current={isActive ? "page" : undefined}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wuko-accent focus-visible:ring-offset-2 ring-offset-wuko-bg disabled:pointer-events-none disabled:opacity-50",
+      "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent disabled:pointer-events-none disabled:opacity-50",
       size === "icon" && "size-9",
       size === "sm" && "h-8 px-3",
       size === "default" && "h-9 px-4 py-2 gap-1",

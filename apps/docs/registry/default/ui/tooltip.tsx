@@ -49,7 +49,7 @@ export function Tooltip({
             sideOffset={sideOffset}
             className={cn(
               "z-50 rounded-md border px-2.5 py-1.5 text-xs shadow-md",
-              "border-[#334155] bg-[#0f172a] text-[#e2e8f0]",
+              "border-wuko-border bg-wuko-card text-wuko-heading",
               className
             )}
             {...rest}

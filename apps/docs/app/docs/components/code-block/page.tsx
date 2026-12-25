@@ -135,8 +135,8 @@ export default function CodeBlockPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Checkbox", path: "/docs/components/checkbox" }}
-        next={{ title: "Combobox", path: "/docs/components/combobox" }}
+        prev={{ title: "CheckboxCards", path: "/docs/components/checkbox-cards" }}
+        next={{ title: "Collapsible", path: "/docs/components/collapsible" }}
       />
     </>
   );

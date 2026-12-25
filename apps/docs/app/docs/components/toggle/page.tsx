@@ -149,7 +149,7 @@ export default function TogglePage() {
 
       <Pager
         prev={{ title: "Toast", path: "/docs/components/toast" }}
-        next={{ title: "Tooltip", path: "/docs/components/tooltip" }}
+        next={{ title: "ToggleGroup", path: "/docs/components/toggle-group" }}
       />
     </>
   );

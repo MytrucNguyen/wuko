@@ -192,8 +192,8 @@ export default function SkeletonPage() {
       </ul>
 
       <Pager
-        prev={{ title: "Sheet", path: "/docs/components/sheet" }}
-        next={{ title: "Spinner", path: "/docs/components/spinner" }}
+        prev={{ title: "Sidebar", path: "/docs/components/sidebar" }}
+        next={{ title: "Slider", path: "/docs/components/slider" }}
       />
     </>
   );

@@ -121,7 +121,7 @@ export default function ProgressPage() {
 
       <Pager
         prev={{ title: "Popover", path: "/docs/components/popover" }}
-        next={{ title: "RadioGroup", path: "/docs/components/radio-group" }}
+        next={{ title: "RadioCards", path: "/docs/components/radio-cards" }}
       />
     </>
   );

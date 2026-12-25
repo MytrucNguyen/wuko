@@ -81,6 +81,7 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
               sz.dot,
               statusColors[status]
             )}
+            role="img"
             aria-label={status}
           />
         )}

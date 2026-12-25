@@ -20,6 +20,18 @@ const COMPONENTS = [
       "Inline contextual messages for info, success, warning, and danger states. Supports an optional title and dismissible variants.",
   },
   {
+    name: "AlertDialog",
+    slug: "alert-dialog",
+    description:
+      "A confirmation that must be answered before anything else. Use it for destructive or irreversible actions; for everything else use Dialog or Modal.",
+  },
+  {
+    name: "AspectRatio",
+    slug: "aspect-ratio",
+    description:
+      "Holds its content at a fixed width-to-height ratio, so images and embeds do not shift the page while they load.",
+  },
+  {
     name: "Avatar",
     slug: "avatar",
     description:
@@ -44,10 +56,34 @@ const COMPONENTS = [
       "Triggers an action. Five variants from primary to ghost cover the full hierarchy, with built-in loading, disabled, and icon slots.",
   },
   {
+    name: "ButtonGroup",
+    slug: "button-group",
+    description:
+      "Joins adjacent buttons into one control: a split button, a pager, a small toolbar cluster.",
+  },
+  {
+    name: "Calendar",
+    slug: "calendar",
+    description:
+      "A month grid for picking a day, several days, or a range. Built on react-day-picker.",
+  },
+  {
     name: "Card",
     slug: "card",
     description:
       "A bordered surface for grouping related content. The neutral building block behind most composed UI in the kit.",
+  },
+  {
+    name: "Carousel",
+    slug: "carousel",
+    description:
+      "A swipeable row of slides with previous and next buttons. Built on Embla.",
+  },
+  {
+    name: "Chart",
+    slug: "chart",
+    description:
+      "Themed charts. Recharts draws the bars, lines and areas; ChartContainer sizes the chart, feeds it Wuko's colors, and gives it an accessible name, with a matching tooltip and legend.",
   },
   {
     name: "Checkbox",
@@ -56,10 +92,22 @@ const COMPONENTS = [
       "A control that toggles between checked, unchecked, and indeterminate states. Built on Radix Checkbox with aria-invalid support and full keyboard accessibility.",
   },
   {
+    name: "CheckboxCards",
+    slug: "checkbox-cards",
+    description:
+      "Checkboxes where each option is a whole card. Use it when options need a title and a line of description, and any number can be picked.",
+  },
+  {
     name: "CodeBlock",
     slug: "code-block",
     description:
       "A code surface with a header label, a copy button, and optional collapse for long blocks. It is the block used throughout these docs, without the highlighter.",
+  },
+  {
+    name: "Collapsible",
+    slug: "collapsible",
+    description:
+      "One section that shows and hides. For a stack of sections where opening one closes the others, use Accordion.",
   },
   {
     name: "Combobox",
@@ -74,10 +122,28 @@ const COMPONENTS = [
       "A filterable list of commands with groups, shortcuts, and an empty state. Wrap it in CommandDialog for a command palette.",
   },
   {
+    name: "ContextMenu",
+    slug: "context-menu",
+    description:
+      "A menu opened by right-click or long-press on an area. Use it for shortcuts to actions that are also available somewhere visible.",
+  },
+  {
+    name: "DataList",
+    slug: "data-list",
+    description:
+      "Label and value pairs: an order summary, a profile, a block of metadata.",
+  },
+  {
     name: "DataTable",
     slug: "data-table",
     description:
       "An opinionated table with sorting, pagination, filtering, row selection, column visibility, and row actions. Built on @tanstack/react-table and Wuko's Table primitive.",
+  },
+  {
+    name: "DatePicker",
+    slug: "date-picker",
+    description:
+      "A single-date field: a trigger that opens a Calendar in a Popover. For a range or an always-visible grid, use Calendar directly.",
   },
   {
     name: "Dialog",
@@ -104,16 +170,76 @@ const COMPONENTS = [
       "Label, hint, and error wiring for any control. Input and Textarea have this built in; Field gives the same treatment to Select, Checkbox, Toggle, Combobox, and your own inputs.",
   },
   {
+    name: "FileUpload",
+    slug: "file-upload",
+    description:
+      "A drop zone with a list of chosen files. It collects files; sending them is up to you.",
+  },
+  {
+    name: "HoverCard",
+    slug: "hover-card",
+    description:
+      "A preview that appears when a link is hovered or focused, for sighted pointer users.",
+  },
+  {
     name: "Input",
     slug: "input",
     description:
       "A labeled text field with hint and error states, three size variants, and a left-icon slot. Includes a built-in password reveal.",
   },
   {
+    name: "InputGroup",
+    slug: "input-group",
+    description:
+      "Joins an input with text or icons on either side: a URL prefix, a currency, a unit.",
+  },
+  {
+    name: "InputOTP",
+    slug: "input-otp",
+    description:
+      "A one-time-code field with one box per character. It is a single input underneath, so paste and SMS autofill work.",
+  },
+  {
+    name: "Kbd",
+    slug: "kbd",
+    description:
+      "A keyboard key, for documenting shortcuts.",
+  },
+  {
+    name: "Menubar",
+    slug: "menubar",
+    description:
+      "A desktop-style menu bar, like File, Edit and View in an editor. For site navigation use NavigationMenu.",
+  },
+  {
     name: "Modal",
     slug: "modal",
     description:
       "A centered dialog for confirmations and short tasks. One prop per slot (title, description, footer), controlled via open and onClose. Built on the Dialog primitives.",
+  },
+  {
+    name: "NativeSelect",
+    slug: "native-select",
+    description:
+      "A styled native select. Prefer it on phones and in plain forms: it uses the platform picker and submits with no extra wiring.",
+  },
+  {
+    name: "Navbar",
+    slug: "navbar",
+    description:
+      "The bar across the top of an app: brand, primary links, and actions.",
+  },
+  {
+    name: "NavigationMenu",
+    slug: "navigation-menu",
+    description:
+      "Site navigation with optional dropdown panels for groups of links.",
+  },
+  {
+    name: "PageHeader",
+    slug: "page-header",
+    description:
+      "The title block at the top of a page: title, description, and the page's main actions.",
   },
   {
     name: "Pagination",
@@ -134,10 +260,28 @@ const COMPONENTS = [
       "A horizontal bar showing how far along a task is.",
   },
   {
+    name: "RadioCards",
+    slug: "radio-cards",
+    description:
+      "A radio group where each option is a whole card. Use it when options need a title and a line of description, and exactly one can be picked.",
+  },
+  {
     name: "RadioGroup",
     slug: "radio-group",
     description:
       "A set of options where exactly one can be chosen. Use it instead of Select when there are few options and seeing them all at once helps.",
+  },
+  {
+    name: "Resizable",
+    slug: "resizable",
+    description:
+      "Panels the user can resize by dragging the handle between them. Built on react-resizable-panels.",
+  },
+  {
+    name: "ScrollArea",
+    slug: "scroll-area",
+    description:
+      "A scroll container with a thin, themed scrollbar that looks the same on every platform.",
   },
   {
     name: "Select",
@@ -158,10 +302,22 @@ const COMPONENTS = [
       "A panel that slides in from a screen edge. Use it for navigation, filters, and detail views that should keep the page visible behind them.",
   },
   {
+    name: "Sidebar",
+    slug: "sidebar",
+    description:
+      "A vertical navigation column with titled groups of links.",
+  },
+  {
     name: "Skeleton",
     slug: "skeleton",
     description:
       "A placeholder block with a subtle pulse animation. Composes via className to match the shape of any loading content.",
+  },
+  {
+    name: "Slider",
+    slug: "slider",
+    description:
+      "Pick a number, or a range, by dragging along a track.",
   },
   {
     name: "Spinner",
@@ -198,6 +354,12 @@ const COMPONENTS = [
     slug: "toggle",
     description:
       "A two-state on/off switch with an associated label, disabled state, and proper ARIA semantics.",
+  },
+  {
+    name: "ToggleGroup",
+    slug: "toggle-group",
+    description:
+      "A segmented control: a row of buttons where one, or several, are pressed.",
   },
   {
     name: "Tooltip",
@@ -238,7 +400,7 @@ export default function ComponentsIndexPage() {
       </div>
 
       <Pager
-        prev={{ title: "Tooltip", path: "/docs/components/tooltip" }}
+        prev={{ title: "Empty state", path: "/docs/examples/empty-state" }}
         next={{ title: "Accordion", path: "/docs/components/accordion" }}
       />
     </>

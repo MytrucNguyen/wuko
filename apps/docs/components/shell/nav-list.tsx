@@ -12,47 +12,93 @@ const NAV = [
     ],
   },
   {
+    title: "Foundations",
+    items: [
+      { label: "Brand", path: "/docs/brand" },
+      { label: "Theming", path: "/docs/guides/theming" },
+      { label: "Spacing and layout", path: "/docs/guides/spacing" },
+      { label: "Accessibility", path: "/docs/guides/accessibility" },
+      { label: "Choosing a component", path: "/docs/guides/choosing" },
+    ],
+  },
+  {
+    title: "Examples",
+    items: [
+      { label: "Sign in", path: "/docs/examples/sign-in" },
+      { label: "Settings", path: "/docs/examples/settings" },
+      { label: "Dashboard", path: "/docs/examples/dashboard" },
+      { label: "Empty state", path: "/docs/examples/empty-state" },
+    ],
+  },
+  {
     title: "Components",
     path: "/docs/components",
     items: [
       { label: "Accordion", path: "/docs/components/accordion" },
       { label: "Alert", path: "/docs/components/alert" },
+      { label: "AlertDialog", path: "/docs/components/alert-dialog" },
+      { label: "AspectRatio", path: "/docs/components/aspect-ratio" },
       { label: "Avatar", path: "/docs/components/avatar" },
       { label: "Badge", path: "/docs/components/badge" },
       { label: "Breadcrumb", path: "/docs/components/breadcrumb" },
       { label: "Button", path: "/docs/components/button" },
+      { label: "ButtonGroup", path: "/docs/components/button-group" },
+      { label: "Calendar", path: "/docs/components/calendar" },
       { label: "Card", path: "/docs/components/card" },
+      { label: "Carousel", path: "/docs/components/carousel" },
+      { label: "Chart", path: "/docs/components/chart" },
       { label: "Checkbox", path: "/docs/components/checkbox" },
+      { label: "CheckboxCards", path: "/docs/components/checkbox-cards" },
       { label: "CodeBlock", path: "/docs/components/code-block" },
+      { label: "Collapsible", path: "/docs/components/collapsible" },
       { label: "Combobox", path: "/docs/components/combobox" },
       { label: "Command", path: "/docs/components/command" },
+      { label: "ContextMenu", path: "/docs/components/context-menu" },
+      { label: "DataList", path: "/docs/components/data-list" },
       { label: "DataTable", path: "/docs/components/data-table" },
+      { label: "DatePicker", path: "/docs/components/date-picker" },
       { label: "Dialog", path: "/docs/components/dialog" },
       { label: "DropdownMenu", path: "/docs/components/dropdown-menu" },
       { label: "EmptyState", path: "/docs/components/empty-state" },
       { label: "Field", path: "/docs/components/field" },
+      { label: "FileUpload", path: "/docs/components/file-upload" },
+      { label: "HoverCard", path: "/docs/components/hover-card" },
       { label: "Input", path: "/docs/components/input" },
+      { label: "InputGroup", path: "/docs/components/input-group" },
+      { label: "InputOTP", path: "/docs/components/input-otp" },
+      { label: "Kbd", path: "/docs/components/kbd" },
+      { label: "Menubar", path: "/docs/components/menubar" },
       { label: "Modal", path: "/docs/components/modal" },
+      { label: "NativeSelect", path: "/docs/components/native-select" },
+      { label: "Navbar", path: "/docs/components/navbar" },
+      { label: "NavigationMenu", path: "/docs/components/navigation-menu" },
+      { label: "PageHeader", path: "/docs/components/page-header" },
       { label: "Pagination", path: "/docs/components/pagination" },
       { label: "Popover", path: "/docs/components/popover" },
       { label: "Progress", path: "/docs/components/progress" },
+      { label: "RadioCards", path: "/docs/components/radio-cards" },
       { label: "RadioGroup", path: "/docs/components/radio-group" },
+      { label: "Resizable", path: "/docs/components/resizable" },
+      { label: "ScrollArea", path: "/docs/components/scroll-area" },
       { label: "Select", path: "/docs/components/select" },
       { label: "Separator", path: "/docs/components/separator" },
       { label: "Sheet", path: "/docs/components/sheet" },
+      { label: "Sidebar", path: "/docs/components/sidebar" },
       { label: "Skeleton", path: "/docs/components/skeleton" },
+      { label: "Slider", path: "/docs/components/slider" },
       { label: "Spinner", path: "/docs/components/spinner" },
       { label: "Table", path: "/docs/components/table" },
       { label: "Tabs", path: "/docs/components/tabs" },
       { label: "Textarea", path: "/docs/components/textarea" },
       { label: "Toast", path: "/docs/components/toast" },
       { label: "Toggle", path: "/docs/components/toggle" },
+      { label: "ToggleGroup", path: "/docs/components/toggle-group" },
       { label: "Tooltip", path: "/docs/components/tooltip" },
     ],
   },
 ];
 
-const COMING_SOON = ["Theming"];
+const COMING_SOON: string[] = [];
 
 interface NavListProps {
   onNavigate?: () => void;
@@ -96,21 +142,23 @@ export function NavList({ onNavigate }: NavListProps) {
         </div>
       ))}
 
-      <div className="mt-8 border-t border-wuko-border px-3 pt-6">
-        <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted">
-          More
+      {COMING_SOON.length > 0 && (
+        <div className="mt-8 border-t border-wuko-border px-3 pt-6">
+          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-wuko-text-muted">
+            More
+          </div>
+          <ul className="space-y-1.5 text-[13.5px] text-wuko-text-muted">
+            {COMING_SOON.map((label) => (
+              <li key={label} className="inline-flex w-full items-center gap-1.5">
+                <span>{label}</span>
+                <span className="rounded border border-wuko-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-wuko-text-muted">
+                  soon
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="space-y-1.5 text-[13.5px] text-wuko-text-muted">
-          {COMING_SOON.map((label) => (
-            <li key={label} className="inline-flex w-full items-center gap-1.5">
-              <span>{label}</span>
-              <span className="rounded border border-wuko-border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-wuko-text-muted">
-                soon
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      )}
     </nav>
   );
 }

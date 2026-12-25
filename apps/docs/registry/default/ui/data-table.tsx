@@ -84,6 +84,8 @@ interface DataTableProps<TData extends RowData> {
   enableColumnVisibility?: boolean;
   /** Shown in place of rows when there is nothing to display. */
   emptyState?: React.ReactNode;
+  /** Called with the selected rows' data whenever the selection changes. */
+  onSelectedRowsChange?: (rows: TData[]) => void;
 }
 
 export function DataTable<TData extends RowData>({
@@ -94,6 +96,7 @@ export function DataTable<TData extends RowData>({
   filterPlaceholder = "Filter...",
   enableColumnVisibility = false,
   emptyState = "No results.",
+  onSelectedRowsChange,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
@@ -114,6 +117,19 @@ export function DataTable<TData extends RowData>({
     state: { sorting, rowSelection, columnFilters, columnVisibility },
     initialState: { pagination: { pageIndex: 0, pageSize } },
   });
+
+  // Report the selection as row data, so consumers do not need the table
+  // instance. The ref keeps an inline callback from re-running the effect.
+  const onSelectedRowsChangeRef = React.useRef(onSelectedRowsChange);
+  React.useEffect(() => {
+    onSelectedRowsChangeRef.current = onSelectedRowsChange;
+  });
+  React.useEffect(() => {
+    onSelectedRowsChangeRef.current?.(
+      table.getSelectedRowModel().rows.map((row) => row.original),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when the selection changes
+  }, [rowSelection]);
 
   return (
     <div className="w-full">
@@ -216,6 +232,7 @@ export function DataTable<TData extends RowData>({
     </div>
   );
 }
+DataTable.displayName = "DataTable";
 
 interface DataTablePaginationProps<TData extends RowData> {
   table: TanStackTable<DataTableFeatures, TData>;
@@ -262,6 +279,7 @@ function DataTablePagination<TData extends RowData>({
     </div>
   );
 }
+DataTablePagination.displayName = "DataTablePagination";
 
 interface SortableHeaderProps<TData extends RowData, TValue> {
   children: React.ReactNode;
@@ -284,5 +302,6 @@ export function SortableHeader<TData extends RowData, TValue>({
     </Button>
   );
 }
+SortableHeader.displayName = "SortableHeader";
 
 export { DataTablePagination };
