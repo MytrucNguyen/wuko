@@ -52,7 +52,7 @@ const NAV = [
   },
 ];
 
-const COMING_SOON = ["Theming", "Form"];
+const COMING_SOON = ["Theming"];
 
 interface NavListProps {
   onNavigate?: () => void;
