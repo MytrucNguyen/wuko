@@ -1,7 +1,9 @@
 name: Release
 
 # Publishes the wuko-ui package to npm when a GitHub release is published.
-# Requires an NPM_TOKEN repository secret with publish access.
+# No npm token is stored anywhere: npm trusts this workflow file directly
+# (trusted publishing). The package's settings on npmjs.com must list this
+# repository and this filename as a trusted publisher.
 on:
   release:
     types: [published]
@@ -17,8 +19,8 @@ jobs:
       - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version-file: .nvmrc
-          cache: pnpm
+          # Trusted publishing needs Node 22.14+ and npm 11.5.1+.
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm -F wuko-ui build
@@ -30,7 +32,5 @@ jobs:
             echo "Release tag $GITHUB_REF_NAME does not match package version $version"
             exit 1
           fi
-      - run: npm publish --provenance --access public
+      - run: npm publish --access public
         working-directory: packages/wuko
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

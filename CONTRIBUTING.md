@@ -60,6 +60,6 @@ The docs site is checked with axe-core in both themes; a new page should add no 
 
 1. Bump `version` in `packages/wuko/package.json` (patch for fixes, minor for new components, major for breaking changes).
 2. Merge to `main`.
-3. Publish a GitHub release whose tag matches the version, for example `v0.2.0`. The Release workflow builds and publishes to npm. It needs an `NPM_TOKEN` repository secret.
+3. Publish a GitHub release whose tag matches the version, for example `v0.2.0`. The Release workflow builds and publishes to npm. No token is stored: npm trusts `release.yml` in this repository as a trusted publisher, set in the package settings on npmjs.com.
 
 To publish by hand instead: `pnpm -F wuko-ui build`, then `npm publish` from `packages/wuko`.
