@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes the wuko package to npm when a GitHub release is published.
+# Publishes the wuko-ui package to npm when a GitHub release is published.
 # Requires an NPM_TOKEN repository secret with publish access.
 on:
   release:
@@ -21,7 +21,7 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - run: pnpm -F wuko build
+      - run: pnpm -F wuko-ui build
       - name: Check the tag matches the package version
         working-directory: packages/wuko
         run: |

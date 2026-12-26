@@ -12,7 +12,7 @@ export const metadata = {
   title: "Toggle Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import { ToggleGroup, ToggleGroupItem } from "wuko";
+const USAGE_SAMPLE = `import { ToggleGroup, ToggleGroupItem } from "wuko-ui";
 
 export function Example() {
   return (

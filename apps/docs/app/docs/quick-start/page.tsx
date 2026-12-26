@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 
-const PROFILE_CARD_SAMPLE = `import { Avatar, Button, Card, Input } from "wuko";
+const PROFILE_CARD_SAMPLE = `import { Avatar, Button, Card, Input } from "wuko-ui";
 
 export function ProfileCard() {
   return (
@@ -56,7 +56,7 @@ export default function QuickStartPage() {
         One package holds every component. If you have not set it up yet,
         Installation takes two steps.
       </p>
-      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko-ui" />
 
       <H2 id="example">A profile card, end to end</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">

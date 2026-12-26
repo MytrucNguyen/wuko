@@ -23,7 +23,7 @@ const USAGE_SAMPLE = `import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

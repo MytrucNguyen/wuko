@@ -10,7 +10,7 @@ export const metadata = {
   title: "Radio Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Label, RadioGroup, RadioGroupItem } from "wuko";
+const USAGE_SAMPLE = `import { Label, RadioGroup, RadioGroupItem } from "wuko-ui";
 
 export function Example() {
   return (

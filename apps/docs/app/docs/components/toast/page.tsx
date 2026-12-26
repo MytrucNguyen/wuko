@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 const USAGE_SAMPLE = `// app/layout.tsx: render it once
-import { toast, Toaster } from "wuko";
+import { toast, Toaster } from "wuko-ui";
 
 export default function RootLayout({ children }) {
   return (

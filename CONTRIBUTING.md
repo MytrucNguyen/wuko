@@ -8,8 +8,8 @@ Wuko components are source files that people copy into their own projects, so ev
 2. **Register it** in `apps/docs/lib/registry/items.ts`: name, description, `dependencies` (every package the file imports), and `registryDependencies` (every other Wuko component it imports).
 3. **Document it**: a page at `apps/docs/app/docs/components/<name>/page.tsx` with Installation, Usage, Props and Accessibility sections.
 4. **List it** in the nav (`components/shell/nav-list.tsx`), the components index, and the README.
-5. **It ships automatically.** The `wuko` npm package is generated from the component files (`packages/wuko/scripts/sync.ts`), so a new component is exported from the package with no extra step. Run `pnpm -F wuko build` to confirm it compiles.
-6. **Check it**: `pnpm -F docs typecheck`, `lint`, `validate:registry` and `check:conventions` must all pass, and `pnpm -F wuko build` must succeed.
+5. **It ships automatically.** The `wuko-ui` npm package is generated from the component files (`packages/wuko/scripts/sync.ts`), so a new component is exported from the package with no extra step. Run `pnpm -F wuko-ui build` to confirm it compiles.
+6. **Check it**: `pnpm -F docs typecheck`, `lint`, `validate:registry` and `check:conventions` must all pass, and `pnpm -F wuko-ui build` must succeed.
 
 ## Component conventions
 
@@ -62,4 +62,4 @@ The docs site is checked with axe-core in both themes; a new page should add no 
 2. Merge to `main`.
 3. Publish a GitHub release whose tag matches the version, for example `v0.2.0`. The Release workflow builds and publishes to npm. It needs an `NPM_TOKEN` repository secret.
 
-To publish by hand instead: `pnpm -F wuko build`, then `npm publish` from `packages/wuko`.
+To publish by hand instead: `pnpm -F wuko-ui build`, then `npm publish` from `packages/wuko`.

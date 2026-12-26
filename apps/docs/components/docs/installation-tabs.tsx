@@ -25,11 +25,11 @@ function exportedNames(source: string): string[] {
 export async function InstallationTabs({ name }: InstallationTabsProps) {
   const sourceContent = await getRegistrySource(name);
   const names = exportedNames(sourceContent);
-  const oneLine = `import { ${names.join(", ")} } from "wuko";`;
+  const oneLine = `import { ${names.join(", ")} } from "wuko-ui";`;
   const importLine =
     oneLine.length <= 80
       ? oneLine
-      : `import {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "wuko";`;
+      : `import {\n${names.map((n) => `  ${n},`).join("\n")}\n} from "wuko-ui";`;
 
   return (
     // "Package" is the way in: install once, import what you need.
@@ -40,7 +40,7 @@ export async function InstallationTabs({ name }: InstallationTabsProps) {
         <TabsTrigger value="source">Source</TabsTrigger>
       </TabsList>
       <TabsContent value="package" className="space-y-3">
-        <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
+        <CodeBlock filename="terminal" lang="bash" code="npm install wuko-ui" />
         <CodeBlock filename="import" lang="tsx" code={importLine} />
       </TabsContent>
       <TabsContent value="source">

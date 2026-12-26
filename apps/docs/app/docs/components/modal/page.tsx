@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { Button, Modal } from "wuko";
+import { Button, Modal } from "wuko-ui";
 
 export function DeleteProjectDialog() {
   const [open, setOpen] = useState(false);

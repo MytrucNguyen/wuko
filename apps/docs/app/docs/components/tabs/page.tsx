@@ -14,7 +14,7 @@ export const metadata = {
   title: "Tabs | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko";
+const USAGE_SAMPLE = `import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko-ui";
 
 // Anatomy:
 //   Tabs (Root, state container)
@@ -44,7 +44,7 @@ const CONTROLLED_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko-ui";
 
 export function ControlledTabs() {
   const [tab, setTab] = useState("first");
@@ -64,7 +64,7 @@ export function ControlledTabs() {
 
 const ASCHILD_SAMPLE = `import Link from "next/link";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "wuko-ui";
 
 // Pass asChild to substitute your own element as the trigger — Radix
 // applies the trigger's props (role, data-state, ref) to your child.

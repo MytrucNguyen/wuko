@@ -44,7 +44,7 @@ const USAGE_SAMPLE = `import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

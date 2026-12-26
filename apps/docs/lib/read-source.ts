@@ -8,7 +8,7 @@ const UI_IMPORT =
 
 /**
  * Rewrites the docs app's per-file component imports into the single
- * `from "wuko"` import a consumer writes.
+ * `from "wuko-ui"` import a consumer writes.
  */
 export function toPackageImports(source: string): string {
   const names: string[] = [];
@@ -23,11 +23,11 @@ export function toPackageImports(source: string): string {
   const sorted = names.sort((a, b) =>
     a.replace(/^type /, "").localeCompare(b.replace(/^type /, "")),
   );
-  const oneLine = `import { ${sorted.join(", ")} } from "wuko";\n`;
+  const oneLine = `import { ${sorted.join(", ")} } from "wuko-ui";\n`;
   const merged =
     oneLine.length <= 81
       ? oneLine
-      : `import {\n${sorted.map((name) => `  ${name},`).join("\n")}\n} from "wuko";\n`;
+      : `import {\n${sorted.map((name) => `  ${name},`).join("\n")}\n} from "wuko-ui";\n`;
 
   let placed = false;
   return source.replace(UI_IMPORT, () => {

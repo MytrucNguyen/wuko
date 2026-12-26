@@ -10,7 +10,7 @@ export const metadata = {
   title: "Button Group | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Button, ButtonGroup } from "wuko";
+const USAGE_SAMPLE = `import { Button, ButtonGroup } from "wuko-ui";
 
 export function Example() {
   return (

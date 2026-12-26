@@ -20,7 +20,7 @@ import {
   ChartContainer,
   ChartLegendContent,
   ChartTooltipContent,
-} from "wuko";
+} from "wuko-ui";
 
 const data = [
   { month: "Jan", installs: 186, upgrades: 80 },

@@ -8,16 +8,16 @@ export const metadata = {
 };
 
 const CSS_SNIPPET = `@import "tailwindcss";
-@import "wuko/theme.css";`;
+@import "wuko-ui/theme.css";`;
 
-const USE_SNIPPET = `import { Button } from "wuko";
+const USE_SNIPPET = `import { Button } from "wuko-ui";
 
 export default function Page() {
   return <Button>Save changes</Button>;
 }`;
 
 const PLAIN_SNIPPET = `// once, in your app entry or root layout
-import "wuko/styles.css";`;
+import "wuko-ui/styles.css";`;
 
 export default function InstallationPage() {
   return (
@@ -42,7 +42,7 @@ export default function InstallationPage() {
       </InfoCallout>
 
       <H2 id="install">1. Install the package</H2>
-      <CodeBlock filename="terminal" lang="bash" code="npm install wuko" />
+      <CodeBlock filename="terminal" lang="bash" code="npm install wuko-ui" />
       <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
         That one package holds every component. Your bundler only ships the
         ones you import.
@@ -64,7 +64,7 @@ export default function InstallationPage() {
       <p className="mb-4 mt-4 text-[14px] leading-relaxed text-wuko-text">
         Every component is exported from <code>wuko</code>. You can also
         import one at a time, for example{" "}
-        <code>{'import { Button } from "wuko/button"'}</code>.
+        <code>{'import { Button } from "wuko-ui/button"'}</code>.
       </p>
 
       <H2 id="without-tailwind">Not using Tailwind?</H2>
@@ -84,7 +84,7 @@ export default function InstallationPage() {
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">
         Fixes and new components arrive with a new version:
       </p>
-      <CodeBlock filename="terminal" lang="bash" code="npm update wuko" />
+      <CodeBlock filename="terminal" lang="bash" code="npm update wuko-ui" />
 
       <H2 id="verify-theming">Check the theme</H2>
       <p className="mb-4 text-[14px] leading-relaxed text-wuko-text">

@@ -27,7 +27,7 @@ const USAGE_SAMPLE = `import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

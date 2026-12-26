@@ -9,7 +9,7 @@ export const metadata = {
   title: "Checkbox | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Checkbox } from "wuko";
+const USAGE_SAMPLE = `import { Checkbox } from "wuko-ui";
 
 export function Example() {
   return (
@@ -23,7 +23,7 @@ export function Example() {
 const CHECKED_STATE_SAMPLE = `"use client";
 
 import * as React from "react";
-import { Checkbox } from "wuko";
+import { Checkbox } from "wuko-ui";
 
 export function Example() {
   const [checked, setChecked] = React.useState(false);
@@ -46,7 +46,7 @@ const DISABLED_SAMPLE = `<label className="flex items-center gap-2 opacity-50">
 const GROUP_SAMPLE = `"use client";
 
 import * as React from "react";
-import { Checkbox } from "wuko";
+import { Checkbox } from "wuko-ui";
 
 export function Example() {
   const [items, setItems] = React.useState({

@@ -31,7 +31,7 @@ const USAGE_SAMPLE = `import {
   AlertDialogTitle,
   AlertDialogTrigger,
   Button,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

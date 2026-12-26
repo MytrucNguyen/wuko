@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { Toggle } from "wuko";
+import { Toggle } from "wuko-ui";
 
 export function NotificationSettings() {
   const [notifications, setNotifications] = useState(true);

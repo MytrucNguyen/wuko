@@ -31,7 +31,7 @@ const USAGE_SAMPLE = `import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "wuko";
+} from "wuko-ui";
 
 export function Example() {
   return (

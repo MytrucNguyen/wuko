@@ -1,5 +1,5 @@
 {
-  "name": "wuko",
+  "name": "wuko-ui",
   "version": "0.1.0",
   "description": "Accessible React components themed with CSS variables. Dark by default, light with one attribute.",
   "license": "MIT",

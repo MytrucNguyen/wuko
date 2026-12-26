@@ -12,7 +12,7 @@ export const metadata = {
 
 const USAGE_SAMPLE = `import { Bell, Trash2, Zap } from "lucide-react";
 
-import { Button, Tooltip } from "wuko";
+import { Button, Tooltip } from "wuko-ui";
 
 export function ButtonRow() {
   return (

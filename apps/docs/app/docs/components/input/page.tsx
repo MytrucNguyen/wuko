@@ -13,7 +13,7 @@ export const metadata = {
   title: "Input | Wuko",
 };
 
-const USAGE_SAMPLE = `import { Input } from "wuko";
+const USAGE_SAMPLE = `import { Input } from "wuko-ui";
 
 export function Example() {
   return <Input label="Email" placeholder="you@example.com" />;
@@ -46,7 +46,7 @@ const PASSWORD_SAMPLE = `"use client";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-import { Input } from "wuko";
+import { Input } from "wuko-ui";
 
 export function PasswordField() {
   const [show, setShow] = useState(false);

@@ -12,7 +12,7 @@ export const metadata = {
   title: "Checkbox Cards | Wuko",
 };
 
-const USAGE_SAMPLE = `import { CheckboxCards, CheckboxCardsItem } from "wuko";
+const USAGE_SAMPLE = `import { CheckboxCards, CheckboxCardsItem } from "wuko-ui";
 
 export function Example() {
   return (

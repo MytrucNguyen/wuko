@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { type DateRange, DateRangePicker } from "wuko";
+import { type DateRange, DateRangePicker } from "wuko-ui";
 
 export function Example() {
   const [range, setRange] = useState<DateRange | undefined>();

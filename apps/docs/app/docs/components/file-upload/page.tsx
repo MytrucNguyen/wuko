@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { FileUpload } from "wuko";
+import { FileUpload } from "wuko-ui";
 
 export function Example() {
   const [files, setFiles] = useState<File[]>([]);

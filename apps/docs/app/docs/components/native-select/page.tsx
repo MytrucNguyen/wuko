@@ -9,7 +9,7 @@ export const metadata = {
   title: "Native Select | Wuko",
 };
 
-const USAGE_SAMPLE = `import { NativeSelect } from "wuko";
+const USAGE_SAMPLE = `import { NativeSelect } from "wuko-ui";
 
 export function Example() {
   return (

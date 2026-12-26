@@ -14,7 +14,7 @@ const USAGE_SAMPLE = `"use client";
 
 import { useState } from "react";
 
-import { Combobox } from "wuko";
+import { Combobox } from "wuko-ui";
 
 const FRAMEWORKS = [
   { value: "next", label: "Next.js" },
