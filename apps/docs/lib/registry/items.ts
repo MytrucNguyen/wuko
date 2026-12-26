@@ -70,7 +70,7 @@ const ITEMS: RegistrySource[] = [
         "--wuko-danger-fg": "#b91c1c",
         "--wuko-success-fg": "#047857",
         "--wuko-warning-fg": "#92400e",
-        "--wuko-gold": "#d4a017",
+        "--wuko-gold": "#a16207",
         "color-scheme": "light",
       },
     },
