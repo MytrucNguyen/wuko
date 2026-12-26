@@ -1,8 +1,12 @@
 {
   "name": "wuko-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible React components themed with CSS variables. Dark by default, light with one attribute.",
   "license": "MIT",
+  "author": {
+    "name": "MyTruc Nguyen",
+    "url": "https://github.com/MytrucNguyen"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MytrucNguyen/wuko.git",
@@ -24,7 +28,8 @@
   "files": [
     "dist",
     "theme.css",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
