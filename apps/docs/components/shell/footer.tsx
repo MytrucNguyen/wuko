@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WUKO_VERSION } from "@/lib/version";
 
 export function Footer() {
   return (
@@ -18,7 +19,7 @@ export function Footer() {
           </span>
         </div>
         <span className="text-xs text-wuko-text-muted">
-          MIT License · v0.1.0
+          MIT License · v{WUKO_VERSION}
         </span>
       </div>
     </footer>
