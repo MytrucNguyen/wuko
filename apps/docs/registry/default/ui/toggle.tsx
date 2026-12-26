@@ -71,7 +71,7 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         >
           <SwitchPrimitive.Thumb
             className={cn(
-              "absolute left-0.5 top-0.5 block rounded-full bg-white shadow transition-transform motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:data-[state=checked]:bg-[HighlightText]",
+              "absolute left-0.5 top-0.5 block rounded-full bg-wuko-heading shadow [[data-theme=light]_&]:bg-wuko-card data-[state=checked]:bg-wuko-on-accent [[data-theme=light]_&]:data-[state=checked]:bg-wuko-on-accent transition-transform motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:data-[state=checked]:bg-[HighlightText]",
               thumb,
               thumbOn
             )}

@@ -27,6 +27,9 @@ These are the contract. Override them; everything else is internal.
 | `--wuko-success-fg` | `#10b981` | `#047857` | Success foreground (status badge text & border, success indicators) on `--wuko-card` / `--wuko-bg` |
 | `--wuko-warning-fg` | `#f59e0b` | `#92400e` | Warning foreground (status badge text & border, warning indicators) on `--wuko-card` / `--wuko-bg` |
 | `--wuko-gold` | `#d4a017` | `#a16207` | Brand accent. The mascot gold on dark; a darker gold on light so it passes as text |
+| `--wuko-on-accent` | `#0f172a` | `#f8fafc` | Text and icons on an accent fill (primary button, checked checkbox, selected day) |
+| `--wuko-on-danger` | `#ffffff` | `#ffffff` | Text on a destructive fill |
+| `--wuko-overlay` | `rgba(15, 23, 42, 0.6)` | `rgba(15, 23, 42, 0.4)` | Dimmed backdrop behind dialogs, sheets and the command palette |
 
 Two decorative tokens drive the hero backdrop. Override these to retheme `.grid-bg`:
 
@@ -45,6 +48,7 @@ Override any token at any scope. Common patterns:
   --wuko-accent: #a855f7;
   --wuko-accent-hover: #9333ea;
   --wuko-accent-active: #7e22ce;
+  --wuko-on-accent: #ffffff; /* text that sits on the new accent */
 }
 
 /* Per-section override */
@@ -114,7 +118,7 @@ Background: `#0f172a` (L = 0.0088). Card: `#1e293b` (L = 0.0218).
 | `--wuko-warning-fg` `#f59e0b` | 8.31 | 6.81 | ✓ | ✓ |
 | `--wuko-gold` `#d4a017` | 7.61 | 6.23 | ✓ | ✓ |
 
-White text (`#ffffff`) on destructive surfaces:
+`--wuko-on-danger` (`#ffffff`) on destructive surfaces:
 
 | Surface | Ratio | AA body | AA UI |
 |---|---:|:---:|:---:|
@@ -136,7 +140,7 @@ Background: `#f8fafc` (L = 0.9536). Card: `#ffffff` (L = 1.0).
 | `--wuko-warning-fg` `#92400e` | 6.78 | 7.09 | ✓ | ✓ |
 | `--wuko-gold` `#a16207` | 4.71 | 4.92 | ✓ | ✓ |
 
-White text (`#ffffff`) on destructive surfaces:
+`--wuko-on-danger` (`#ffffff`) on destructive surfaces:
 
 | Surface | Ratio | AA body | AA UI |
 |---|---:|:---:|:---:|

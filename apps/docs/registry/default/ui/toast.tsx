@@ -30,7 +30,7 @@ export function Toaster({ style, toastOptions, ...props }: ToasterProps) {
           warning: "[&_[data-icon]]:text-wuko-warning-fg",
           error: "[&_[data-icon]]:text-wuko-danger-fg",
           info: "[&_[data-icon]]:text-wuko-accent",
-          actionButton: "!bg-wuko-accent !text-wuko-bg",
+          actionButton: "!bg-wuko-accent !text-wuko-on-accent",
           cancelButton: "!bg-wuko-border !text-wuko-heading",
           ...toastOptions?.classNames,
         },

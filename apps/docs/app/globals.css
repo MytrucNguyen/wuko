@@ -20,6 +20,9 @@
   --wuko-success-fg: #10b981;
   --wuko-warning-fg: #f59e0b;
   --wuko-gold: #d4a017;
+  --wuko-on-accent: #0f172a;
+  --wuko-on-danger: #ffffff;
+  --wuko-overlay: rgba(15, 23, 42, 0.6);
   --wuko-grid-line: rgba(51, 65, 85, 0.35);
   --wuko-grid-glow: rgba(94, 234, 212, 0.18);
 
@@ -42,6 +45,9 @@
   --wuko-success-fg: #047857;
   --wuko-warning-fg: #92400e;
   --wuko-gold: #a16207;
+  --wuko-on-accent: #f8fafc;
+  --wuko-on-danger: #ffffff;
+  --wuko-overlay: rgba(15, 23, 42, 0.4);
   --wuko-grid-line: rgba(203, 213, 225, 0.6);
   --wuko-grid-glow: rgba(20, 184, 166, 0.14);
 
@@ -64,6 +70,9 @@
   --color-wuko-success-fg: var(--wuko-success-fg);
   --color-wuko-warning-fg: var(--wuko-warning-fg);
   --color-wuko-gold: var(--wuko-gold);
+  --color-wuko-on-accent: var(--wuko-on-accent);
+  --color-wuko-on-danger: var(--wuko-on-danger);
+  --color-wuko-overlay: var(--wuko-overlay);
 
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
@@ -173,11 +182,8 @@ body {
 
 /* Mobile sidebar backdrop */
 .wk-backdrop {
-  background: rgba(15, 23, 42, 0.6);
+  background: var(--wuko-overlay);
   backdrop-filter: blur(4px);
-}
-[data-theme="light"] .wk-backdrop {
-  background: rgba(15, 23, 42, 0.4);
 }
 
 /* Docs-site motion: off for people who ask for reduced motion. Component

@@ -27,7 +27,7 @@ export default function NotFound() {
       <div className="flex gap-3">
         <Link
           href="/"
-          className="inline-flex h-9 items-center justify-center rounded-md bg-wuko-accent px-4 text-sm font-semibold text-wuko-bg transition-colors hover:bg-wuko-accent-hover"
+          className="inline-flex h-9 items-center justify-center rounded-md bg-wuko-accent px-4 text-sm font-semibold text-wuko-on-accent transition-colors hover:bg-wuko-accent-hover"
         >
           Go home
         </Link>

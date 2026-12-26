@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-wuko-accent text-wuko-bg hover:bg-wuko-accent-hover active:bg-wuko-accent-active forced-colors:border forced-colors:border-[ButtonText]",
+          "bg-wuko-accent text-wuko-on-accent hover:bg-wuko-accent-hover active:bg-wuko-accent-active forced-colors:border forced-colors:border-[ButtonText]",
         secondary:
           "bg-wuko-card text-wuko-heading border border-wuko-border hover:bg-wuko-border/40",
         outline:
@@ -17,7 +17,7 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent text-wuko-text hover:bg-wuko-card/60 hover:text-wuko-heading",
         danger:
-          "bg-wuko-danger text-white hover:bg-wuko-danger-hover forced-colors:border forced-colors:border-[ButtonText]",
+          "bg-wuko-danger text-wuko-on-danger hover:bg-wuko-danger-hover forced-colors:border forced-colors:border-[ButtonText]",
         link: "bg-transparent text-wuko-accent underline-offset-4 hover:underline hover:text-wuko-accent-hover",
       },
       size: {
