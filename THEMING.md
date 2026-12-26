@@ -26,7 +26,7 @@ These are the contract. Override them; everything else is internal.
 | `--wuko-danger-fg` | `#fb7185` | `#b91c1c` | Destructive foreground (error text & error border) on `--wuko-card` / `--wuko-bg` |
 | `--wuko-success-fg` | `#10b981` | `#047857` | Success foreground (status badge text & border, success indicators) on `--wuko-card` / `--wuko-bg` |
 | `--wuko-warning-fg` | `#f59e0b` | `#92400e` | Warning foreground (status badge text & border, warning indicators) on `--wuko-card` / `--wuko-bg` |
-| `--wuko-gold` | `#d4a017` | `#d4a017` | Brand-fixed accent (decorative; not theme-adaptive) |
+| `--wuko-gold` | `#d4a017` | `#a16207` | Brand accent. The mascot gold on dark; a darker gold on light so it passes as text |
 
 Two decorative tokens drive the hero backdrop. Override these to retheme `.grid-bg`:
 
@@ -134,7 +134,7 @@ Background: `#f8fafc` (L = 0.9536). Card: `#ffffff` (L = 1.0).
 | `--wuko-danger-fg` `#b91c1c` | 6.18 | 6.47 | ✓ | ✓ |
 | `--wuko-success-fg` `#047857` | 5.24 | 5.48 | ✓ | ✓ |
 | `--wuko-warning-fg` `#92400e` | 6.78 | 7.09 | ✓ | ✓ |
-| `--wuko-gold` `#d4a017` | **2.24** | **2.35** | ✗ | ✗ |
+| `--wuko-gold` `#a16207` | 4.71 | 4.92 | ✓ | ✓ |
 
 White text (`#ffffff`) on destructive surfaces:
 
@@ -146,4 +146,4 @@ White text (`#ffffff`) on destructive surfaces:
 ### Known exemptions and deferrals
 
 - **`--wuko-border` (both modes)** is intentionally low-contrast (`#334155` dark / `#e2e8f0` light) for visual subtlety. Border ratios sit between 1.18 and 1.72 against bg/card. This qualifies for the **WCAG SC 1.4.11 non-text-content exemption**: borders are decorative chrome, not essential to understanding or operation. Form inputs, focus indicators, and other operationally-meaningful boundaries use stronger contrast tokens (`--wuko-accent` on focus, `--wuko-text` on labels).
-- **`--wuko-gold` on light surfaces** fails AA as foreground text. `--wuko-gold` is a **brand-fixed decorative accent** (icon tints, badge fills) and is not intended for use as text on light backgrounds. If a future component needs gold-on-white text, the fix is to pair gold with a darker surrounding container (gold icon inside a `--wuko-card`-tinted pill) or to introduce a darker gold token at that time.
+- **`--wuko-gold` differs by mode.** The mascot gold `#d4a017` fails AA on light surfaces (2.27 on bg, 2.38 on card), so light mode uses `#a16207`, which passes as text. Dark mode keeps the mascot gold.

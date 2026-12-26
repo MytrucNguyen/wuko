@@ -24,7 +24,7 @@ const USED_FOR: Record<string, string> = {
   "--wuko-danger-fg": "Error text and invalid borders",
   "--wuko-success-fg": "Success text and indicators",
   "--wuko-warning-fg": "Warning text and indicators",
-  "--wuko-gold": "Decorative brand accent; not for text",
+  "--wuko-gold": "Brand accent; darker on light so it passes as text",
 };
 
 const OVERRIDE_SAMPLE = `/* Re-brand the whole app */

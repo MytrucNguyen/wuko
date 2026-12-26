@@ -83,8 +83,9 @@ export default function BrandPage() {
           contrast.
         </li>
         <li>
-          Gold is decorative only. It does not have enough contrast for text on
-          light backgrounds.
+          Gold stays the mascot gold on dark. On light it becomes a darker
+          gold (<code>#a16207</code>), because the mascot gold does not have
+          enough contrast for text on light backgrounds.
         </li>
       </ProseList>
 

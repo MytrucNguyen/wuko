@@ -24,11 +24,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://wuko.dev"),
   title: "Wuko | A themeable React component library",
   description:
-    "Accessible, composable, themeable React components distributed as a shadcn-compatible registry.",
+    "Accessible, composable, themeable React components. Install with npm install wuko-ui.",
   openGraph: {
     title: "Wuko | A themeable React component library",
     description:
-      "Accessible, composable, themeable React components distributed as a shadcn-compatible registry.",
+      "Accessible, composable, themeable React components. Install with npm install wuko-ui.",
     url: "https://wuko.dev",
     siteName: "Wuko",
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Wuko | A themeable React component library",
     description:
-      "Accessible, composable, themeable React components distributed as a shadcn-compatible registry.",
+      "Accessible, composable, themeable React components. Install with npm install wuko-ui.",
     images: ["/brand/wuko.png"],
   },
 };
