@@ -69,8 +69,8 @@ async function main(): Promise<void> {
     "",
     block("@theme inline", bridge),
     "",
-    // The same two declarations the registry's base item applies.
-    "@layer base {\n  body {\n    background-color: var(--wuko-bg);\n    color: var(--wuko-heading);\n  }\n}",
+    // The same rules the registry's base item applies.
+    "@layer base {\n  body {\n    background-color: var(--wuko-bg);\n    color: var(--wuko-heading);\n  }\n  /* Tailwind v4 no longer gives buttons a pointer cursor. */\n  button:not(:disabled),\n  [role=\"button\"]:not([aria-disabled=\"true\"]),\n  [role=\"tab\"],\n  [role=\"switch\"],\n  [role=\"checkbox\"],\n  [role=\"radio\"],\n  summary {\n    cursor: pointer;\n  }\n}",
     "",
   ].join("\n");
   await fs.writeFile(path.join(PKG, "theme.css"), css);

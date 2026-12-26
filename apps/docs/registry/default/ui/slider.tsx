@@ -42,7 +42,7 @@ export const Slider = React.forwardRef<
         <SliderPrimitive.Thumb
           key={index}
           aria-label={thumbLabels?.[index] ?? ariaLabel}
-          className="block size-4 rounded-full border-2 border-wuko-accent bg-wuko-card shadow transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent disabled:pointer-events-none"
+          className="block size-4 rounded-full border-2 border-wuko-accent bg-wuko-card shadow transition-[color,box-shadow] hover:ring-4 hover:ring-wuko-accent/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent disabled:pointer-events-none"
         />
       ))}
     </SliderPrimitive.Root>

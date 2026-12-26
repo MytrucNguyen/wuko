@@ -55,7 +55,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           aria-describedby={describedBy}
           className={cn(
             "block min-h-20 w-full rounded-md bg-wuko-card px-3 py-2 text-sm text-wuko-heading placeholder:text-wuko-text-muted",
-            "border border-wuko-border outline-none transition-colors",
+            "border border-wuko-border outline-none transition-colors enabled:hover:border-wuko-text-muted",
             "focus-visible:border-wuko-accent focus-visible:ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-wuko-accent/30",
             "disabled:cursor-not-allowed disabled:opacity-50",
             "aria-invalid:border-wuko-danger-fg",

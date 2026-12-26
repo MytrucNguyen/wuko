@@ -75,7 +75,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
     }
 
     const iconButton =
-      "inline-flex size-6 items-center justify-center rounded text-wuko-text-muted transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
+      "inline-flex size-6 items-center justify-center rounded text-wuko-text-muted transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
     const isCollapsed = canCollapse && !expanded;
 
     return (

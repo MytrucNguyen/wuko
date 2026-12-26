@@ -48,8 +48,8 @@ const ITEMS: RegistrySource[] = [
         "--wuko-text": "#cbd5e1",
         "--wuko-text-muted": "#94a3b8",
         "--wuko-accent": "#5eead4",
-        "--wuko-accent-hover": "#2dd4bf",
-        "--wuko-accent-active": "#14b8a6",
+        "--wuko-accent-hover": "#14b8a6",
+        "--wuko-accent-active": "#0d9488",
         "--wuko-danger": "#e11d48",
         "--wuko-danger-hover": "#be123c",
         "--wuko-danger-fg": "#fb7185",
@@ -69,8 +69,8 @@ const ITEMS: RegistrySource[] = [
         "--wuko-text": "#475569",
         "--wuko-text-muted": "#64748b",
         "--wuko-accent": "#0f766e",
-        "--wuko-accent-hover": "#115e59",
-        "--wuko-accent-active": "#134e4a",
+        "--wuko-accent-hover": "#134e4a",
+        "--wuko-accent-active": "#042f2e",
         "--wuko-danger": "#dc2626",
         "--wuko-danger-hover": "#b91c1c",
         "--wuko-danger-fg": "#b91c1c",
@@ -89,13 +89,18 @@ const ITEMS: RegistrySource[] = [
     type: "registry:base",
     title: "Base",
     description:
-      "Wuko base styles. Applies --wuko-bg and --wuko-heading to the body so consumer apps inherit Wuko's foundation at first paint. Install after the theme item.",
+      "Wuko base styles. Applies --wuko-bg and --wuko-heading to the body and gives buttons and other clickable controls a pointer cursor. Install after the theme item.",
     author: REGISTRY_AUTHOR,
     css: {
       "@layer base": {
         body: {
           "@apply bg-wuko-bg text-wuko-heading": {},
         },
+        // Tailwind v4 no longer gives buttons a pointer cursor.
+        'button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], summary':
+          {
+            cursor: "pointer",
+          },
       },
     },
   },

@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 const inputVariants = cva(
   [
     "w-full bg-wuko-card text-wuko-heading placeholder:text-wuko-text-muted",
-    "border border-wuko-border outline-none transition-colors",
+    "border border-wuko-border outline-none transition-colors enabled:hover:border-wuko-text-muted",
     "focus-visible:border-wuko-accent focus-visible:ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-wuko-accent/30",
     "disabled:opacity-50 disabled:cursor-not-allowed",
     "aria-invalid:border-wuko-danger-fg",

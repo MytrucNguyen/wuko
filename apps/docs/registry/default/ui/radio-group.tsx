@@ -32,7 +32,7 @@ export const RadioGroupItem = React.forwardRef<
   <RadioGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "peer flex size-4 shrink-0 items-center justify-center rounded-full border border-wuko-text-muted bg-wuko-card text-wuko-accent transition-colors",
+      "peer flex size-4 shrink-0 items-center justify-center rounded-full border border-wuko-text-muted bg-wuko-card text-wuko-accent transition-colors enabled:hover:border-wuko-heading",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
       "disabled:cursor-not-allowed disabled:opacity-50",
       "data-[state=checked]:border-wuko-accent",
