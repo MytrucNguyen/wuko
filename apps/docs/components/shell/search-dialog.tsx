@@ -60,9 +60,18 @@ type Row = {
 
 type Status = "idle" | "loading" | "ready" | "no-results" | "unavailable";
 
+// Search excerpts arrive as HTML (highlight tags plus escaped text). The
+// result is only ever rendered as React text, never as HTML.
 function toPlainText(html: string): string {
-  return html
-    .replace(/<[^>]+>/g, "")
+  // Strip tags until nothing changes: one pass can leave a new tag behind
+  // when tags are nested inside each other ("<scr<b>ipt>").
+  let text = html;
+  let previous: string;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
