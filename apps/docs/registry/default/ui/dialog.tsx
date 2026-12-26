@@ -26,7 +26,7 @@ export const DialogOverlay = React.forwardRef<
     ref={ref}
     className={cn(
       "fixed inset-0 z-50 backdrop-blur-sm",
-      "bg-[rgba(15,23,42,0.6)] [[data-theme=light]_&]:bg-[rgba(15,23,42,0.4)]",
+      "bg-wuko-overlay",
       "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}

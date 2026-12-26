@@ -19,12 +19,15 @@ const USED_FOR: Record<string, string> = {
   "--wuko-accent": "Links, focus, primary buttons, selected state",
   "--wuko-accent-hover": "Accent on hover",
   "--wuko-accent-active": "Accent when pressed",
-  "--wuko-danger": "Destructive button background, with white text",
+  "--wuko-danger": "Destructive button background",
   "--wuko-danger-hover": "Destructive button on hover",
   "--wuko-danger-fg": "Error text and invalid borders",
   "--wuko-success-fg": "Success text and indicators",
   "--wuko-warning-fg": "Warning text and indicators",
   "--wuko-gold": "Brand accent; darker on light so it passes as text",
+  "--wuko-on-accent": "Text and icons on an accent fill, such as the primary button",
+  "--wuko-on-danger": "Text on a destructive fill",
+  "--wuko-overlay": "The dimmed backdrop behind dialogs, sheets and the command palette",
 };
 
 const OVERRIDE_SAMPLE = `/* Re-brand the whole app */
@@ -32,6 +35,7 @@ const OVERRIDE_SAMPLE = `/* Re-brand the whole app */
   --wuko-accent: #a855f7;
   --wuko-accent-hover: #9333ea;
   --wuko-accent-active: #7e22ce;
+  --wuko-on-accent: #ffffff; /* text on the new accent */
 }
 
 /* Or one section */

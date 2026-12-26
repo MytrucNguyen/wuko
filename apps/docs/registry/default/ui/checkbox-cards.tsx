@@ -40,7 +40,7 @@ export const CheckboxCardsItem = React.forwardRef<
     {...props}
   >
     {children}
-    <CheckboxPrimitive.Indicator className="absolute right-3 top-3 flex size-5 items-center justify-center rounded-full bg-wuko-accent text-wuko-bg forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]">
+    <CheckboxPrimitive.Indicator className="absolute right-3 top-3 flex size-5 items-center justify-center rounded-full bg-wuko-accent text-wuko-on-accent forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]">
       <Check aria-hidden="true" className="size-3.5" strokeWidth={3} />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
