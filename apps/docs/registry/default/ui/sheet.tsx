@@ -75,7 +75,7 @@ export const SheetContent = React.forwardRef<
           <DialogPrimitive.Close
             aria-label={closeLabel}
             className={cn(
-              "absolute right-3 top-3 inline-flex size-7 items-center justify-center rounded text-wuko-text-muted transition-colors hover:text-wuko-heading",
+              "absolute right-3 top-3 inline-flex size-7 items-center justify-center rounded text-wuko-text-muted transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
             )}
           >

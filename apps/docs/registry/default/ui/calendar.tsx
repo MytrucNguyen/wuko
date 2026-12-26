@@ -14,7 +14,7 @@ function cn(...classes: Array<string | false | null | undefined>): string {
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
 const navButton =
-  "inline-flex size-8 items-center justify-center rounded-md text-wuko-text transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
+  "inline-flex size-8 items-center justify-center rounded-md text-wuko-text transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
 
 // A month grid built on react-day-picker, styled with Wuko tokens. It takes
 // every DayPicker prop: mode ("single" | "multiple" | "range"), selected,

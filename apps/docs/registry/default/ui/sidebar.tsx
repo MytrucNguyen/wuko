@@ -67,7 +67,7 @@ export interface SidebarLinkProps extends React.ComponentPropsWithoutRef<"a"> {
 export const SidebarLink = React.forwardRef<HTMLAnchorElement, SidebarLinkProps>(
   ({ active = false, icon, asChild = false, className, children, ...props }, ref) => {
     const classes = cn(
-      "flex items-center gap-2.5 rounded-md px-3 py-1.5 text-sm text-wuko-text transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading",
+      "flex items-center gap-2.5 rounded-md px-3 py-1.5 text-sm text-wuko-text transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading",
       "aria-[current=page]:bg-wuko-accent/10 aria-[current=page]:font-medium forced-colors:aria-[current=page]:outline-2 forced-colors:aria-[current=page]:-outline-offset-2 forced-colors:aria-[current=page]:outline-[Highlight] aria-[current=page]:text-wuko-accent",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
       className,

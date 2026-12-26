@@ -63,6 +63,7 @@ export const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
             "relative shrink-0 rounded-full transition-colors",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent",
             "data-[state=checked]:bg-wuko-accent data-[state=unchecked]:bg-wuko-border",
+            "enabled:hover:data-[state=checked]:bg-wuko-accent-hover enabled:hover:data-[state=unchecked]:bg-wuko-text-muted/60",
             // Forced colors drops backgrounds: outline the track, fill it when on.
             "forced-colors:outline-1 forced-colors:outline-[ButtonText] forced-colors:data-[state=checked]:bg-[Highlight]",
             track

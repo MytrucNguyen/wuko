@@ -48,7 +48,7 @@ NavigationMenuList.displayName = "NavigationMenuList";
 export const NavigationMenuItem = NavigationMenuPrimitive.Item;
 
 const triggerClasses =
-  "inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium text-wuko-text transition-colors hover:bg-wuko-border/40 hover:text-wuko-heading data-[state=open]:bg-wuko-border/40 data-[active]:text-wuko-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
+  "inline-flex h-9 items-center justify-center gap-1 rounded-md px-3 text-sm font-medium text-wuko-text transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading data-[state=open]:bg-wuko-border/40 data-[active]:text-wuko-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent";
 
 export const NavigationMenuTrigger = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Trigger>,

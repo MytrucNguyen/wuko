@@ -89,13 +89,18 @@ const ITEMS: RegistrySource[] = [
     type: "registry:base",
     title: "Base",
     description:
-      "Wuko base styles. Applies --wuko-bg and --wuko-heading to the body so consumer apps inherit Wuko's foundation at first paint. Install after the theme item.",
+      "Wuko base styles. Applies --wuko-bg and --wuko-heading to the body and gives buttons and other clickable controls a pointer cursor. Install after the theme item.",
     author: REGISTRY_AUTHOR,
     css: {
       "@layer base": {
         body: {
           "@apply bg-wuko-bg text-wuko-heading": {},
         },
+        // Tailwind v4 no longer gives buttons a pointer cursor.
+        'button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="switch"], [role="checkbox"], [role="radio"], summary':
+          {
+            cursor: "pointer",
+          },
       },
     },
   },

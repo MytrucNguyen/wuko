@@ -38,6 +38,10 @@ Two decorative tokens drive the hero backdrop. Override these to retheme `.grid-
 | `--wuko-grid-line` | `rgba(51, 65, 85, 0.35)` | `rgba(203, 213, 225, 0.6)` | Hero grid line color |
 | `--wuko-grid-glow` | `rgba(94, 234, 212, 0.18)` | `rgba(20, 184, 166, 0.14)` | Hero radial glow |
 
+## Base styles
+
+`wuko-ui/theme.css` also sets two things in Tailwind's base layer: the page background and text colour on `body`, and a pointer cursor on buttons and other clickable controls (Tailwind v4 no longer adds one). Both sit in the base layer, so any utility class overrides them.
+
 ## Overriding
 
 Override any token at any scope. Common patterns:

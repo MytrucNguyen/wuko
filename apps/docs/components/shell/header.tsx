@@ -26,7 +26,7 @@ export function Header() {
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           aria-controls="mobile-nav"
-          className={`wk-ring text-wuko-text transition-colors hover:text-wuko-heading ${
+          className={`wk-ring inline-flex size-9 items-center justify-center rounded-md text-wuko-text transition-colors hover:bg-wuko-border/60 hover:text-wuko-heading ${
             hasSidebar ? "lg:hidden" : ""
           }`}
         >
@@ -67,7 +67,7 @@ export function Header() {
           rel="noopener noreferrer"
           aria-label="GitHub"
           title="GitHub"
-          className="wk-ring hidden h-9 w-9 items-center justify-center rounded-md border border-wuko-border bg-wuko-card/60 text-wuko-text transition-colors hover:text-wuko-heading sm:inline-flex"
+          className="wk-ring hidden h-9 w-9 items-center justify-center rounded-md border border-wuko-border bg-wuko-card/60 text-wuko-text transition-colors hover:border-wuko-text-muted hover:bg-wuko-border/60 hover:text-wuko-heading sm:inline-flex"
         >
           <GithubMark size={16} />
         </a>

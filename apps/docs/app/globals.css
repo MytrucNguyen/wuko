@@ -137,11 +137,32 @@ body {
   animation: wk-fade-in 220ms ease-out;
 }
 
-/* Sidebar active link */
+/* Tailwind v4 no longer gives buttons a pointer cursor. The package theme
+   and the registry base item ship the same rule. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  [role="radio"],
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Sidebar links: a soft fill on hover, an accent fill and bar when current */
+.nav-link:hover {
+  background: color-mix(in srgb, var(--wuko-border) 60%, transparent);
+}
 .nav-link[data-active="true"] {
   color: var(--wuko-accent);
-  background: color-mix(in srgb, var(--wuko-accent) 5%, transparent);
+  background: color-mix(in srgb, var(--wuko-accent) 12%, transparent);
   box-shadow: inset 2px 0 0 var(--wuko-accent);
+}
+/* Lighter in light mode: at 12% the teal text drops under 4.5:1 on its fill. */
+[data-theme="light"] .nav-link[data-active="true"] {
+  background: color-mix(in srgb, var(--wuko-accent) 7%, transparent);
 }
 
 /* On-this-page active link */
