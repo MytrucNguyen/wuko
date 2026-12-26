@@ -10,6 +10,7 @@ import { MobileSearchTrigger } from "@/components/shell/mobile-search-trigger";
 import { SearchTrigger } from "@/components/shell/search-trigger";
 import { ThemeToggle } from "@/components/shell/theme-toggle";
 import { usePathname } from "next/navigation"; 
+import { WUKO_VERSION } from "@/lib/version";
 
 export function Header() {
   const { open, openDrawer, closeDrawer } = useMobileNav();
@@ -51,7 +52,7 @@ export function Header() {
         </Link>
 
         <span className="hidden items-center gap-1.5 rounded border border-wuko-border px-2 py-0.5 font-mono text-[11px] text-wuko-text-muted md:inline-flex">
-          v0.1.0
+          v{WUKO_VERSION}
         </span>
 
         <div className="flex-1" />

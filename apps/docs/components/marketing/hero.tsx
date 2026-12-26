@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { GithubMark } from "@/components/icons/github";
 import { InstallChip } from "@/components/marketing/install-chip";
+import { WUKO_VERSION } from "@/lib/version";
 
 export function Hero() {
   return (
@@ -20,8 +21,8 @@ export function Hero() {
           />
 
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-wuko-accent/30 bg-wuko-accent/10 px-3 py-1 text-[12px] font-medium text-wuko-accent">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-wuko-accent" />
-            v0.1.0
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-wuko-accent motion-reduce:animate-none" />
+            v{WUKO_VERSION}
           </div>
 
           <h1 className="mb-5 text-5xl font-extrabold tracking-tight text-wuko-heading lg:text-7xl">
