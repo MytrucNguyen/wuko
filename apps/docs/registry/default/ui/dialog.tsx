@@ -10,6 +10,50 @@ function cn(...classes: Array<string | false | null | undefined>): string {
   return twMerge(classes.filter(Boolean).join(" "));
 }
 
+// Radix sends focus back to the trigger when an overlay closes. A controlled
+// overlay with no trigger (open/onOpenChange only) has nothing to send it to,
+// and focus falls to the top of the page. OpenerCapture notes what had focus
+// as the overlay opens, and useReturnFocus sends focus back there on close.
+//
+// The note is taken while rendering, as the first child of the content: by the
+// time an effect runs, an autoFocus field inside may already hold focus.
+function OpenerCapture({
+  openerRef,
+}: {
+  openerRef: React.MutableRefObject<HTMLElement | null>;
+}) {
+  const [opener] = React.useState<HTMLElement | null>(() =>
+    typeof document !== "undefined" &&
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
+  React.useLayoutEffect(() => {
+    openerRef.current = opener;
+  }, [openerRef, opener]);
+  return null;
+}
+
+function useReturnFocus<E extends Event>(onCloseAutoFocus?: (event: E) => void) {
+  const openerRef = React.useRef<HTMLElement | null>(null);
+  return {
+    openerRef,
+    onCloseAutoFocus: (event: E) => {
+      onCloseAutoFocus?.(event);
+      const target = openerRef.current;
+      if (
+        !event.defaultPrevented &&
+        target &&
+        target.isConnected &&
+        target !== document.body
+      ) {
+        event.preventDefault();
+        target.focus();
+      }
+    },
+  };
+}
+
 // Composable dialog primitives. Modal is the one-prop-per-slot convenience
 // built on these; reach for Dialog when you need a trigger, a custom header,
 // a form that owns the footer, or anything Modal's props do not cover.
@@ -51,13 +95,24 @@ export const DialogContent = React.forwardRef<
   DialogContentProps
 >(
   (
-    { className, children, showClose = true, closeLabel = "Close", ...props },
+    {
+      className,
+      children,
+      showClose = true,
+      closeLabel = "Close",
+      onCloseAutoFocus,
+      ...props
+    },
     ref,
-  ) => (
+  ) => {
+    const { openerRef, onCloseAutoFocus: returnFocus } =
+      useReturnFocus(onCloseAutoFocus);
+    return (
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
         ref={ref}
+        onCloseAutoFocus={returnFocus}
         className={cn(
           "fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col",
           "rounded-xl border border-wuko-border bg-wuko-card shadow-2xl",
@@ -67,6 +122,7 @@ export const DialogContent = React.forwardRef<
         )}
         {...props}
       >
+        <OpenerCapture openerRef={openerRef} />
         {children}
         {showClose && (
           <DialogPrimitive.Close
@@ -94,7 +150,8 @@ export const DialogContent = React.forwardRef<
         )}
       </DialogPrimitive.Content>
     </DialogPortal>
-  ),
+    );
+  },
 );
 DialogContent.displayName = "DialogContent";
 

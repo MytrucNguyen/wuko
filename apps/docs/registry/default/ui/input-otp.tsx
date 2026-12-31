@@ -58,7 +58,7 @@ export const InputOTPSlot = React.forwardRef<HTMLDivElement, InputOTPSlotProps>(
       <div
         ref={ref}
         className={cn(
-          "relative -ml-px flex size-10 items-center justify-center border border-wuko-border bg-wuko-card text-sm font-medium text-wuko-heading transition-colors first:ml-0 first:rounded-l-md last:rounded-r-md",
+          "relative -ml-px flex size-10 items-center justify-center border border-wuko-text-muted bg-wuko-card text-sm font-medium text-wuko-heading transition-colors first:ml-0 first:rounded-l-md last:rounded-r-md",
           slot?.isActive && "z-10 border-wuko-accent ring-2 ring-wuko-accent/30 forced-colors:outline-2 forced-colors:outline-[Highlight]",
           className,
         )}

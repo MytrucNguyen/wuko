@@ -17,7 +17,7 @@ These are the contract. Override them; everything else is internal.
 | `--wuko-border` | `#334155` | `#e2e8f0` | Subtle dividers, card borders, decorative edges |
 | `--wuko-heading` | `#e2e8f0` | `#0f172a` | High-contrast text (headings, titles) |
 | `--wuko-text` | `#cbd5e1` | `#475569` | Primary body text |
-| `--wuko-text-muted` | `#94a3b8` | `#64748b` | Supporting / secondary text |
+| `--wuko-text-muted` | `#94a3b8` | `#64748b` | Supporting / secondary text, and the edge of form controls (inputs, selects, checkboxes), which must reach 3:1 against the page |
 | `--wuko-accent` | `#5eead4` | `#0f766e` | Primary accent (links, focus, primary CTA bg) |
 | `--wuko-accent-hover` | `#14b8a6` | `#134e4a` | Accent hover state |
 | `--wuko-accent-active` | `#0d9488` | `#042f2e` | Accent active/pressed state |

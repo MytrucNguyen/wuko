@@ -11,7 +11,16 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, children, ...props }, ref) => (
-  <div className="relative w-full overflow-auto">
+  // A wide table scrolls inside this box. tabIndex, role and a name let a
+  // keyboard user reach it and scroll it with the arrow keys; Safari does not
+  // make a scrolling box focusable by itself. It is a group, not a region, so
+  // several tables on one page do not become identical landmarks.
+  <div
+    tabIndex={0}
+    role="group"
+    aria-label="Scrollable table"
+    className="relative w-full overflow-auto rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent"
+  >
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm text-wuko-text", className)}

@@ -10,7 +10,12 @@ export interface GuideTableProps {
 /** A plain reference table for guide pages. The first column is the row header. */
 export function GuideTable({ caption, head, rows }: GuideTableProps) {
   return (
-    <div className="mb-6 overflow-x-auto rounded-lg border border-wuko-border bg-wuko-card/40">
+    <div
+      tabIndex={0}
+      role="group"
+      aria-label={`${caption} table`}
+      className="mb-6 overflow-x-auto rounded-lg border border-wuko-border bg-wuko-card/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent"
+    >
       <table className="w-full text-left align-top text-[13.5px]">
         <caption className="sr-only">{caption}</caption>
         <thead className="border-b border-wuko-border/70 bg-wuko-card/60">

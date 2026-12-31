@@ -12,8 +12,15 @@ export interface PropsTableProps {
 }
 
 export function PropsTable({ rows }: PropsTableProps) {
+  // On a narrow screen this box scrolls sideways. tabIndex, role and a name let
+  // a keyboard user reach it and scroll it (Safari needs them).
   return (
-    <div className="overflow-x-auto rounded-lg border border-wuko-border bg-wuko-card/40">
+    <div
+      tabIndex={0}
+      role="group"
+      aria-label="Props table"
+      className="overflow-x-auto rounded-lg border border-wuko-border bg-wuko-card/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wuko-accent"
+    >
       <table className="w-full text-left align-top text-[13.5px]">
         <thead className="border-b border-wuko-border/70 bg-wuko-card/60">
           <tr>

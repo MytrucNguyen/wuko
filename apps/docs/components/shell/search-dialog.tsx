@@ -97,8 +97,29 @@ const DEFAULTS: Row[] = [
   { key: "d:quick-start", url: "/docs/quick-start", title: "Quick Start", excerpt: "Build your first page", category: "Pages" },
 ];
 
+// Notes what had focus as the dialog opens (the search button, or wherever
+// Ctrl+K was pressed) so closing can put focus back there. The dialog has no
+// Radix trigger, so Radix would otherwise drop focus to the top of the page.
+function OpenerCapture({
+  openerRef,
+}: {
+  openerRef: React.MutableRefObject<HTMLElement | null>;
+}) {
+  const [opener] = React.useState<HTMLElement | null>(() =>
+    typeof document !== "undefined" &&
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
+  React.useLayoutEffect(() => {
+    openerRef.current = opener;
+  }, [openerRef, opener]);
+  return null;
+}
+
 export function SearchDialog() {
   const { open, setOpen } = useSearch();
+  const openerRef = React.useRef<HTMLElement | null>(null);
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
@@ -106,6 +127,13 @@ export function SearchDialog() {
         <DialogPrimitive.Overlay className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm" />
         <DialogPrimitive.Content
           aria-label="Search documentation"
+          onCloseAutoFocus={(event) => {
+            const target = openerRef.current;
+            if (target && target.isConnected && target !== document.body) {
+              event.preventDefault();
+              target.focus();
+            }
+          }}
           className="fixed left-1/2 top-[20%] z-[101] w-[92vw] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-wuko-border bg-wuko-card shadow-xl outline-none"
         >
           <DialogPrimitive.Title className="sr-only">
@@ -115,6 +143,9 @@ export function SearchDialog() {
             Type a query to search Wuko documentation.
           </DialogPrimitive.Description>
 
+          {/* First child on purpose: it notes what had focus before the
+              search field's autoFocus takes it. */}
+          <OpenerCapture openerRef={openerRef} />
           <SearchPalette onClose={() => setOpen(false)} />
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
@@ -210,13 +241,13 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
                 key={row.key}
                 value={row.key}
                 onSelect={() => handleSelect(row.url)}
-                className="cursor-pointer rounded-md px-3 py-2 data-[selected=true]:bg-wuko-accent/10"
+                className="cursor-pointer rounded-md px-3 py-2 data-[selected=true]:bg-wuko-accent/10 data-[selected=true]:shadow-[inset_2px_0_0_var(--wuko-accent)]"
               >
                 <div className="text-sm font-medium text-wuko-heading">
                   {row.title}
                 </div>
                 {showDefaults && (
-                  <div className="mt-0.5 truncate text-[12px] text-wuko-text-muted">
+                  <div className="mt-0.5 truncate text-[12px] text-wuko-text">
                     {row.excerpt}
                   </div>
                 )}
@@ -232,12 +263,12 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
                 key={row.key}
                 value={row.key}
                 onSelect={() => handleSelect(row.url)}
-                className="cursor-pointer rounded-md px-3 py-2 data-[selected=true]:bg-wuko-accent/10"
+                className="cursor-pointer rounded-md px-3 py-2 data-[selected=true]:bg-wuko-accent/10 data-[selected=true]:shadow-[inset_2px_0_0_var(--wuko-accent)]"
               >
                 <div className="text-sm font-medium text-wuko-heading">
                   {row.title}
                 </div>
-                <div className="mt-0.5 truncate text-[12px] text-wuko-text-muted">
+                <div className="mt-0.5 truncate text-[12px] text-wuko-text">
                   {row.excerpt}
                 </div>
               </Command.Item>

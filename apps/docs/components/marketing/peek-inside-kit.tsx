@@ -59,7 +59,12 @@ export function PeekInsideKit() {
               <Trash2 className="size-4" />
               Delete
             </Button>
-            <Button variant="primary" loading>
+            {/* A preview, not a real save: the spinner turns four times and rests. */}
+            <Button
+              variant="primary"
+              loading
+              className="[&_.animate-spin]:[animation-iteration-count:4]"
+            >
               Saving
             </Button>
           </div>
