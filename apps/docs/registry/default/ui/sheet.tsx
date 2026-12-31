@@ -34,6 +34,51 @@ export interface SheetContentProps
   closeLabel?: string;
 }
 
+// Radix sends focus back to the trigger when an overlay closes. A controlled
+// overlay with no trigger (open/onOpenChange only) has nothing to send it to,
+// and focus falls to the top of the page. OpenerCapture notes what had focus
+// as the overlay opens, and useReturnFocus sends focus back there on close.
+//
+// The note is taken while rendering, as the first child of the content: by the
+// time an effect runs, an autoFocus field inside may already hold focus.
+function OpenerCapture({
+  openerRef,
+}: {
+  openerRef: React.MutableRefObject<HTMLElement | null>;
+}) {
+  const [opener] = React.useState<HTMLElement | null>(() =>
+    typeof document !== "undefined" &&
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null,
+  );
+  React.useLayoutEffect(() => {
+    openerRef.current = opener;
+  }, [openerRef, opener]);
+  return null;
+}
+
+function useReturnFocus<E extends Event>(onCloseAutoFocus?: (event: E) => void) {
+  const openerRef = React.useRef<HTMLElement | null>(null);
+  return {
+    openerRef,
+    onCloseAutoFocus: (event: E) => {
+      onCloseAutoFocus?.(event);
+      const target = openerRef.current;
+      if (
+        !event.defaultPrevented &&
+        target &&
+        target.isConnected &&
+        target !== document.body
+      ) {
+        event.preventDefault();
+        target.focus();
+      }
+    },
+  };
+}
+
+
 // A panel that slides in from a screen edge. Same focus trap, ESC and
 // overlay-click behaviour as Dialog; use it for navigation, filters and
 // detail views that should keep the page visible behind them.
@@ -48,10 +93,14 @@ export const SheetContent = React.forwardRef<
       closeLabel = "Close",
       className,
       children,
+      onCloseAutoFocus,
       ...props
     },
     ref,
-  ) => (
+  ) => {
+    const { openerRef, onCloseAutoFocus: returnFocus } =
+      useReturnFocus(onCloseAutoFocus);
+    return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         className={cn(
@@ -62,6 +111,7 @@ export const SheetContent = React.forwardRef<
       />
       <DialogPrimitive.Content
         ref={ref}
+        onCloseAutoFocus={returnFocus}
         className={cn(
           "fixed z-50 flex flex-col border-wuko-border bg-wuko-bg shadow-2xl focus:outline-none",
           "motion-reduce:animate-none! data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:duration-200 data-[state=closed]:duration-150",
@@ -70,6 +120,7 @@ export const SheetContent = React.forwardRef<
         )}
         {...props}
       >
+        <OpenerCapture openerRef={openerRef} />
         {children}
         {showClose && (
           <DialogPrimitive.Close
@@ -97,7 +148,8 @@ export const SheetContent = React.forwardRef<
         )}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
-  ),
+    );
+  },
 );
 SheetContent.displayName = "SheetContent";
 

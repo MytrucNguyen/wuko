@@ -200,7 +200,7 @@ export default function PaginationPage() {
 
       <H2 id="usage">Usage</H2>
       <ExampleSurface>
-        <Pagination>
+        <Pagination aria-label="Results pages">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious href="#" />
@@ -244,7 +244,7 @@ export default function PaginationPage() {
         of them.
       </p>
       <ExampleSurface>
-        <Pagination>
+        <Pagination aria-label="Results pages, simple example">
           <PaginationContent>
             <PaginationItem>
               <PaginationLink href="#" isActive>
@@ -275,7 +275,7 @@ export default function PaginationPage() {
         page is communicated elsewhere.
       </p>
       <ExampleSurface>
-        <Pagination>
+        <Pagination aria-label="Results pages, icons only example">
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious href="#" />

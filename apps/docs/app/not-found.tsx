@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center gap-6 p-8 text-center">
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center gap-6 p-8 text-center">
       <Image
         src="/brand/error.png"
         alt=""
@@ -38,6 +38,6 @@ export default function NotFound() {
           Browse components
         </Link>
       </div>
-    </main>
+    </div>
   );
 }
