@@ -22,7 +22,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-wuko-border bg-wuko-card px-3 py-2 text-sm text-wuko-heading outline-none transition-colors enabled:hover:border-wuko-text-muted placeholder:text-wuko-text-muted focus-visible:border-wuko-accent focus-visible:ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-wuko-accent/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-wuko-danger-fg aria-invalid:focus-visible:ring-wuko-danger-fg/30 [&>span]:line-clamp-1",
+      "flex h-10 w-full items-center justify-between rounded-md border border-wuko-text-muted bg-wuko-card px-3 py-2 text-sm text-wuko-heading outline-none transition-colors enabled:hover:border-wuko-heading placeholder:text-wuko-text-muted focus-visible:border-wuko-accent focus-visible:ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[Highlight] focus-visible:ring-wuko-accent/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-wuko-danger-fg aria-invalid:focus-visible:ring-wuko-danger-fg/30 [&>span]:line-clamp-1",
       className,
     )}
     {...props}
@@ -124,7 +124,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-wuko-border/60 forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-wuko-border/60 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-wuko-accent forced-colors:focus:outline-2 forced-colors:focus:outline-solid forced-colors:focus:-outline-offset-2 forced-colors:focus:outline-[Highlight] focus:text-wuko-heading data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

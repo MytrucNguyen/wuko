@@ -21,7 +21,11 @@ export function Hero() {
           />
 
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-wuko-accent/30 bg-wuko-accent/10 px-3 py-1 text-[12px] font-medium text-wuko-accent">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-wuko-accent motion-reduce:animate-none" />
+            {/* Two pulses, then still: nothing on the page moves for more than five seconds. */}
+            <span
+              aria-hidden
+              className="h-1.5 w-1.5 animate-pulse rounded-full bg-wuko-accent [animation-iteration-count:2] motion-reduce:animate-none"
+            />
             v{WUKO_VERSION}
           </div>
 

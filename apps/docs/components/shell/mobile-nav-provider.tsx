@@ -20,12 +20,21 @@ export function MobileNavProvider({ children }: { children: React.ReactNode }) {
     if (!open) return;
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // The drawer covers the page: nothing behind it should take keyboard focus
+    // or be read out until it closes.
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    behind.forEach((el) => {
+      el.inert = true;
+    });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = original;
+      behind.forEach((el) => {
+        el.inert = false;
+      });
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
