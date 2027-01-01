@@ -103,7 +103,7 @@
     "react-dom": "19.3.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.17",
-    "typescript": "^5"
+    "typescript": "^7"
   },
   "publishConfig": {
     "access": "public"
